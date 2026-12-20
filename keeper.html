@@ -448,6 +448,49 @@
         body { background: #fff; padding-bottom: 0; }
         .print-sheet { border: none; border-radius: 0; padding: 0.5rem; }
       }
+
+      /* ---------- share report & coach view ---------- */
+      .overlay-view {
+        position: fixed; inset: 0; z-index: 40; overflow-y: auto;
+        background: var(--bg);
+        background-image: repeating-linear-gradient(115deg, rgba(6, 8, 13, 0.028) 0 2px, transparent 2px 16px);
+      }
+      @media (prefers-color-scheme: dark) {
+        .overlay-view { background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 16px); }
+      }
+      .overlay-inner { max-width: 48rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+      .overlay-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+      .overlay-title {
+        margin: 0; font-family: "Oswald", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+        font-size: 1.15rem; font-weight: 700; letter-spacing: 0.12em;
+      }
+      .share-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+      .share-actions .btn { display: inline-flex; align-items: center; justify-content: center; }
+      .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      .stat-box {
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 0.8rem 0.5rem; text-align: center; box-shadow: 0 2px 8px rgba(6, 8, 13, 0.05);
+      }
+      .stat-box .num { display: block; font-family: "Oswald", "Hiragino Kaku Gothic ProN", sans-serif; font-size: 1.7rem; font-weight: 700; line-height: 1.15; }
+      .stat-box .num small { font-size: 0.95rem; font-weight: 700; }
+      .stat-box .lbl { display: block; margin-top: 0.2rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--dim); }
+      .rec-list { list-style: none; margin: 0; padding: 0; }
+      .rec-list li {
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 0.85rem 1rem; box-shadow: 0 2px 8px rgba(6, 8, 13, 0.05);
+      }
+      .rec-list li + li { margin-top: 0.5rem; }
+      .rec-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+      .rec-head .d { font-size: 1.02rem; font-weight: 700; letter-spacing: 0.03em; }
+      .rec-head .vs { font-weight: 700; }
+      .rec-head .rs { margin-left: auto; font-weight: 700; color: var(--gold); }
+      .rec-sub { margin-top: 0.35rem; font-size: 0.92rem; line-height: 1.6; white-space: pre-wrap; }
+      .rec-sub .k { font-weight: 700; color: var(--dim); }
+      .kv-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      .kv-table th { text-align: left; width: 8.2rem; padding: 0.4rem 0.5rem 0.4rem 0; vertical-align: top; font-weight: 700; color: var(--dim); letter-spacing: 0.04em; }
+      .kv-table td { padding: 0.4rem 0; white-space: pre-wrap; }
+      .player-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
     </style>
   </head>
   <body>
@@ -1163,6 +1206,33 @@
           <p class="status-line" id="importStatus" role="status"></p>
         </section>
 
+
+        <section class="card settings">
+          <h2>コーチと共有</h2>
+          <p class="note" style="margin-top:0">
+            期間を選んで「共有レポートを作る」と、コーチに渡せる形で記録をまとめます。レポートはテキストでコピーしてLINEなどに貼ったり、共有ファイルとして書き出して送ったりできます。共有の対象は、いま表示している版（ジュニア版／レギュラー版）の記録です。
+          </p>
+          <h3>共有レポートを作る</h3>
+          <div class="chips" id="sharePeriodChips" role="group" aria-label="共有する期間">
+            <button type="button" class="chip" data-share-period="week" aria-pressed="true">今週</button>
+            <button type="button" class="chip" data-share-period="month" aria-pressed="false">今月</button>
+            <button type="button" class="chip" data-share-period="all" aria-pressed="false">全期間</button>
+          </div>
+          <div class="share-actions">
+            <button type="button" class="btn gold" id="shareReportBtn">共有レポートを作る</button>
+          </div>
+          <p class="status-line" id="shareStatus" role="status"></p>
+          <h3>コーチとして見る</h3>
+          <p class="note" style="margin-top:0">
+            選手から受け取った共有ファイルを選ぶと、その選手の記録を読み取り専用で見られます。読み込んだ記録はこの端末に残り、あとから見返すこともできます。自分の記録には影響しません。
+          </p>
+          <div class="share-actions">
+            <label class="btn alt" for="coachFile">共有ファイルを選ぶ</label>
+            <input type="file" id="coachFile" accept="application/json,.json" hidden />
+            <button type="button" class="btn alt" id="coachOpenBtn">読み込んだ選手を見る</button>
+          </div>
+          <p class="status-line" id="coachStatus" role="status"></p>
+        </section>
         <section class="card settings">
           <h2>ホーム画面に追加する</h2>
           <p class="note" style="margin-top:0">ホーム画面に追加すると、アプリのようにアイコンから直接開けます。</p>
@@ -1197,6 +1267,37 @@
       </div>
     </main>
 
+
+    <!-- ================= 共有レポート ================= -->
+    <div id="shareReportView" class="overlay-view" hidden>
+      <div class="overlay-inner">
+        <div class="overlay-head">
+          <button type="button" class="btn alt" id="shareBackBtn">← 戻る</button>
+          <h2 class="overlay-title">共有レポート</h2>
+        </div>
+        <div id="shareReportBody"></div>
+        <div class="share-actions">
+          <button type="button" class="btn gold" id="shareCopyBtn">テキストをコピー</button>
+          <button type="button" class="btn" id="shareExportBtn">共有ファイルを書き出す</button>
+        </div>
+        <p class="status-line" id="shareViewStatus" role="status"></p>
+      </div>
+    </div>
+
+    <!-- ================= コーチ閲覧 ================= -->
+    <div id="coachView" class="overlay-view" hidden>
+      <div class="overlay-inner">
+        <div class="overlay-head">
+          <button type="button" class="btn alt" id="coachBackBtn">自分のノートに戻る</button>
+          <h2 class="overlay-title">コーチ閲覧</h2>
+        </div>
+        <div class="player-switch" id="coachPlayers"></div>
+        <div id="coachBody"></div>
+        <div class="share-actions">
+          <button type="button" class="btn danger" id="coachRemoveBtn">この選手のデータを削除</button>
+        </div>
+      </div>
+    </div>
     <div class="savebar" id="savebar">
       <div class="savebar-inner">
         <p id="savebarText" role="status">入力すると、この端末に自動で保存されます</p>
@@ -2621,6 +2722,428 @@
         setSaveState("idle");
       }
 
+
+/* ===== share report & coach view（共有版の追加機能） =====
+自分の記録（PREFIX配下のキー）には読み取り以外で触らない。
+コーチ閲覧のデータは専用キー l1b-coach-view:keeper:regular に分離して保存する。 */
+var COACH_KEY = "l1b-coach-view:keeper:regular";
+var sharePeriod = "week";
+var shareCache = null;
+
+function escHtml(s) {
+return String(s == null? "": s).replace(/[&<>"']/g, function (c) {
+return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+});
+}
+function flushPendingSaves() {
+flushDiarySave();
+if (profileTimer) {
+clearTimeout(profileTimer);
+profileTimer = null;
+storageSet(PROFILE_KEY, profile);
+}
+}
+function shortDate(key) {
+var d = parseKey(key);
+return (d.getMonth() + 1) + "月" + d.getDate() + "日";
+}
+function sharePeriodRange(period) {
+var today = todayKey();
+if (period === "month") {
+var p = today.split("-");
+var last = new Date(Number(p[0]), Number(p[1]), 0).getDate();
+return { from: p[0] + "-" + p[1] + "-01", to: p[0] + "-" + p[1] + "-" + pad(last), label: "今月（" + Number(p[0]) + "年" + Number(p[1]) + "月）"};
+}
+if (period === "all") return { from: null, to: null, label: "全期間"};
+var dow = (parseKey(today).getDay() + 6) % 7; /* 月曜はじまり */
+var from = addDays(today, -dow);
+var to = addDays(from, 6);
+return { from: from, to: to, label: "今週（" + shortDate(from) + "〜" + shortDate(to) + "）"};
+}
+function collectShareDays(range) {
+var days = {};
+diaryDates().forEach(function (date) {
+if (range && range.from && date < range.from) return;
+if (range && range.to && date > range.to) return;
+var raw = storageGet(DIARY_PREFIX + date);
+if (raw) days[date] = mergeDiary(raw);
+});
+return days;
+}
+function shareStats(days) {
+var s = { recorded: 0, matches: 0, saves: 0, clean: 0, pk: 0, conceded: 0};
+Object.keys(days).forEach(function (date) {
+var e = days[date];
+s.recorded++;
+if (e.contentType === "試合") s.matches++;
+if (typeof e.saves === "number") s.saves += e.saves;
+if (typeof e.pkStops === "number") s.pk += e.pkStops;
+if (typeof e.goalsAgainst === "number") s.conceded += e.goalsAgainst;
+if (e.cleanSheet === "有") s.clean++;
+});
+return s;
+}
+function goodPlayTexts(e) {
+return (e.goodPlays || []).map(function (g) { return ((g && g.play) || "").trim();}).filter(function (t) { return t!== "";});
+}
+function shareLatestReflection(days) {
+var dates = Object.keys(days).sort().reverse();
+for (var i = 0; i < dates.length; i++) {
+var e = days[dates[i]];
+var goods = goodPlayTexts(e);
+if (goods.length || (e.issues || "").trim() || (e.nextGoal || "").trim()) {
+return { date: dates[i], goods: goods, issues: (e.issues || "").trim(), nextGoal: (e.nextGoal || "").trim()};
+}
+}
+return null;
+}
+function scoreText(e) {
+var parts = [];
+if (e.result) parts.push(e.result);
+if (typeof e.scoreFor === "number" || typeof e.goalsAgainst === "number") {
+parts.push((typeof e.scoreFor === "number"? e.scoreFor: "－") + " - " + (typeof e.goalsAgainst === "number"? e.goalsAgainst: "－"));
+}
+return parts.join(" ");
+}
+function sizeText(prof) {
+var items = [];
+if (typeof prof.nowHeight === "number") items.push("身長 " + prof.nowHeight + "cm");
+if (typeof prof.nowWeight === "number") items.push("体重 " + prof.nowWeight + "kg");
+if (typeof prof.nowGloveSize === "number") items.push("グローブ " + prof.nowGloveSize + "号");
+return items;
+}
+function buildShareReport(prof, days, range) {
+var stats = shareStats(days);
+var refl = shareLatestReflection(days);
+var datesDesc = Object.keys(days).sort().reverse();
+var recent = datesDesc.slice(0, 10);
+var name = (prof.name || "").trim() || "（名前未設定）";
+var team = (prof.teamName || "").trim();
+var edName = edition === "regular"? "レギュラー版": "ジュニア版";
+var sizes = sizeText(prof);
+
+var html = "";
+html += '<section class="card"><h2>' + escHtml(name) + (team? "（" + escHtml(team) + "）": "") + "</h2>";
+html += '<p class="note" style="margin-top:0">期間：' + escHtml(range.label) + "／" + edName + "の記録</p>";
+html += '<div class="stat-grid">' +
+'<div class="stat-box"><span class="num">' + stats.recorded + '<small>日</small></span><span class="lbl">記録日数</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.matches + '<small>試合</small></span><span class="lbl">試合数</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.saves + '<small>回</small></span><span class="lbl">セーブ</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.clean + '<small>試合</small></span><span class="lbl">クリーンシート</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.pk + '<small>回</small></span><span class="lbl">PKストップ</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.conceded + '<small>点</small></span><span class="lbl">失点</span></div>' +
+"</div>";
+if (sizes.length) {
+html += '<p class="note">現在のサイズ：' + escHtml(sizes.join("／")) + "</p>";
+}
+html += "</section>";
+
+html += '<section class="card" style="margin-top:1rem"><h2>最新の振り返り</h2>';
+if (refl) {
+html += '<p class="note" style="margin-top:0">' + escHtml(formatDate(refl.date)) + "</p>";
+html += '<table class="kv-table">';
+if (refl.goods.length) html += "<tr><th>できたこと</th><td>" + escHtml(refl.goods.join("\n")) + "</td></tr>";
+if (refl.issues) html += "<tr><th>課題</th><td>" + escHtml(refl.issues) + "</td></tr>";
+if (refl.nextGoal) html += "<tr><th>次の目標</th><td>" + escHtml(refl.nextGoal) + "</td></tr>";
+html += "</table>";
+} else {
+html += '<p class="note" style="margin-top:0">この期間の振り返りはまだありません。</p>';
+}
+html += "</section>";
+
+html += '<section class="card" style="margin-top:1rem"><h2>直近の記録</h2>';
+if (recent.length) {
+html += '<ul class="rec-list">';
+recent.forEach(function (date) {
+var e = days[date];
+var vs = (e.opponent || "").trim();
+var sc = scoreText(e);
+html += "<li>" +
+'<div class="rec-head"><span class="d">' + escHtml(formatDate(date)) + "</span>" +
+(e.contentType? '<span class="badge">' + escHtml(e.contentType) + "</span>": "") +
+(vs? '<span class="vs">vs ' + escHtml(vs) + "</span>": "") +
+(sc? '<span class="rs">' + escHtml(sc) + "</span>": "") +
+"</div>" +
+'<p class="rec-sub">' + (typeof e.saves === "number"? "セーブ " + e.saves + "回": "セーブ 未記録") +
+(e.cleanSheet === "有"? "／クリーンシート": "") +
+(typeof e.pkStops === "number" && e.pkStops > 0? "／PKストップ " + e.pkStops + "回": "") +
+"</p></li>";
+});
+html += "</ul>";
+} else {
+html += '<p class="note" style="margin-top:0">この期間の記録はまだありません。</p>';
+}
+html += "</section>";
+
+var lines = [];
+lines.push("【キーパーノート共有レポート】");
+lines.push("選手：" + name + (team? "（" + team + "）": ""));
+lines.push("期間：" + range.label);
+lines.push("記録日数：" + stats.recorded + "日／試合数：" + stats.matches + "試合");
+lines.push("セーブ：" + stats.saves + "回／クリーンシート：" + stats.clean + "試合／PKストップ：" + stats.pk + "回／失点：" + stats.conceded + "点");
+if (sizes.length) lines.push("現在のサイズ：" + sizes.join("／"));
+lines.push("");
+lines.push("■ 最新の振り返り" + (refl? "（" + shortDate(refl.date) + "）": ""));
+if (refl) {
+if (refl.goods.length) lines.push("できたこと：" + refl.goods.join("／"));
+if (refl.issues) lines.push("課題：" + refl.issues);
+if (refl.nextGoal) lines.push("次の目標：" + refl.nextGoal);
+} else {
+lines.push("（まだありません）");
+}
+lines.push("");
+lines.push("■ 直近の記録");
+if (recent.length) {
+recent.forEach(function (date) {
+var e = days[date];
+var row = shortDate(date);
+if (e.contentType) row += " " + e.contentType;
+if ((e.opponent || "").trim()) row += " vs " + e.opponent.trim();
+var sc = scoreText(e);
+if (sc) row += " " + sc;
+row += " セーブ" + (typeof e.saves === "number"? e.saves + "回": "未記録");
+if (e.cleanSheet === "有") row += " クリーンシート";
+if (typeof e.pkStops === "number" && e.pkStops > 0) row += " PKストップ" + e.pkStops + "回";
+lines.push(row);
+});
+} else {
+lines.push("（まだありません）");
+}
+lines.push("");
+lines.push("GOAL KEEPER NOTE【アプリ】より");
+return { html: html, text: lines.join("\n")};
+}
+function openShareReport() {
+flushPendingSaves();
+var range = sharePeriodRange(sharePeriod);
+var prof = mergeProfile(storageGet(PROFILE_KEY));
+var days = collectShareDays(range);
+shareCache = buildShareReport(prof, days, range);
+$("#shareReportBody").innerHTML = shareCache.html;
+var vs = $("#shareViewStatus");
+vs.textContent = "";
+vs.className = "status-line";
+var view = $("#shareReportView");
+view.hidden = false;
+view.scrollTop = 0;
+}
+function fallbackCopyText(text) {
+try {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+var ok = document.execCommand("copy");
+document.body.removeChild(ta);
+return!!ok;
+} catch (e) { return false;}
+}
+function copyShareText() {
+var status = $("#shareViewStatus");
+if (!shareCache) return;
+var text = shareCache.text;
+function done() { status.textContent = "コピーしました。LINEなどに貼り付けて送れます。"; status.className = "status-line ok";}
+function fail() { status.textContent = "コピーできませんでした。"; status.className = "status-line err";}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopyText(text)) done(); else fail();});
+} else if (fallbackCopyText(text)) { done();} else { fail();}
+}
+function buildSharePayload() {
+flushPendingSaves();
+var prof = mergeProfile(storageGet(PROFILE_KEY));
+var days = {};
+diaryDates().forEach(function (date) {
+var raw = storageGet(DIARY_PREFIX + date);
+if (!raw) return;
+var m = mergeDiary(raw);
+var copy = JSON.parse(JSON.stringify(m));
+delete copy.photo; /* 写真は共有ファイルに含めない */
+days[date] = copy;
+});
+return {
+type: "l1b-share", app: "keeper", edition: "regular", version: 1,
+exportedAt: new Date().toISOString(), profile: prof, days: days
+};
+}
+function exportShareFile() {
+var status = $("#shareViewStatus");
+try {
+var payload = buildSharePayload();
+var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json"});
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = "l1b-keeper-note-share-" + todayKey() + ".json";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url);}, 4000);
+status.textContent = "共有ファイルを書き出しました。コーチに送ってください。";
+status.className = "status-line ok";
+} catch (e) {
+status.textContent = "書き出しに失敗しました。もう一度お試しください。";
+status.className = "status-line err";
+}
+}
+
+/* ----- coach view ----- */
+function loadCoachStore() {
+var s = storageGet(COACH_KEY);
+if (!s || typeof s!== "object" ||!Array.isArray(s.players)) return { players: [], activeId: null};
+return s;
+}
+function saveCoachStore(s) { storageSet(COACH_KEY, s);}
+function coachPlayerLabel(p) {
+var prof = (p && p.data && p.data.profile) || {};
+var name = (prof.name || "").trim() || "名前未設定";
+var team = (prof.teamName || "").trim();
+return team? name + "（" + team + "）": name;
+}
+function importShareFile(file) {
+var status = $("#coachStatus");
+var reader = new FileReader();
+reader.onload = function () {
+try {
+var data = JSON.parse(String(reader.result));
+if (!data || data.type!== "l1b-share" || data.app!== "keeper" ||!data.days || typeof data.days!== "object") {
+throw new Error("invalid");
+}
+data.profile = mergeProfile(data.profile);
+var normDays = {};
+Object.keys(data.days).forEach(function (date) {
+if (/^\d{4}-\d{2}-\d{2}$/.test(date)) normDays[date] = mergeDiary(data.days[date]);
+});
+data.days = normDays;
+var store = loadCoachStore();
+var label = coachPlayerLabel({ data: data});
+var existing = -1;
+store.players.forEach(function (p, i) { if (coachPlayerLabel(p) === label) existing = i;});
+var id = "p" + Date.now();
+if (existing >= 0) {
+id = store.players[existing].id;
+store.players[existing] = { id: id, data: data};
+} else {
+store.players.push({ id: id, data: data});
+}
+store.activeId = id;
+saveCoachStore(store);
+status.textContent = "読み込みました：" + label;
+status.className = "status-line ok";
+openCoachView();
+} catch (e) {
+status.textContent = "このファイルは読み込めませんでした。「共有ファイルを書き出す」で作ったファイルを選んでください。";
+status.className = "status-line err";
+}
+};
+reader.onerror = function () {
+status.textContent = "ファイルの読み取りに失敗しました。";
+status.className = "status-line err";
+};
+reader.readAsText(file);
+}
+function renderCoachView() {
+var store = loadCoachStore();
+var switcher = $("#coachPlayers");
+var body = $("#coachBody");
+switcher.innerHTML = "";
+if (!store.players.length) {
+body.innerHTML = '<div class="empty-box"><p class="t">まだ選手が読み込まれていません</p><p class="b">「設定・データ」タブの「コーチと共有」から、選手の共有ファイルを選んでください。</p></div>';
+$("#coachRemoveBtn").hidden = true;
+return;
+}
+$("#coachRemoveBtn").hidden = false;
+var active = null;
+store.players.forEach(function (p) {
+var b = document.createElement("button");
+b.type = "button";
+b.className = "chip";
+b.textContent = coachPlayerLabel(p);
+b.setAttribute("aria-pressed", p.id === store.activeId? "true": "false");
+b.addEventListener("click", function () {
+var s = loadCoachStore();
+s.activeId = p.id;
+saveCoachStore(s);
+renderCoachView();
+});
+switcher.appendChild(b);
+if (p.id === store.activeId) active = p;
+});
+if (!active) active = store.players[0];
+var data = active.data || {};
+var prof = data.profile || {};
+var days = data.days || {};
+var stats = shareStats(days);
+var datesDesc = Object.keys(days).sort().reverse();
+var sizes = sizeText(prof);
+
+var html = "";
+html += '<section class="card"><h2>' + escHtml(coachPlayerLabel(active)) + "</h2>";
+html += '<table class="kv-table">';
+if ((prof.category || "").trim()) html += "<tr><th>カテゴリー</th><td>" + escHtml(prof.category) + "</td></tr>";
+if (typeof prof.jerseyNumber === "number") html += "<tr><th>背番号</th><td>" + prof.jerseyNumber + "</td></tr>";
+if ((prof.dominantFoot || "").trim()) html += "<tr><th>利き足</th><td>" + escHtml(prof.dominantFoot) + "</td></tr>";
+if (sizes.length) html += "<tr><th>現在のサイズ</th><td>" + escHtml(sizes.join("／")) + "</td></tr>";
+if ((prof.strength || "").trim()) html += "<tr><th>強み</th><td>" + escHtml(prof.strength) + "</td></tr>";
+if ((prof.futureGoal || "").trim()) html += "<tr><th>将来の目標</th><td>" + escHtml(prof.futureGoal) + "</td></tr>";
+if ((prof.yearGoal || "").trim()) html += "<tr><th>今年の目標</th><td>" + escHtml(prof.yearGoal) + "</td></tr>";
+html += "</table></section>";
+
+html += '<section class="card" style="margin-top:1rem"><h2>通算の記録</h2>';
+html += '<div class="stat-grid">' +
+'<div class="stat-box"><span class="num">' + stats.recorded + '<small>日</small></span><span class="lbl">記録日数</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.matches + '<small>試合</small></span><span class="lbl">試合数</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.saves + '<small>回</small></span><span class="lbl">セーブ</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.clean + '<small>試合</small></span><span class="lbl">クリーンシート</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.pk + '<small>回</small></span><span class="lbl">PKストップ</span></div>' +
+'<div class="stat-box"><span class="num">' + stats.conceded + '<small>点</small></span><span class="lbl">失点</span></div>' +
+"</div></section>";
+
+html += '<section class="card" style="margin-top:1rem"><h2>記録一覧</h2>';
+if (datesDesc.length) {
+html += '<ul class="rec-list">';
+datesDesc.forEach(function (date) {
+var e = days[date];
+var vs = (e.opponent || "").trim();
+var sc = scoreText(e);
+var goods = goodPlayTexts(e);
+html += "<li>" +
+'<div class="rec-head"><span class="d">' + escHtml(formatDate(date)) + "</span>" +
+(e.contentType? '<span class="badge">' + escHtml(e.contentType) + "</span>": "") +
+(vs? '<span class="vs">vs ' + escHtml(vs) + "</span>": "") +
+(sc? '<span class="rs">' + escHtml(sc) + "</span>": "") +
+"</div>" +
+'<p class="rec-sub">' + (typeof e.saves === "number"? "セーブ " + e.saves + "回": "セーブ 未記録") +
+(e.cleanSheet === "有"? "／クリーンシート": "") +
+(typeof e.pkStops === "number" && e.pkStops > 0? "／PKストップ " + e.pkStops + "回": "") +
+"</p>";
+if (goods.length) html += '<p class="rec-sub"><span class="k">できたこと：</span>' + escHtml(goods.join("／")) + "</p>";
+if ((e.issues || "").trim()) html += '<p class="rec-sub"><span class="k">課題：</span>' + escHtml(e.issues) + "</p>";
+if ((e.nextGoal || "").trim()) html += '<p class="rec-sub"><span class="k">次の目標：</span>' + escHtml(e.nextGoal) + "</p>";
+html += "</li>";
+});
+html += "</ul>";
+} else {
+html += '<p class="note" style="margin-top:0">記録がありません。</p>';
+}
+html += "</section>";
+body.innerHTML = html;
+}
+function openCoachView() {
+renderCoachView();
+var view = $("#coachView");
+view.hidden = false;
+view.scrollTop = 0;
+}
+function removeActiveCoachPlayer() {
+var store = loadCoachStore();
+if (!store.players.length) return;
+store.players = store.players.filter(function (p) { return p.id!== store.activeId;});
+store.activeId = store.players.length? store.players[0].id: null;
+saveCoachStore(store);
+renderCoachView();
+}
       /* ===== init =====
          1か所の失敗でアプリ全体が無反応にならないよう、手順ごとに隔離して実行する。
          まず画面切り替え・日付移動などの基本操作を接続し、そのあと各機能を組み立てる。 */
@@ -2739,6 +3262,29 @@
         });
       });
 
+
+      /* 共有レポート・コーチ閲覧のボタン */
+      safeStep(function () {
+        $all("#sharePeriodChips [data-share-period]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            sharePeriod = b.getAttribute("data-share-period");
+            $all("#sharePeriodChips [data-share-period]").forEach(function (x) {
+              x.setAttribute("aria-pressed", x === b ? "true" : "false");
+            });
+          });
+        });
+        $("#shareReportBtn").addEventListener("click", openShareReport);
+        $("#shareBackBtn").addEventListener("click", function () { $("#shareReportView").hidden = true; });
+        $("#shareCopyBtn").addEventListener("click", copyShareText);
+        $("#shareExportBtn").addEventListener("click", exportShareFile);
+        $("#coachFile").addEventListener("change", function (e) {
+          if (e.target.files && e.target.files[0]) importShareFile(e.target.files[0]);
+          e.target.value = "";
+        });
+        $("#coachOpenBtn").addEventListener("click", openCoachView);
+        $("#coachBackBtn").addEventListener("click", function () { $("#coachView").hidden = true; });
+        $("#coachRemoveBtn").addEventListener("click", removeActiveCoachPlayer);
+      });
       safeStep(function () {
         document.addEventListener("visibilitychange", function () {
           if (document.visibilityState === "hidden") {
@@ -2755,5 +3301,934 @@
       safeStep(function () { switchTab("diary"); });
       window.__l1bReady = true;
     </script>
-  </body>
+  
+
+
+<!-- L1BF-START -->
+<style>
+/* ===== L1BF feature pack (features 1-13) ===== */
+.l1bf-card{border:1px solid rgba(140,140,140,.4);border-radius:14px;padding:14px;margin:0 0 14px;background:rgba(140,140,140,.06)}
+.l1bf-card h2,.l1bf-card h3{margin:0 0 10px}
+.l1bf-note{font-size:.9em;opacity:.85;margin:6px 0}
+.l1bf-banner{border:2px solid #d9a92c;background:rgba(217,169,44,.14);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.l1bf-banner .l1bf-bt{font-weight:800;margin:0 0 4px}
+.l1bf-banner p{margin:4px 0}
+.l1bf-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.l1bf-chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(140,140,140,.55);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.l1bf-chip.on{background:#f0c22e;color:#141414;border-color:#f0c22e;font-weight:700}
+.l1bf-btn{min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid rgba(140,140,140,.55);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.l1bf-btn.gold{background:#f0c22e;color:#141414;border-color:#f0c22e;font-weight:700}
+.l1bf-btn.danger{border-color:#d66;color:#e88}
+.l1bf-input{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid rgba(140,140,140,.55);background:transparent;color:inherit;font:inherit;width:100%;box-sizing:border-box}
+.l1bf-ta{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid rgba(140,140,140,.55);background:transparent;color:inherit;font:inherit;width:100%;box-sizing:border-box}
+.l1bf-check{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 4px;border-bottom:1px dashed rgba(140,140,140,.3)}
+.l1bf-check input[type=checkbox]{width:24px;height:24px;flex:0 0 auto}
+.l1bf-check span{flex:1}
+.l1bf-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.l1bf-cal-title{font-weight:800;font-size:1.1em}
+.l1bf-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.l1bf-cal-dow{text-align:center;font-size:.85em;opacity:.75;padding:4px 0}
+.l1bf-cal-cell{min-height:44px;border-radius:8px;border:1px solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;position:relative;padding:2px}
+.l1bf-cal-cell.dim{opacity:.35}
+.l1bf-cal-cell.today{border-color:#f0c22e;font-weight:800}
+.l1bf-cal-cell .dot{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:#f0c22e}
+.l1bf-statline{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin:6px 0 10px}
+.l1bf-statline b{font-size:1.25em}
+.l1bf-kv{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed rgba(140,140,140,.3)}
+.l1bf-kv b{white-space:nowrap}
+.l1bf-list-row{padding:9px 2px;border-bottom:1px dashed rgba(140,140,140,.3)}
+.l1bf-list-row .d{font-weight:700}
+.l1bf-mic{margin-top:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid rgba(140,140,140,.55);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.l1bf-mic.rec{background:#d66;color:#fff;border-color:#d66}
+.l1bf-status{font-size:.9em;margin:6px 0;min-height:1.2em}
+.l1bf-status.ok{color:#7bc47f}
+.l1bf-status.err{color:#e88}
+.l1bf-sec{margin:14px 0 4px;font-weight:800}
+.l1bf-editrow{display:flex;gap:6px;align-items:center;margin:6px 0}
+.l1bf-editrow .l1bf-input{flex:1}
+.l1bf-vidrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(140,140,140,.3)}
+.l1bf-vidrow a{flex:1;word-break:break-all}
+@media print{
+  body.l1bf-printing *{visibility:hidden !important}
+  body.l1bf-printing .l1bf-print-area,body.l1bf-printing .l1bf-print-area *{visibility:visible !important;color:#000 !important;background:transparent !important}
+  body.l1bf-printing .l1bf-print-area{position:absolute !important;left:0 !important;top:0 !important;width:100% !important;background:#fff !important;color:#000 !important;padding:16px !important;box-sizing:border-box}
+}
+
+</style>
+<script>
+(function () {
+  "use strict";
+  if (window.__l1bfLoaded) return;
+  window.__l1bfLoaded = true;
+  var CFG = {"app": "keeper", "pro": false, "fontMode": "rem", "diaryViewSel": "#view-diary", "listSel": "#view-list", "settingsViewSel": "#view-settings", "settingsTabSel": "[data-tab='settings']", "dateInputSel": "#datePicker", "tabBtnSel": "[data-tab='diary']", "checkDefaults": ["グローブ", "スパッツ・タイツ", "水筒", "タオル", "着替え", "すね当て"], "practice": ["キャッチング", "ポジショニング", "1対1", "クロス対応", "キック・配給", "フィジカル", "試合形式"], "oppFields": []};
+  var __P = "l1b-keeper-note:v1:";
+function __ed() { try { var v = JSON.parse(localStorage.getItem(__P + "edition") || '"junior"'); return v === "regular" ? "regular" : "junior"; } catch (e) { return "junior"; } }
+function __ns() { return __P + (__ed() === "regular" ? "reg:" : ""); }
+function __gj(k) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function __sj(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+function __refl(days) {
+  var dates = Object.keys(days).sort().reverse();
+  for (var i = 0; i < dates.length; i++) {
+    var e = days[dates[i]];
+    var goods = (e.goodPlays || []).map(function (g) { return ((g && g.play) || "").trim(); }).filter(function (x) { return x !== ""; });
+    if (goods.length || (e.issues || "").trim() || (e.nextGoal || "").trim()) {
+      return { date: dates[i], goods: goods, issues: (e.issues || "").trim(), nextGoal: (e.nextGoal || "").trim(), oneLine: "" };
+    }
+  }
+  return null;
+}
+var AD = {
+  dates: function () {
+    var pre = __ns() + "diary:", out = [];
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(pre) === 0) out.push(k.slice(pre.length)); } } catch (e) { /* ignore */ }
+    out.sort(); return out;
+  },
+  entry: function (d) { return __gj(__ns() + "diary:" + d); },
+  profile: function () { return __gj(__ns() + "profile") || {}; },
+  extraGet: function (d) { return __gj(__ns() + "feat:extra:" + d); },
+  extraSet: function (d, v) { __sj(__ns() + "feat:extra:" + d, v); },
+  extraAll: function () {
+    var pre = __ns() + "feat:extra:", out = {};
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(pre) === 0) { var v = __gj(k); if (v) out[k.slice(pre.length)] = v; } } } catch (e) { /* ignore */ }
+    return out;
+  },
+  cfgGet: function (k, def) { var v = __gj(__P + "feat:" + k); return v == null ? def : v; },
+  cfgSet: function (k, v) { __sj(__P + "feat:" + k, v); },
+  checkGet: function () { return __gj(__P + "feat:checkitems"); },
+  checkSet: function (v) { __sj(__P + "feat:checkitems", v); },
+  oppGet: null, oppSet: null,
+  stats: function (from, to) {
+    var days = {};
+    AD.dates().forEach(function (d) {
+      if (from && d < from) return;
+      if (to && d > to) return;
+      var e = AD.entry(d); if (e) days[d] = e;
+    });
+    var s = { recorded: 0, matches: 0, saves: 0, clean: 0, pk: 0, conceded: 0 };
+    Object.keys(days).forEach(function (d) {
+      var e = days[d]; s.recorded++;
+      if (e.contentType === "試合") s.matches++;
+      if (typeof e.saves === "number") s.saves += e.saves;
+      if (typeof e.pkStops === "number") s.pk += e.pkStops;
+      if (typeof e.goalsAgainst === "number") s.conceded += e.goalsAgainst;
+      if (e.cleanSheet === "有") s.clean++;
+    });
+    return { rows: [["recorded", s.recorded], ["matches", s.matches], ["saves", s.saves], ["clean", s.clean], ["pk", s.pk], ["conceded", s.conceded]], reflection: __refl(days) };
+  }
+};
+
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function keyOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function todayKey() { return keyOf(new Date()); }
+  function parseKey(k) { var p = k.split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function addDays(k, n) { var d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); }
+  function fmtDate(k) {
+    if (!k) return "";
+    var d = parseKey(k);
+    if (LANG === "en") return (d.getMonth() + 1) + "/" + d.getDate() + "/" + d.getFullYear();
+    return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  }
+
+  var LANG = AD.cfgGet("lang", "ja") === "en" ? "en" : "ja";
+  var STR = {
+    ja: {
+      backupT: "記録を守るために、バックアップをおすすめします",
+      backupM: "前回のバックアップから30日以上たっています（または、まだバックアップしていません）。機種変更やブラウザのデータ消去で記録が消えることがあります。",
+      backupBtn: "バックアップの画面を開く",
+      checklist: "試合前チェックリスト", todayGoal: "今日の目標", goalPh: "例：声を出し続ける",
+      editItems: "項目を編集", doneEdit: "編集を終わる", addItemPh: "新しい項目", add: "追加", del: "削除",
+      extraTitle: "体調・ケガと追加の記録", condition: "体調", condGood: "良い", condOk: "普通", condBad: "悪い",
+      injury: "ケガ・痛み", memoPh: "痛みの様子や、気になることをメモ", practice: "今日の練習メニュー",
+      videos: "試合・練習の動画リンク", videoPh: "YouTubeなどのURLを貼る", addVideo: "追加",
+      calendar: "記録カレンダー", streak: "連続記録", daysUnit: "日", monthRecord: "今月の記録",
+      prevMonth: "← 前の月", nextMonth: "次の月 →", dow: ["月", "火", "水", "木", "金", "土", "日"],
+      injuryHistory: "ケガ・痛みの履歴", noInjury: "まだケガ・痛みの記録はありません", recovered: "回復した",
+      parts: "部位", memo: "メモ",
+      season: "シーズン総まとめ", seasonNote: "期間を選んで集計すると、レポートが作れます。練習メニューの回数も数えます。",
+      week: "今週", month: "今月", all: "全期間", custom: "期間を指定", make: "集計する", copy: "テキストをコピー",
+      copied: "コピーしました", copyFail: "コピーできませんでした", print: "印刷／PDFで保存",
+      practiceCount: "練習メニューの回数", reflection: "最新の振り返り", goods: "できたこと", issues: "課題", nextGoal: "次の目標", oneLine: "今日の一行",
+      display: "表示の設定", language: "表示言語", fontSize: "文字サイズ", fsStd: "標準", fsLarge: "大", fsXLarge: "特大",
+      voice: "音声入力", listening: "聞き取り中…タップで停止",
+      oppTitle: "対戦相手メモ", oppTeam: "相手チーム名", oppTeamPh: "例：○○高校", save: "保存する", saved: "保存しました",
+      oppEmpty: "まだ対戦相手メモはありません", edit: "編集",
+      recorded: "記録日数", matches: "試合数", saves: "セーブ", clean: "クリーンシート", pk: "PKストップ", conceded: "失点",
+      faced: "被シュート", rate: "セーブ率", cross: "クロス（キャッチ／パンチ）", onevone: "1対1ストップ",
+      goals: "ゴール", assists: "アシスト", shots: "シュート", minutes: "出場時間（分）",
+      shotRate: "決定率", onRate: "枠内率", passRate: "パス成功率", created: "決定機（作った）", missed: "決定機（外した）",
+      dribbleCt: "ドリブル突破", ballWins: "ボール奪取", ratingPrefix: "自己評価：",
+      seasonTitle: "シーズン総まとめ", nameLbl: "名前", noData: "この期間の記録はまだありません",
+      printShare: "印刷／PDFで保存"
+    },
+    en: {
+      backupT: "Back up your records to keep them safe",
+      backupM: "It has been over 30 days since your last backup (or you have never backed up). Records can be lost when you change devices or clear browser data.",
+      backupBtn: "Open the backup screen",
+      checklist: "Pre-Match Checklist", todayGoal: "Today's Goal", goalPh: "e.g. Keep calling out",
+      editItems: "Edit Items", doneEdit: "Done Editing", addItemPh: "New item", add: "Add", del: "Delete",
+      extraTitle: "Condition, Injuries & More", condition: "Condition", condGood: "Good", condOk: "OK", condBad: "Bad",
+      injury: "Injury / Pain", memoPh: "Note how it feels or anything you notice", practice: "Today's Practice Menu",
+      videos: "Match / Practice Video Links", videoPh: "Paste a YouTube URL", addVideo: "Add",
+      calendar: "Record Calendar", streak: "Day Streak", daysUnit: " days", monthRecord: "This Month",
+      prevMonth: "← Prev", nextMonth: "Next →", dow: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      injuryHistory: "Injury History", noInjury: "No injury records yet", recovered: "Recovered",
+      parts: "Area", memo: "Memo",
+      season: "Season Summary", seasonNote: "Pick a period to build a report. Practice menu counts are included.",
+      week: "This Week", month: "This Month", all: "All Time", custom: "Custom Range", make: "Build Report", copy: "Copy Text",
+      copied: "Copied", copyFail: "Copy failed", print: "Print / Save as PDF",
+      practiceCount: "Practice Menu Counts", reflection: "Latest Reflection", goods: "What Went Well", issues: "Issues", nextGoal: "Next Goal", oneLine: "One Line",
+      display: "Display Settings", language: "Language", fontSize: "Text Size", fsStd: "Standard", fsLarge: "Large", fsXLarge: "Extra Large",
+      voice: "Voice Input", listening: "Listening… tap to stop",
+      oppTitle: "Opponent Notes", oppTeam: "Opponent Team", oppTeamPh: "e.g. XX High School", save: "Save", saved: "Saved",
+      oppEmpty: "No opponent notes yet", edit: "Edit",
+      recorded: "Days Recorded", matches: "Matches", saves: "Saves", clean: "Clean Sheets", pk: "PK Stops", conceded: "Goals Conceded",
+      faced: "Shots Faced", rate: "Save %", cross: "Crosses (Catch / Punch)", onevone: "1v1 Stops",
+      goals: "Goals", assists: "Assists", shots: "Shots", minutes: "Minutes Played",
+      shotRate: "Conversion %", onRate: "On Target %", passRate: "Pass %", created: "Chances Created", missed: "Chances Missed",
+      dribbleCt: "Dribbles", ballWins: "Ball Wins", ratingPrefix: "Self Rating: ",
+      seasonTitle: "Season Summary", nameLbl: "Name", noData: "No records in this period yet",
+      printShare: "Print / Save as PDF"
+    }
+  };
+  function t(k) { return (STR[LANG] && STR[LANG][k]) || STR.ja[k] || k; }
+  function rowLabel(k) {
+    if (k.indexOf("rating:") === 0) return t("ratingPrefix") + k.slice(7);
+    return t(k);
+  }
+  var PARTS = [
+    ["finger", LANG === "en" ? "Fingers" : "指"], ["wrist", LANG === "en" ? "Wrist" : "手首"],
+    ["elbow", LANG === "en" ? "Elbow" : "ひじ"], ["shoulder", LANG === "en" ? "Shoulder" : "肩"],
+    ["back", LANG === "en" ? "Lower Back" : "腰"], ["knee", LANG === "en" ? "Knee" : "ひざ"],
+    ["ankle", LANG === "en" ? "Ankle" : "足首"], ["other", LANG === "en" ? "Other" : "その他"]
+  ];
+  function partLabel(id) { for (var i = 0; i < PARTS.length; i++) if (PARTS[i][0] === id) return PARTS[i][1]; return id; }
+
+  /* ---------- shared state ---------- */
+  var curDate = todayKey();
+  var datesHash = "";
+  var calCursor = null; /* {y, m} */
+  var editMode = false;
+  var ssPeriod = "week";
+  var ssCache = null;
+
+  function readDateInput() {
+    var el = $(CFG.dateInputSel);
+    return el && el.value ? el.value : null;
+  }
+  function blankExtra() { return { check: { ids: [], goal: "" }, cond: "", parts: [], injMemo: "", recovered: false, practice: [], videos: [] }; }
+  function getExtra(d) {
+    var e = AD.extraGet(d) || {};
+    var b = blankExtra();
+    if (e.check) { b.check.ids = e.check.ids || []; b.check.goal = e.check.goal || ""; }
+    b.cond = e.cond || ""; b.parts = e.parts || []; b.injMemo = e.injMemo || "";
+    b.recovered = !!e.recovered; b.practice = e.practice || []; b.videos = e.videos || [];
+    return b;
+  }
+  function setExtra(d, e) { AD.extraSet(d, e); }
+  function checkItems() {
+    var items = AD.checkGet();
+    if (!Array.isArray(items) || !items.length) {
+      items = CFG.checkDefaults.map(function (label, i) { return { id: "d" + (i + 1), label: label }; });
+    }
+    return items;
+  }
+
+  /* ---------- insertion ---------- */
+  var diaryView = $(CFG.diaryViewSel);
+  var listView = $(CFG.listSel);
+  var settingsView = $(CFG.settingsViewSel);
+  if (!diaryView) return;
+
+  var topHtml =
+    '<div class="l1bf-banner" data-l1bf="banner" hidden>' +
+      '<p class="l1bf-bt">' + esc(t("backupT")) + '</p><p>' + esc(t("backupM")) + '</p>' +
+      '<button type="button" class="l1bf-btn gold" data-l1bf="backup-open">' + esc(t("backupBtn")) + '</button>' +
+    '</div>' +
+    '<section class="card l1bf-card" data-l1bf="checklist">' +
+      '<h2>' + esc(t("checklist")) + ' <span data-l1bf="check-date" style="font-size:.75em;opacity:.8"></span></h2>' +
+      '<label style="display:block;margin-bottom:8px"><span style="font-weight:700">' + esc(t("todayGoal")) + '</span>' +
+      '<input type="text" class="l1bf-input" data-l1bf="goal" maxlength="120" placeholder="' + esc(t("goalPh")) + '" /></label>' +
+      '<div data-l1bf="check-items"></div>' +
+      '<div class="l1bf-row" style="margin-top:8px"><button type="button" class="l1bf-btn" data-l1bf="edit-toggle">' + esc(t("editItems")) + '</button></div>' +
+      '<div data-l1bf="check-editor" hidden></div>' +
+    '</section>';
+  diaryView.insertAdjacentHTML("afterbegin", topHtml);
+
+  var extrasHtml =
+    '<section class="card l1bf-card" data-l1bf="extras">' +
+      '<h2>' + esc(t("extraTitle")) + ' <span data-l1bf="extra-date" style="font-size:.75em;opacity:.8"></span></h2>' +
+      '<p class="l1bf-sec">' + esc(t("condition")) + '</p><div class="l1bf-row" data-l1bf="cond-chips"></div>' +
+      '<p class="l1bf-sec">' + esc(t("injury")) + '</p><div class="l1bf-row" data-l1bf="part-chips"></div>' +
+      '<textarea class="l1bf-ta l1bf-novoice-off" data-l1bf="inj-memo" rows="2" maxlength="500" placeholder="' + esc(t("memoPh")) + '" style="margin-top:8px"></textarea>' +
+      '<p class="l1bf-sec">' + esc(t("practice")) + '</p><div class="l1bf-row" data-l1bf="practice-chips"></div>' +
+      '<p class="l1bf-sec">' + esc(t("videos")) + '</p>' +
+      '<div data-l1bf="video-list"></div>' +
+      '<div class="l1bf-row" style="margin-top:6px"><input type="url" class="l1bf-input" data-l1bf="video-input" placeholder="' + esc(t("videoPh")) + '" style="flex:1" />' +
+      '<button type="button" class="l1bf-btn gold" data-l1bf="video-add">' + esc(t("addVideo")) + '</button></div>' +
+    '</section>';
+  diaryView.insertAdjacentHTML("beforeend", extrasHtml);
+
+  if (listView) {
+    var listHtml =
+      '<section class="card l1bf-card" data-l1bf="calendar">' +
+        '<h2>' + esc(t("calendar")) + '</h2>' +
+        '<div class="l1bf-statline"><span>' + esc(t("streak")) + ' <b data-l1bf="streak">0</b>' + esc(t("daysUnit")) + '</span>' +
+        '<span>' + esc(t("monthRecord")) + ' <b data-l1bf="month-count">0</b>' + esc(t("daysUnit")) + '</span></div>' +
+        '<div class="l1bf-cal-head"><button type="button" class="l1bf-btn" data-l1bf="cal-prev">' + esc(t("prevMonth")) + '</button>' +
+        '<span class="l1bf-cal-title" data-l1bf="cal-title"></span>' +
+        '<button type="button" class="l1bf-btn" data-l1bf="cal-next">' + esc(t("nextMonth")) + '</button></div>' +
+        '<div class="l1bf-cal-grid" data-l1bf="cal-grid"></div>' +
+      '</section>' +
+      '<section class="card l1bf-card" data-l1bf="injury-history">' +
+        '<h2>' + esc(t("injuryHistory")) + '</h2><div data-l1bf="injury-list"></div>' +
+      '</section>' +
+      (CFG.pro ?
+      '<section class="card l1bf-card" data-l1bf="opponents">' +
+        '<h2>' + esc(t("oppTitle")) + '</h2><div data-l1bf="opp-list"></div>' +
+        '<div data-l1bf="opp-form"></div>' +
+      '</section>' : '');
+    listView.insertAdjacentHTML("afterbegin", listHtml);
+  }
+
+  var shareChips = $("#sharePeriodChips");
+  var shareCard = shareChips ? (shareChips.closest(".card") || shareChips.closest("section") || shareChips.parentElement) : null;
+  var seasonHtml =
+    '<section class="card l1bf-card" data-l1bf="season">' +
+      '<h2>' + esc(t("season")) + '</h2><p class="l1bf-note">' + esc(t("seasonNote")) + '</p>' +
+      '<div class="l1bf-row" data-l1bf="ss-chips">' +
+        ["week", "month", "all", "custom"].map(function (p) {
+          return '<button type="button" class="l1bf-chip" data-ss="' + p + '" aria-pressed="false">' + esc(t(p)) + '</button>';
+        }).join("") +
+      '</div>' +
+      '<div class="l1bf-row" data-l1bf="ss-custom" hidden style="margin-top:8px">' +
+        '<input type="date" class="l1bf-input" data-l1bf="ss-from" style="flex:1" />' +
+        '<span>〜</span>' +
+        '<input type="date" class="l1bf-input" data-l1bf="ss-to" style="flex:1" />' +
+      '</div>' +
+      '<div class="l1bf-row" style="margin-top:10px"><button type="button" class="l1bf-btn gold" data-l1bf="ss-make">' + esc(t("make")) + '</button></div>' +
+      '<p class="l1bf-status" data-l1bf="ss-status" role="status"></p>' +
+      '<div data-l1bf="ss-result"></div>' +
+      '<div class="l1bf-row" data-l1bf="ss-actions" hidden>' +
+        '<button type="button" class="l1bf-btn" data-l1bf="ss-copy">' + esc(t("copy")) + '</button>' +
+        '<button type="button" class="l1bf-btn" data-l1bf="ss-print">' + esc(t("print")) + '</button>' +
+      '</div>' +
+    '</section>' +
+    '<section class="card l1bf-card" data-l1bf="display">' +
+      '<h2>' + esc(t("display")) + '</h2>' +
+      '<label style="display:block;margin-bottom:10px"><span style="font-weight:700">' + esc(t("language")) + '</span>' +
+      '<select class="l1bf-input" data-l1bf="lang-sel"><option value="ja">日本語</option><option value="en">English</option></select></label>' +
+      '<label style="display:block"><span style="font-weight:700">' + esc(t("fontSize")) + '</span>' +
+      '<select class="l1bf-input" data-l1bf="font-sel"><option value="std">' + esc(t("fsStd")) + '</option><option value="large">' + esc(t("fsLarge")) + '</option><option value="xlarge">' + esc(t("fsXLarge")) + '</option></select></label>' +
+    '</section>';
+  if (shareCard && shareCard.parentElement) {
+    shareCard.insertAdjacentHTML("afterend", seasonHtml);
+  } else if (settingsView) {
+    settingsView.insertAdjacentHTML("beforeend", seasonHtml);
+  }
+  if (settingsView) {
+    settingsView.insertAdjacentHTML("afterbegin",
+      '<div class="l1bf-banner" data-l1bf="banner" hidden>' +
+      '<p class="l1bf-bt">' + esc(t("backupT")) + '</p><p>' + esc(t("backupM")) + '</p>' +
+      '<button type="button" class="l1bf-btn gold" data-l1bf="backup-open">' + esc(t("backupBtn")) + '</button></div>');
+  }
+  /* share report print button */
+  var shareCopyBtn = $("#shareCopyBtn");
+  if (shareCopyBtn && !document.querySelector("[data-l1bf='share-print']")) {
+    shareCopyBtn.insertAdjacentHTML("afterend",
+      '<button type="button" class="l1bf-btn" data-l1bf="share-print">' + esc(t("printShare")) + '</button>');
+  }
+
+  /* ---------- backup banner (feature 12) ---------- */
+  function renderBanner() {
+    var last = AD.cfgGet("lastbackup", 0);
+    var need = !last || (Date.now() - Number(last) > 30 * 24 * 60 * 60 * 1000);
+    $all("[data-l1bf='banner']").forEach(function (b) { b.hidden = !need; });
+  }
+  var exportBtn = $("#exportBtn");
+  if (exportBtn) {
+    exportBtn.addEventListener("click", function () {
+      AD.cfgSet("lastbackup", Date.now());
+      setTimeout(renderBanner, 300);
+    });
+  }
+  $all("[data-l1bf='backup-open']").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var tab = $(CFG.settingsTabSel);
+      if (tab) tab.click();
+      setTimeout(function () { var eb = $("#exportBtn"); if (eb) eb.scrollIntoView({ block: "center" }); }, 450);
+    });
+  });
+
+  /* ---------- checklist (feature 2) ---------- */
+  function renderChecklist() {
+    var dateEl = $("[data-l1bf='check-date']");
+    if (dateEl) dateEl.textContent = "（" + fmtDate(curDate) + "）";
+    var ex = getExtra(curDate);
+    var goal = $("[data-l1bf='goal']");
+    if (goal && document.activeElement !== goal) goal.value = ex.check.goal || "";
+    var box = $("[data-l1bf='check-items']");
+    if (!box) return;
+    var items = checkItems();
+    if (editMode) {
+      box.innerHTML = items.map(function (it) {
+        return '<div class="l1bf-editrow"><input type="text" class="l1bf-input" data-edit-item="' + esc(it.id) + '" value="' + esc(it.label) + '" maxlength="60" />' +
+          '<button type="button" class="l1bf-btn danger" data-del-item="' + esc(it.id) + '">' + esc(t("del")) + '</button></div>';
+      }).join("") +
+      '<div class="l1bf-editrow"><input type="text" class="l1bf-input" data-l1bf="new-item" placeholder="' + esc(t("addItemPh")) + '" maxlength="60" />' +
+      '<button type="button" class="l1bf-btn gold" data-l1bf="add-item">' + esc(t("add")) + '</button></div>';
+    } else {
+      box.innerHTML = items.map(function (it) {
+        var on = ex.check.ids.indexOf(it.id) >= 0;
+        return '<label class="l1bf-check"><input type="checkbox" data-check-id="' + esc(it.id) + '"' + (on ? " checked" : "") + ' /><span>' + esc(it.label) + '</span></label>';
+      }).join("");
+    }
+    var tg = $("[data-l1bf='edit-toggle']");
+    if (tg) tg.textContent = editMode ? t("doneEdit") : t("editItems");
+  }
+  var checkRoot = $("[data-l1bf='checklist']");
+  if (checkRoot) {
+    checkRoot.addEventListener("change", function (e) {
+      var cb = e.target.closest("[data-check-id]");
+      if (cb) {
+        var ex = getExtra(curDate);
+        var id = cb.getAttribute("data-check-id");
+        var i = ex.check.ids.indexOf(id);
+        if (cb.checked && i < 0) ex.check.ids.push(id);
+        if (!cb.checked && i >= 0) ex.check.ids.splice(i, 1);
+        setExtra(curDate, ex);
+        return;
+      }
+      var ei = e.target.closest("[data-edit-item]");
+      if (ei) {
+        var items = checkItems();
+        items.forEach(function (it) { if (it.id === ei.getAttribute("data-edit-item")) it.label = ei.value; });
+        AD.checkSet(items);
+      }
+    });
+    var goalTimer = null;
+    checkRoot.addEventListener("input", function (e) {
+      if (e.target.matches("[data-l1bf='goal']")) {
+        var v = e.target.value;
+        clearTimeout(goalTimer);
+        goalTimer = setTimeout(function () {
+          var ex = getExtra(curDate); ex.check.goal = v; setExtra(curDate, ex);
+        }, 350);
+      }
+    });
+    checkRoot.addEventListener("click", function (e) {
+      if (e.target.closest("[data-l1bf='edit-toggle']")) { editMode = !editMode; renderChecklist(); return; }
+      var del = e.target.closest("[data-del-item]");
+      if (del) {
+        var items = checkItems().filter(function (it) { return it.id !== del.getAttribute("data-del-item"); });
+        AD.checkSet(items); renderChecklist(); return;
+      }
+      if (e.target.closest("[data-l1bf='add-item']")) {
+        var inp = $("[data-l1bf='new-item']");
+        var label = (inp.value || "").trim();
+        if (!label) return;
+        var items2 = checkItems();
+        items2.push({ id: "c" + Date.now(), label: label });
+        AD.checkSet(items2); renderChecklist();
+      }
+    });
+  }
+
+  /* ---------- extras: condition / injury / practice / videos (features 6,7,10) ---------- */
+  function chipHtml(kind, id, label, on) {
+    return '<button type="button" class="l1bf-chip' + (on ? " on" : "") + '" data-' + kind + '="' + esc(id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + '</button>';
+  }
+  function renderExtras() {
+    var dateEl = $("[data-l1bf='extra-date']");
+    if (dateEl) dateEl.textContent = "（" + fmtDate(curDate) + "）";
+    var ex = getExtra(curDate);
+    var condBox = $("[data-l1bf='cond-chips']");
+    if (condBox) {
+      condBox.innerHTML = [["good", t("condGood")], ["ok", t("condOk")], ["bad", t("condBad")]].map(function (c) {
+        return chipHtml("cond", c[0], c[1], ex.cond === c[0]);
+      }).join("");
+    }
+    var partBox = $("[data-l1bf='part-chips']");
+    if (partBox) {
+      partBox.innerHTML = PARTS.map(function (p) { return chipHtml("part", p[0], p[1], ex.parts.indexOf(p[0]) >= 0); }).join("");
+    }
+    var memo = $("[data-l1bf='inj-memo']");
+    if (memo && document.activeElement !== memo) memo.value = ex.injMemo || "";
+    var prBox = $("[data-l1bf='practice-chips']");
+    if (prBox) {
+      prBox.innerHTML = CFG.practice.map(function (m) { return chipHtml("practice", m, m, ex.practice.indexOf(m) >= 0); }).join("");
+    }
+    var vBox = $("[data-l1bf='video-list']");
+    if (vBox) {
+      vBox.innerHTML = (ex.videos || []).map(function (u, i) {
+        return '<div class="l1bf-vidrow"><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u) + '</a>' +
+          '<button type="button" class="l1bf-btn danger" data-del-video="' + i + '">' + esc(t("del")) + '</button></div>';
+      }).join("");
+    }
+  }
+  var extrasRoot = $("[data-l1bf='extras']");
+  if (extrasRoot) {
+    extrasRoot.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-cond]");
+      if (c) {
+        var ex = getExtra(curDate);
+        var v = c.getAttribute("data-cond");
+        ex.cond = ex.cond === v ? "" : v;
+        setExtra(curDate, ex); renderExtras(); return;
+      }
+      var p = e.target.closest("[data-part]");
+      if (p) {
+        var ex2 = getExtra(curDate);
+        var id = p.getAttribute("data-part");
+        var i = ex2.parts.indexOf(id);
+        if (i >= 0) ex2.parts.splice(i, 1); else ex2.parts.push(id);
+        setExtra(curDate, ex2); renderExtras(); renderInjury(); return;
+      }
+      var pr = e.target.closest("[data-practice]");
+      if (pr) {
+        var ex3 = getExtra(curDate);
+        var m = pr.getAttribute("data-practice");
+        var j = ex3.practice.indexOf(m);
+        if (j >= 0) ex3.practice.splice(j, 1); else ex3.practice.push(m);
+        setExtra(curDate, ex3); renderExtras(); return;
+      }
+      if (e.target.closest("[data-l1bf='video-add']")) {
+        var inp = $("[data-l1bf='video-input']");
+        var u = (inp.value || "").trim();
+        if (!/^https?:\/\//i.test(u)) return;
+        var ex4 = getExtra(curDate);
+        ex4.videos = ex4.videos || []; ex4.videos.push(u);
+        setExtra(curDate, ex4); inp.value = ""; renderExtras(); return;
+      }
+      var dv = e.target.closest("[data-del-video]");
+      if (dv) {
+        var ex5 = getExtra(curDate);
+        ex5.videos.splice(Number(dv.getAttribute("data-del-video")), 1);
+        setExtra(curDate, ex5); renderExtras();
+      }
+    });
+    var memoTimer = null;
+    extrasRoot.addEventListener("input", function (e) {
+      if (e.target.matches("[data-l1bf='inj-memo']")) {
+        var v = e.target.value;
+        clearTimeout(memoTimer);
+        memoTimer = setTimeout(function () {
+          var ex = getExtra(curDate); ex.injMemo = v; setExtra(curDate, ex); renderInjury();
+        }, 350);
+      }
+    });
+  }
+
+  /* ---------- calendar + streak (feature 1) ---------- */
+  function computeStreak(dates) {
+    var set = {}; dates.forEach(function (d) { set[d] = true; });
+    var cur = todayKey();
+    if (!set[cur]) cur = addDays(cur, -1);
+    if (!set[cur]) return 0;
+    var n = 0;
+    while (set[cur]) { n++; cur = addDays(cur, -1); }
+    return n;
+  }
+  function renderCalendar() {
+    var grid = $("[data-l1bf='cal-grid']");
+    if (!grid) return;
+    var dates = AD.dates();
+    var set = {}; dates.forEach(function (d) { set[d] = true; });
+    var st = $("[data-l1bf='streak']"); if (st) st.textContent = computeStreak(dates);
+    var now = new Date();
+    var monthPrefix = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-";
+    var mc = $("[data-l1bf='month-count']");
+    if (mc) mc.textContent = dates.filter(function (d) { return d.indexOf(monthPrefix) === 0; }).length;
+    if (!calCursor) calCursor = { y: now.getFullYear(), m: now.getMonth() };
+    var title = $("[data-l1bf='cal-title']");
+    if (title) title.textContent = LANG === "en" ? (calCursor.y + " / " + (calCursor.m + 1)) : (calCursor.y + "年" + (calCursor.m + 1) + "月");
+    var first = new Date(calCursor.y, calCursor.m, 1);
+    var startOffset = (first.getDay() + 6) % 7; /* Monday start */
+    var start = new Date(calCursor.y, calCursor.m, 1 - startOffset);
+    var html = t("dow").map(function (d) { return '<div class="l1bf-cal-dow">' + esc(d) + '</div>'; }).join("");
+    var tk = todayKey();
+    for (var i = 0; i < 42; i++) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var k = keyOf(d);
+      var dim = d.getMonth() !== calCursor.m;
+      html += '<button type="button" class="l1bf-cal-cell' + (dim ? " dim" : "") + (k === tk ? " today" : "") + '" data-cal-date="' + k + '">' + d.getDate() + (set[k] ? '<span class="dot"></span>' : "") + '</button>';
+    }
+    grid.innerHTML = html;
+  }
+  var calRoot = $("[data-l1bf='calendar']");
+  if (calRoot) {
+    calRoot.addEventListener("click", function (e) {
+      if (e.target.closest("[data-l1bf='cal-prev']")) { calCursor.m--; if (calCursor.m < 0) { calCursor.m = 11; calCursor.y--; } renderCalendar(); return; }
+      if (e.target.closest("[data-l1bf='cal-next']")) { calCursor.m++; if (calCursor.m > 11) { calCursor.m = 0; calCursor.y++; } renderCalendar(); return; }
+      var cell = e.target.closest("[data-cal-date]");
+      if (cell) gotoDate(cell.getAttribute("data-cal-date"));
+    });
+  }
+  function gotoDate(date) {
+    var inp = $(CFG.dateInputSel);
+    if (inp) {
+      inp.value = date;
+      inp.dispatchEvent(new Event("change", { bubbles: true }));
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    var tab = $(CFG.tabBtnSel);
+    if (tab) tab.click();
+    curDate = date;
+    setTimeout(function () { renderDateBound(); window.scrollTo(0, 0); }, 120);
+  }
+
+  /* ---------- injury history (feature 6) ---------- */
+  function renderInjury() {
+    var box = $("[data-l1bf='injury-list']");
+    if (!box) return;
+    var all = AD.extraAll();
+    var rows = Object.keys(all).filter(function (d) {
+      var e = all[d]; return (e.parts && e.parts.length) || (e.injMemo && e.injMemo.trim());
+    }).sort().reverse();
+    if (!rows.length) { box.innerHTML = '<p class="l1bf-note">' + esc(t("noInjury")) + '</p>'; return; }
+    box.innerHTML = rows.map(function (d) {
+      var e = all[d];
+      var parts = (e.parts || []).map(partLabel).join("・");
+      return '<div class="l1bf-list-row"><span class="d">' + esc(fmtDate(d)) + '</span>' +
+        (parts ? '<div>' + esc(t("parts")) + '：' + esc(parts) + '</div>' : "") +
+        (e.injMemo ? '<div>' + esc(t("memo")) + '：' + esc(e.injMemo) + '</div>' : "") +
+        '<label class="l1bf-check"><input type="checkbox" data-recovered="' + esc(d) + '"' + (e.recovered ? " checked" : "") + ' /><span>' + esc(t("recovered")) + '</span></label></div>';
+    }).join("");
+  }
+  var injRoot = $("[data-l1bf='injury-history']");
+  if (injRoot) {
+    injRoot.addEventListener("change", function (e) {
+      var cb = e.target.closest("[data-recovered]");
+      if (cb) {
+        var ex = getExtra(cb.getAttribute("data-recovered"));
+        ex.recovered = cb.checked;
+        setExtra(cb.getAttribute("data-recovered"), ex);
+      }
+    });
+  }
+
+/* ---------- opponent memos (feature 4, PRO only) ---------- */
+var oppEditTeam = null;
+function renderOpponents() {
+if (!CFG.pro) return;
+var list = $("[data-l1bf='opp-list']");
+var form = $("[data-l1bf='opp-form']");
+if (!list ||!form) return;
+var opps = AD.oppGet() || {};
+var teams = Object.keys(opps).sort();
+list.innerHTML = teams.length? teams.map(function (team) {
+var o = opps[team];
+var lines = CFG.oppFields.map(function (f) {
+return o[f[0]]? '<div>' + esc(f[1]) + '：' + esc(o[f[0]]) + '</div>': "";
+}).join("");
+return '<div class="l1bf-list-row"><span class="d">' + esc(team) + '</span>' + lines +
+'<div class="l1bf-row" style="margin-top:4px"><button type="button" class="l1bf-btn" data-opp-edit="' + esc(team) + '">' + esc(t("edit")) + '</button>' +
+'<button type="button" class="l1bf-btn danger" data-opp-del="' + esc(team) + '">' + esc(t("del")) + '</button></div></div>';
+}).join(""): '<p class="l1bf-note">' + esc(t("oppEmpty")) + '</p>';
+var cur = oppEditTeam && opps[oppEditTeam]? opps[oppEditTeam]: {};
+form.innerHTML =
+'<div style="margin-top:10px"><label style="display:block"><span style="font-weight:700">' + esc(t("oppTeam")) + '</span>' +
+'<input type="text" class="l1bf-input" data-l1bf="opp-team" maxlength="60" placeholder="' + esc(t("oppTeamPh")) + '" value="' + esc(oppEditTeam || "") + '" /></label>' +
+CFG.oppFields.map(function (f) {
+return '<label style="display:block;margin-top:8px"><span style="font-weight:700">' + esc(f[1]) + '</span>' +
+'<textarea class="l1bf-ta" data-opp-field="' + esc(f[0]) + '" rows="2" maxlength="500">' + esc(cur[f[0]] || "") + '</textarea></label>';
+}).join("") +
+'<div class="l1bf-row" style="margin-top:8px"><button type="button" class="l1bf-btn gold" data-l1bf="opp-save">' + esc(t("save")) + '</button>' +
+'<span class="l1bf-status ok" data-l1bf="opp-status" role="status"></span></div></div>';
+}
+var oppRoot = $("[data-l1bf='opponents']");
+if (oppRoot) {
+oppRoot.addEventListener("click", function (e) {
+var ed = e.target.closest("[data-opp-edit]");
+if (ed) { oppEditTeam = ed.getAttribute("data-opp-edit"); renderOpponents(); return;}
+var del = e.target.closest("[data-opp-del]");
+if (del) {
+var opps = AD.oppGet() || {};
+delete opps[del.getAttribute("data-opp-del")];
+AD.oppSet(opps);
+if (oppEditTeam === del.getAttribute("data-opp-del")) oppEditTeam = null;
+renderOpponents(); return;
+}
+if (e.target.closest("[data-l1bf='opp-save']")) {
+var team = ($("[data-l1bf='opp-team']").value || "").trim();
+if (!team) return;
+var opps2 = AD.oppGet() || {};
+var rec = {};
+$all("[data-opp-field]", oppRoot).forEach(function (ta) { rec[ta.getAttribute("data-opp-field")] = ta.value;});
+opps2[team] = rec;
+AD.oppSet(opps2);
+oppEditTeam = team;
+renderOpponents();
+var st = $("[data-l1bf='opp-status']"); if (st) st.textContent = t("saved");
+}
+});
+}
+
+/* ---------- season summary (features 3,7,8) ---------- */
+function periodRange(p) {
+var tk = todayKey();
+if (p === "month") {
+var a = tk.split("-");
+var last = new Date(Number(a[0]), Number(a[1]), 0).getDate();
+return { from: a[0] + "-" + a[1] + "-01", to: a[0] + "-" + a[1] + "-" + pad(last), label: t("month")};
+}
+if (p === "all") return { from: null, to: null, label: t("all")};
+if (p === "custom") {
+var f = $("[data-l1bf='ss-from']"), u = $("[data-l1bf='ss-to']");
+return { from: f && f.value? f.value: null, to: u && u.value? u.value: null, label: t("custom")};
+}
+var dow = (parseKey(tk).getDay() + 6) % 7;
+var from = addDays(tk, -dow);
+return { from: from, to: addDays(from, 6), label: t("week")};
+}
+function practiceCounts(from, to) {
+var all = AD.extraAll();
+var counts = {};
+Object.keys(all).forEach(function (d) {
+if (from && d < from) return;
+if (to && d > to) return;
+(all[d].practice || []).forEach(function (m) { counts[m] = (counts[m] || 0) + 1;});
+});
+return counts;
+}
+function buildSeason() {
+var range = periodRange(ssPeriod);
+var res = AD.stats(range.from, range.to);
+var prof = AD.profile() || {};
+var name = (prof.name || "").trim();
+var pc = practiceCounts(range.from, range.to);
+var pcKeys = Object.keys(pc).sort(function (a, b) { return pc[b] - pc[a];});
+var lines = [];
+lines.push("【" + t("seasonTitle") + "】" + range.label + (range.from? "（" + range.from + "〜" + (range.to || "") + "）": ""));
+if (name) lines.push(t("nameLbl") + "：" + name);
+var html = '<div data-l1bf="ss-print" style="margin-top:10px">';
+html += '<p style="font-weight:800">' + esc(range.label) + (range.from? "（" + esc(range.from) + "〜" + esc(range.to || "") + "）": "") + '</p>';
+if (name) { html += '<p>' + esc(t("nameLbl")) + '：' + esc(name) + '</p>';}
+var recRow = null;
+res.rows.forEach(function (r) { if (r[0] === "recorded") recRow = r; });
+if (!res.rows.length || (recRow && Number(recRow[1]) === 0)) {
+html += '<p class="l1bf-note">' + esc(t("noData")) + '</p>';
+lines.push(t("noData"));
+}
+res.rows.forEach(function (r) {
+html += '<div class="l1bf-kv"><span>' + esc(rowLabel(r[0])) + '</span><b>' + esc(r[1]) + '</b></div>';
+lines.push(rowLabel(r[0]) + "：" + r[1]);
+});
+if (pcKeys.length) {
+html += '<p class="l1bf-sec">' + esc(t("practiceCount")) + '</p>';
+lines.push(""); lines.push("■" + t("practiceCount"));
+pcKeys.forEach(function (m) {
+html += '<div class="l1bf-kv"><span>' + esc(m) + '</span><b>' + pc[m] + '</b></div>';
+lines.push(m + "：" + pc[m]);
+});
+}
+if (res.reflection) {
+var rf = res.reflection;
+html += '<p class="l1bf-sec">' + esc(t("reflection")) + '（' + esc(fmtDate(rf.date)) + '）</p>';
+lines.push(""); lines.push("■" + t("reflection") + "（" + rf.date + "）");
+if (rf.goods && rf.goods.length) { html += '<div>' + esc(t("goods")) + '：' + esc(rf.goods.join("／")) + '</div>'; lines.push(t("goods") + "：" + rf.goods.join("／"));}
+if (rf.issues) { html += '<div>' + esc(t("issues")) + '：' + esc(rf.issues) + '</div>'; lines.push(t("issues") + "：" + rf.issues);}
+if (rf.nextGoal) { html += '<div>' + esc(t("nextGoal")) + '：' + esc(rf.nextGoal) + '</div>'; lines.push(t("nextGoal") + "：" + rf.nextGoal);}
+if (rf.oneLine) { html += '<div>' + esc(t("oneLine")) + '：' + esc(rf.oneLine) + '</div>'; lines.push(t("oneLine") + "：" + rf.oneLine);}
+}
+html += '</div>';
+var box = $("[data-l1bf='ss-result']");
+if (box) box.innerHTML = html;
+var act = $("[data-l1bf='ss-actions']");
+if (act) act.hidden = false;
+ssCache = lines.join("\n");
+var st = $("[data-l1bf='ss-status']");
+if (st) { st.textContent = ""; st.className = "l1bf-status";}
+}
+var seasonRoot = $("[data-l1bf='season']");
+if (seasonRoot) {
+seasonRoot.addEventListener("click", function (e) {
+var chip = e.target.closest("[data-ss]");
+if (chip) {
+ssPeriod = chip.getAttribute("data-ss");
+$all("[data-ss]", seasonRoot).forEach(function (c) {
+var on = c.getAttribute("data-ss") === ssPeriod;
+c.classList.toggle("on", on);
+c.setAttribute("aria-pressed", on? "true": "false");
+});
+var custom = $("[data-l1bf='ss-custom']");
+if (custom) custom.hidden = ssPeriod!== "custom";
+return;
+}
+if (e.target.closest("[data-l1bf='ss-make']")) { buildSeason(); return;}
+if (e.target.closest("[data-l1bf='ss-copy']")) {
+var st = $("[data-l1bf='ss-status']");
+if (!ssCache) return;
+function done() { if (st) { st.textContent = t("copied"); st.className = "l1bf-status ok";}}
+function fail() { if (st) { st.textContent = t("copyFail"); st.className = "l1bf-status err";}}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(ssCache).then(done, function () { if (fallbackCopy(ssCache)) done(); else fail();});
+} else if (fallbackCopy(ssCache)) { done();} else { fail();}
+return;
+}
+if (e.target.closest("[data-l1bf='ss-print']")) {
+var area = $("[data-l1bf='ss-print']");
+if (area) printArea(area);
+}
+});
+var firstChip = seasonRoot.querySelector("[data-ss='week']");
+if (firstChip) { firstChip.classList.add("on"); firstChip.setAttribute("aria-pressed", "true");}
+}
+function fallbackCopy(text) {
+try {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+var ok = document.execCommand("copy");
+document.body.removeChild(ta);
+return!!ok;
+} catch (e) { return false;}
+}
+var sharePrintBtn = $("[data-l1bf='share-print']");
+if (sharePrintBtn) {
+sharePrintBtn.addEventListener("click", function () {
+var view = $("#shareReportView");
+if (view) printArea(view);
+});
+}
+function printArea(el) {
+$all(".l1bf-print-area").forEach(function (x) { x.classList.remove("l1bf-print-area");});
+el.classList.add("l1bf-print-area");
+document.body.classList.add("l1bf-printing");
+setTimeout(function () {
+try { window.print();} catch (e) { /* ignore */}
+setTimeout(function () {
+document.body.classList.remove("l1bf-printing");
+el.classList.remove("l1bf-print-area");
+}, 600);
+}, 60);
+}
+
+/* ---------- display settings (features 9,13) ---------- */
+function applyFont() {
+var v = AD.cfgGet("font", "std");
+var scale = v === "large"? 1.15: v === "xlarge"? 1.3: 1;
+if (CFG.fontMode === "zoom") {
+document.body.style.zoom = scale === 1? "": String(scale);
+} else {
+document.documentElement.style.fontSize = scale === 1? "": (16 * scale) + "px";
+}
+var sel = $("[data-l1bf='font-sel']");
+if (sel) sel.value = v;
+}
+var dispRoot = $("[data-l1bf='display']");
+if (dispRoot) {
+var langSel = $("[data-l1bf='lang-sel']");
+if (langSel) {
+langSel.value = LANG;
+langSel.addEventListener("change", function () {
+AD.cfgSet("lang", langSel.value === "en"? "en": "ja");
+location.reload();
+});
+}
+var fontSel = $("[data-l1bf='font-sel']");
+if (fontSel) fontSel.addEventListener("change", function () { AD.cfgSet("font", fontSel.value); applyFont();});
+}
+
+/* ---------- voice input (feature 5) ---------- */
+function attachVoice() {
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) return;
+$all("textarea", diaryView).forEach(function (ta) {
+if (ta.classList.contains("l1bf-novoice") || ta.id === "pitchQuickText" || ta.getAttribute("data-l1bf-mic")) return;
+ta.setAttribute("data-l1bf-mic", "1");
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "l1bf-mic";
+btn.textContent = "🎤 " + t("voice");
+btn.setAttribute("aria-label", t("voice"));
+ta.insertAdjacentElement("afterend", btn);
+btn.addEventListener("click", function () {
+if (btn.classList.contains("rec")) return;
+var rec;
+try { rec = new SR();} catch (e) { return;}
+rec.lang = LANG === "en"? "en-US": "ja-JP";
+rec.interimResults = false;
+rec.maxAlternatives = 1;
+btn.classList.add("rec");
+var orig = btn.textContent;
+btn.textContent = t("listening");
+rec.onresult = function (ev) {
+var txt = "";
+for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+if (txt) {
+var sep = ta.value && LANG === "en"? " ": "";
+ta.value = ta.value + sep + txt;
+ta.dispatchEvent(new Event("input", { bubbles: true}));
+ta.dispatchEvent(new Event("change", { bubbles: true}));
+}
+};
+function end() { btn.classList.remove("rec"); btn.textContent = orig;}
+rec.onend = end;
+rec.onerror = end;
+btn.onclick = function () { try { rec.stop();} catch (e) { /* ignore */}};
+try { rec.start();} catch (e) { end();}
+});
+});
+}
+
+/* ---------- i18n for existing UI (feature 9) ---------- */
+var DICT = {"1分モード":"1-Minute Mode","← 前の日":"← Prev Day","← 戻る":"← Back","うまくいかなかったプレー":"Plays to Improve","すべての記録を削除する":"Delete All Records","できたこと":"What Went Well","まだ日誌がありません":"No diary entries yet","まだ記録がありません":"No records yet","よかったプレー":"Good Plays","アシスト":"Assists","キャンセル":"Cancel","キーワードで探す（相手・課題・メモなど）":"Search by Keyword (opponent, issues, notes)","クリーンシート":"Clean Sheets","グラウンド":"Ground","グローブケア":"Glove Care","グローブサイズ":"Glove Size","コンディション":"Condition","コーチと共有":"Share with Coach","ゴール":"Goals","サイズガイド":"Size Guide","サブ":"Sub","シュート":"Shots","ジュニア版":"Junior","セーブ":"Saves","セーブ率":"Save %","チーム":"Team","テキストをコピー":"Copy Text","データのバックアップ":"Data Backup","バックアップを保存する":"Save Backup","バックアップを書き出す":"Export Backup","バックアップを読み込む":"Import Backup","バックアップファイルを選ぶ":"Choose Backup File","プロフィール":"Profile","プロフィール・目標":"Profile & Goals","ホーム画面に追加する":"Add to Home Screen","ポジション":"Position","メイン":"Main","メモ":"Memo","レギュラー版":"Regular","レビュー":"Review","中学生〜一般向け":"Junior High & Up","今年の目標":"This Year's Goal","今日の一行":"Today's One Line","今日の目標":"Today's Goal","今日へ":"Today","今月":"This Month","今月の目標":"This Month's Goal","今週":"This Week","体重":"Weight","使い方":"How to Use","使用グローブ（L1B）":"Gloves (L1B)","保存する":"Save","全期間":"All Time","共有ファイルを書き出す":"Export Share File","共有ファイルを選ぶ":"Choose Share File","共有レポートを作る":"Create Share Report","出場時間":"Minutes","利き足":"Dominant Foot","削除する":"Delete","前の日":"Previous Day","前回からの続き":"Continue from Last Time","前回の記録":"Previous Record","勝ち":"Win","合計":"Total","名前":"Name","天気":"Weather","失点":"Goals Conceded","完了":"Done","対戦相手":"Opponent","将来の目標":"Future Goal","小学生向け":"Elementary","平均":"Average","引き分け":"Draw","強み":"Strength","成長":"Growth","成長グラフ":"Growth Chart","成長・ガイド":"Growth & Guide","戻る":"Back","振り返り":"Reflection","日付を指定":"Pick a Date","日誌":"Diary","映像レビュー":"Video Review","書き出す":"Export","最新の振り返り":"Latest Reflection","月間":"Monthly","月間レビュー":"Monthly Review","有":"Yes","次の日":"Next Day","次の日 →":"Next Day →","次の目標":"Next Goal","無":"No","目標":"Goals","直近の記録":"Recent Records","直近の試合":"Recent Matches","相手チーム":"Opponent Team","確認":"Confirm","節目バッジ":"Milestone Badges","簡単モード":"Simple Mode","統計":"Stats","続けよう":"Keep Going","編集":"Edit","練習":"Practice","背番号":"Number","自己評価の平均":"Self Rating Average","被シュート":"Shots Faced","記録した日数":"Days Recorded","記録の削除":"Delete Records","記録一覧":"Records","設定・データ":"Settings & Data","試合":"Match","試合分析":"Match Analysis","試合数":"Matches","読み込む":"Import","読み込んだ選手を見る":"View Imported Players","課題":"Issues","負け":"Loss","身長":"Height","追加":"Add","通常モード":"Full Mode","通算スタッツ":"Career Stats","通算セーブ":"Total Saves","連続記録（日）":"Day Streak","週間":"Weekly","週間レビュー":"Weekly Review","配球の振り返り":"Distribution Review","閉じる":"Close"};
+function applyI18n() {
+if (LANG!== "en") return;
+var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+acceptNode: function (node) {
+if (!node.nodeValue ||!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+var p = node.parentElement;
+if (!p || p.closest(".l1bf-card,.l1bf-banner, script, style")) return NodeFilter.FILTER_REJECT;
+return NodeFilter.FILTER_ACCEPT;
+}
+});
+var nodes = [];
+while (walker.nextNode()) nodes.push(walker.currentNode);
+nodes.forEach(function (n) {
+var raw = n.nodeValue;
+var key = raw.trim();
+if (DICT[key]) n.nodeValue = raw.replace(key, DICT[key]);
+});
+$all("input[placeholder], textarea[placeholder]").forEach(function (el) {
+var ph = el.getAttribute("placeholder");
+if (ph && DICT[ph]) el.setAttribute("placeholder", DICT[ph]);
+});
+}
+
+/* ---------- refresh cycle ---------- */
+function renderDateBound() { renderChecklist(); renderExtras();}
+function renderAll() {
+renderBanner(); renderDateBound(); renderCalendar(); renderInjury(); renderOpponents();
+}
+function refreshDates() {
+var h = AD.dates().join(",");
+if (h!== datesHash) { datesHash = h; renderCalendar();}
+}
+var initDate = readDateInput();
+if (initDate) curDate = initDate;
+renderAll();
+applyFont();
+applyI18n();
+attachVoice();
+setTimeout(attachVoice, 1200);
+setInterval(function () {
+var d = readDateInput();
+if (d && d!== curDate) { curDate = d; renderDateBound();}
+refreshDates();
+}, 800);
+document.addEventListener("click", function (e) {
+if (e.target.closest("[data-tab],.tab-btn, [data-edition-btn]")) {
+setTimeout(function () { renderAll(); attachVoice();}, 400);
+}
+});
+})();
+
+</script>
+<!-- L1BF-END -->
+</body>
 </html>
