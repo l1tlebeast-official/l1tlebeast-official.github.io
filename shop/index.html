@@ -138,6 +138,8 @@ section + section{padding-top:0}
 .model-head h3{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.2}
 .model-head h3 .en{font-size:12px;color:var(--gold-dark);display:block;margin-bottom:6px}
 .model-head .desc{color:var(--gray);font-size:16px;max-width:36em;line-height:1.9}
+.model-head .fit-label{display:inline-block;background:var(--black);color:#fff;
+  font-size:12.5px;font-weight:800;letter-spacing:.06em;padding:4px 12px;white-space:nowrap}
 .model-head .price-from{margin-left:auto;font-weight:900;font-size:20px;white-space:nowrap}
 .model-head .price-from small{display:block;font-size:11px;color:var(--gray);font-weight:700;letter-spacing:.1em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
@@ -530,6 +532,7 @@ footer .logo img{height:44px}
       <div class="en">Size Guide</div>
       <h2>サイズの選び方</h2>
       <p>GKグローブは、サイズが合ってこそ指を守れます。測り方は3ステップです。</p>
+      <p>フィットはモデルごとに異なります。JAPAN 001は標準、IMPACTはタイト、BEAST No.は標準（ややワイド）、B-STRIKE NEOはワイドです。</p>
     </div>
     <div class="size-grid">
       <div>
@@ -786,9 +789,10 @@ const MODELS = [
   line:"指を守る設計。4〜7号、ジュニアGKのために。",
   desc:"指を守るために生まれた、L1Bの原点。<span class=\"nw\">ネガティブカット</span>で指に沿い、取り外し式フィンガーセーバー「FLEX GUARD」を<span class=\"nw\">搭載。</span>4〜7号、<span class=\"nw\">ジュニアGKのために。</span>",
   from:"¥9,350",
+  fitName:"標準",
   sizes:["4号","5号","6号","7号"],
-  spec:{カット:"ネガティブカット",フィット:"タイトめ（指に沿う）",対応サイズ:"4〜7号",搭載技術:"BEAST CONTACT／FLEX GUARD／INNER LOCK／SOLO FIT／LONG LIFE"},
-  fit:"タイトめの作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。幅と長さが別の号にかかる場合は、大きめの号をどうぞ。",
+  spec:{カット:"ネガティブカット",フィット:"標準",対応サイズ:"4〜7号",搭載技術:"BEAST CONTACT／FLEX GUARD／INNER LOCK／SOLO FIT／LONG LIFE"},
+  fit:"標準的な作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。幅と長さが別の号にかかる場合は、大きめの号をどうぞ。",
   products:[
     {id:"japan001-camo", color:"CAMO WHITE", img:"japan001-camo-1.jpg", price:9350, base:162761203, gal:["japan001-camo-g01.jpg","japan001-camo-g02.jpg","japan001-camo-g03.jpg","japan001-camo-g04.jpg","japan001-camo-g05.jpg"]},
     {id:"japan001-bt", color:"BLACK × ターコイズ", img:"japan001-bt-1.jpg", price:9350, base:162035647, gal:["japan001-bt-g01.jpg","japan001-bt-g02.jpg","japan001-bt-g03.jpg","japan001-bt-g04.jpg","japan001-bt-g05.jpg"]}
@@ -797,8 +801,9 @@ const MODELS = [
   line:"ハイブリッドカット。河田晃兵<span class=\"nw\">選手 監修。</span>",
   desc:"面で取る、ハイブリッドカット。キャッチ率の向上を目指した一双。<span class=\"nw\">ヴァンフォーレ甲府</span>・河田晃兵選手の監修モデルです。",
   from:"¥9,900",
-  spec:{カット:"ハイブリッドカット",フィット:"標準（面で取る設計）",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",監修:"河田晃兵 選手（ヴァンフォーレ甲府）"},
-  fit:"標準的な作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。迷ったら大きめの号をどうぞ。",
+  fitName:"標準（ややワイド）",
+  spec:{カット:"ハイブリッドカット",フィット:"標準（ややワイド）",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",監修:"河田晃兵 選手（ヴァンフォーレ甲府）"},
+  fit:"標準（ややワイド）な作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。迷ったら大きめの号をどうぞ。",
   products:[
     {id:"beast-turq", color:"ターコイズ", img:"beast-turq-1.jpg", price:9900, base:168316254, gal:["beast-turq-g01.jpg","beast-turq-g02.jpg","beast-turq-g03.jpg","beast-turq-g04.jpg"]},
     {id:"beast-pink", color:"ピンク", img:"beast-pink-1.jpg", price:9900, base:168316279, gal:["beast-pink-g01.jpg","beast-pink-g02.jpg","beast-pink-g03.jpg","beast-pink-g04.jpg"]},
@@ -811,7 +816,8 @@ const MODELS = [
   line:"ロールフィンガー／ワイドフィット。<span class=\"nw\">宮本流維選手</span> 着用。",
   desc:"ロールフィンガーのワイドフィット。ゆとりのある作りで、面でしっかり取る<span class=\"nw\">タイプ。</span>FC琉球・宮本流維選手の着用モデルです。",
   from:"¥9,900",
-  spec:{カット:"ロールフィンガー",フィット:"ワイドフィット（ゆとり重視）",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",着用:"宮本流維 選手（FC琉球）"},
+  fitName:"ワイド",
+  spec:{カット:"ロールフィンガー",フィット:"ワイド",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",着用:"宮本流維 選手（FC琉球）"},
   fit:"ワイドフィットで、ゆとりのある作りです。指が細めの方は、普段の号から始めてください。迷ったらDMでご相談を。",
   products:[
     {id:"bstrike-ele", color:"レ・エレファン", img:"bstrike-ele-1.jpg", price:9900, base:164729431, gal:["bstrike-ele-g01.jpg","bstrike-ele-g02.jpg","bstrike-ele-g03.jpg","bstrike-ele-g04.jpg"]},
@@ -822,6 +828,7 @@ const MODELS = [
   line:"ロールフィンガー／タイトフィット。<span class=\"nw\">栗栖汰志選手</span> 着用。",
   desc:"ロールフィンガーのタイトフィット。指先の感覚を大切にするGKへ。藤枝MYFC・栗栖汰志選手の着用モデルです。",
   from:"¥11,000",
+  fitName:"タイト",
   spec:{カット:"ロールフィンガー",フィット:"タイト（指先感覚重視）",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",着用:"栗栖汰志 選手（藤枝MYFC）"},
   fit:"タイトな作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。窮屈さが不安な方は、大きめの号をどうぞ。",
   products:[
@@ -887,6 +894,7 @@ MODELS.forEach(m => {
     <div class="model-head">
       <h3><span class="en">${m.en}</span>${m.name}</h3>
       <div class="desc">${m.desc}</div>
+      ${m.fitName ? `<div class="fit-label">フィット：${m.fitName}</div>` : ""}
       <div class="price-from"><small>PRICE</small>${m.from}〜</div>
     </div>
     <div class="cards">${cards}</div>`;
