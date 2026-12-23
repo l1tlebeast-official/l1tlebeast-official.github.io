@@ -15,7 +15,7 @@
 html{scroll-behavior:smooth}
 body{
   font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
-  color:var(--ink); background:var(--paper); line-height:1.75;
+  color:var(--ink); background:var(--paper); line-height:1.9;
   -webkit-font-smoothing:antialiased; font-size:16px;
 }
 img{display:block;max-width:100%}
@@ -24,14 +24,14 @@ h1,h2,h3,h4{text-wrap:balance}
 p{overflow-wrap:break-word}
 p,.cline,.desc,blockquote,.finder-note,.review-card .who{text-wrap:pretty}
 .nw{white-space:nowrap}
-#gloves,#technology,#size,#reviews,#story,#guide,#lbclub{scroll-margin-top:84px}
+#gloves,#technology,#size,#reviews,#story,#guide,#lbclub,#instagram{scroll-margin-top:84px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .en{letter-spacing:.22em;font-weight:700;text-transform:uppercase}
 .gold{color:var(--gold)}
 
 /* ---------- top bar ---------- */
 .topbar{background:var(--gold);color:#141414;text-align:center;
-  font-size:13px;font-weight:700;letter-spacing:.06em;padding:9px 16px}
+  font-size:14px;font-weight:700;letter-spacing:.06em;padding:9px 16px}
 .topbar b{background:#141414;color:#fff;padding:1px 8px;margin-right:10px;letter-spacing:.12em}
 
 /* ---------- header ---------- */
@@ -57,7 +57,7 @@ nav.main a.club:hover{background:var(--gold);color:#141414}
 .hero-text .en{color:var(--gold);font-size:12px;margin-bottom:26px}
 .hero-text h1{font-size:clamp(30px,3.9vw,47px);line-height:1.42;font-weight:900;letter-spacing:.02em}
 .hero-text h1 .u{box-shadow:inset 0 -0.42em 0 rgba(186,154,84,.45)}
-.hero-text p{margin-top:28px;color:#cfcfcf;font-size:16.5px;max-width:32em}
+.hero-text p{margin-top:28px;color:#cfcfcf;font-size:16.5px;max-width:32em;line-height:1.95}
 .hero-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;
   padding:14px 30px;font-weight:800;letter-spacing:.08em;font-size:15px;text-decoration:none;
@@ -80,12 +80,12 @@ nav.main a.club:hover{background:var(--gold);color:#141414}
 .fact:first-child{border-left:0}
 .fact .num{font-size:30px;font-weight:900;line-height:1.15}
 .fact .num span{color:var(--gold)}
-.fact p{font-size:13.5px;color:var(--gray);margin-top:6px;line-height:1.6}
+.fact p{font-size:15px;color:var(--gray);margin-top:6px;line-height:1.8}
 
 /* ---------- proof ---------- */
 .proof{background:var(--mist);border-bottom:1px solid var(--line)}
 .proof-in{max-width:var(--max);margin:0 auto;padding:44px 24px}
-.proof .en{font-size:11px;color:var(--gold-dark);text-align:center}
+.proof .en{font-size:12px;color:var(--gold-dark);text-align:center}
 .proof h2{text-align:center;font-size:21px;font-weight:900;margin:10px 0 26px}
 .proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .proof-card{background:#fff;border:1px solid var(--line);padding:20px 18px}
@@ -99,32 +99,33 @@ nav.main a.club:hover{background:var(--gold);color:#141414}
   display:flex;align-items:center;justify-content:center;font-size:21px;padding-left:4px;
   box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .vfacade .vlabel{position:absolute;left:0;right:0;bottom:0;background:rgba(10,10,10,.78);
-  color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;padding:8px 12px}
+  color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;padding:8px 12px}
 .vfacade.playing{aspect-ratio:auto;cursor:default}
 .vfacade video{width:100%;display:block;background:#000}
-.proof-card .plink{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;
+.proof-card .plink{display:inline-block;margin-top:12px;padding:6px 0;font-size:14px;font-weight:800;
   letter-spacing:.05em;color:var(--gold-dark);text-decoration:none;border-bottom:2px solid var(--gold)}
 .proof-card .plink:hover{color:var(--black)}
 .proof-card .role{font-size:11px;letter-spacing:.16em;color:var(--gold-dark);font-weight:800}
 .proof-card .name{font-size:19px;font-weight:900;margin-top:4px}
-.proof-card .team{font-size:13px;color:var(--gray)}
-.proof-card .model{margin-top:10px;font-size:13px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+.proof-card .team{font-size:14.5px;color:var(--gray)}
+.proof-card .model{margin-top:10px;font-size:14.5px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
 
 /* ---------- sections ---------- */
 section{padding:96px 0}
 section + section{padding-top:0}
 .sec-head{margin-bottom:44px}
-.sec-head .en{font-size:11.5px;color:var(--gold-dark)}
+.sec-head .en{font-size:12px;color:var(--gold-dark)}
 .sec-head h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.35;margin-top:10px}
-.sec-head p{color:var(--gray);margin-top:14px;max-width:44em}
+.sec-head p{color:var(--gray);margin-top:16px;max-width:44em;line-height:1.95}
+.sec-head p + p{margin-top:10px}
 
 /* ---------- story ---------- */
 .story{background:var(--black);color:#fff}
 .story-in{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
 .story-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/3.6}
-.story .en{color:var(--gold);font-size:11.5px}
+.story .en{color:var(--gold);font-size:12px}
 .story h2{font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.4;margin:14px 0 26px}
-.story p{color:#d6d6d6;margin-bottom:18px;font-size:16.5px}
+.story p{color:#d6d6d6;margin-bottom:20px;font-size:16.5px;line-height:1.95}
 .story p b{color:#fff}
 .story .sign{margin-top:30px;border-left:3px solid var(--gold);padding-left:18px;
   font-size:19px;font-weight:800;line-height:1.6}
@@ -136,7 +137,7 @@ section + section{padding-top:0}
   border-bottom:2px solid var(--black);padding-bottom:16px;margin-bottom:28px}
 .model-head h3{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.2}
 .model-head h3 .en{font-size:12px;color:var(--gold-dark);display:block;margin-bottom:6px}
-.model-head .desc{color:var(--gray);font-size:14.5px;max-width:36em}
+.model-head .desc{color:var(--gray);font-size:16px;max-width:36em;line-height:1.9}
 .model-head .price-from{margin-left:auto;font-weight:900;font-size:20px;white-space:nowrap}
 .model-head .price-from small{display:block;font-size:11px;color:var(--gray);font-weight:700;letter-spacing:.1em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
@@ -148,14 +149,14 @@ section + section{padding-top:0}
 .card .ph{background:var(--mist);aspect-ratio:1/1;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:5px;flex:1}
-.card .cname{font-weight:900;font-size:15.5px;line-height:1.45;word-break:keep-all}
-.card .cline{font-size:13px;color:var(--gray);line-height:1.6;flex:1}
+.card .cname{font-weight:900;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.card .cline{font-size:15px;color:var(--gray);line-height:1.8;flex:1}
 .card .cprice{font-weight:900;font-size:17px;margin-top:8px}
 .card .cprice small{font-size:11px;color:var(--gray);font-weight:600}
-.card .cdetail{margin-top:10px;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--gold-dark)}
+.card .cdetail{margin-top:10px;font-size:13.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-dark)}
 .card.plain{cursor:default}
 .card.plain:hover{transform:none;box-shadow:none;border-color:var(--line)}
-.card a.btn{margin-top:12px;min-height:46px;padding:10px 18px;font-size:13.5px}
+.card a.btn{margin-top:12px;min-height:48px;padding:10px 18px;font-size:14.5px}
 
 /* ---------- technology ---------- */
 .tech{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -172,9 +173,9 @@ section + section{padding-top:0}
 .tech-card{background:#fff;border:1px solid var(--line);padding:26px 22px;position:relative}
 .tech-card::before{content:"";position:absolute;top:0;left:0;width:38px;height:4px;background:var(--gold)}
 .tech-card .tname{font-size:19px;font-weight:900;letter-spacing:.05em;margin-top:8px}
-.tech-card .tname span{display:block;font-size:11px;color:var(--gold-dark);letter-spacing:.14em;margin-bottom:4px}
-.tech-card p{font-size:13.5px;color:#444;margin-top:10px;line-height:1.7}
-.tech-card .only{margin-top:12px;display:inline-block;font-size:11px;font-weight:800;
+.tech-card .tname span{display:block;font-size:12px;color:var(--gold-dark);letter-spacing:.14em;margin-bottom:4px}
+.tech-card p{font-size:16px;color:#444;margin-top:10px;line-height:1.9}
+.tech-card .only{margin-top:12px;display:inline-block;font-size:12px;font-weight:800;
   background:var(--black);color:#fff;padding:3px 10px;letter-spacing:.08em}
 
 /* ---------- size guide ---------- */
@@ -184,15 +185,17 @@ section + section{padding-top:0}
 .size-step .n{flex:0 0 40px;height:40px;background:var(--black);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
 .size-step h4{font-size:16.5px;font-weight:900}
-.size-step p{font-size:14px;color:#444}
-table.size{width:100%;border-collapse:collapse;font-size:14.5px}
+.size-step p{font-size:16px;color:#444;line-height:1.9}
+.size-step p + p{margin-top:8px}
+table.size{width:100%;border-collapse:collapse;font-size:15.5px}
 table.size th,table.size td{border:1px solid var(--line);padding:11px 12px;text-align:center}
-table.size th{background:var(--black);color:#fff;font-size:13px;letter-spacing:.06em}
+table.size th{background:var(--black);color:#fff;font-size:13.5px;letter-spacing:.06em;white-space:nowrap}
 table.size td:first-child{font-weight:900;background:var(--mist)}
+table.size td{white-space:nowrap}
 .fit-note{margin-top:36px;background:#fdf8ec;border:1.5px solid var(--gold);padding:22px 24px;
   display:grid;grid-template-columns:260px 1fr 1fr;gap:6px 30px;align-items:start}
-.fit-note h4{font-size:15.5px;font-weight:900}
-.fit-note p{font-size:14px;color:#444}
+.fit-note h4{font-size:16.5px;font-weight:900}
+.fit-note p{font-size:16px;color:#444;line-height:1.9}
 .fit-note a{font-weight:800;color:var(--gold-dark)}
 @media(max-width:900px){
   .fit-note{grid-template-columns:1fr}
@@ -201,12 +204,12 @@ table.size td:first-child{font-weight:900;background:var(--mist)}
 
 /* ---------- size finder ---------- */
 .finder{margin-top:56px;border:2px solid var(--black);padding:34px 32px;background:#fff}
-.finder .en{font-size:11.5px;color:var(--gold-dark)}
+.finder .en{font-size:12px;color:var(--gold-dark)}
 .finder h3{font-size:clamp(22px,2.8vw,30px);font-weight:900;margin-top:8px;line-height:1.35}
-.finder .lead{color:#444;margin-top:10px;max-width:44em;font-size:15px}
+.finder .lead{color:#444;margin-top:10px;max-width:44em;font-size:16px;line-height:1.9}
 .finder-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px;align-items:stretch}
 .finder-inputs label{display:block;font-weight:900;font-size:16px;margin-bottom:18px}
-.finder-inputs label small{display:block;font-weight:600;color:var(--gray);font-size:13px;margin-top:2px}
+.finder-inputs label small{display:block;font-weight:600;color:var(--gray);font-size:14px;margin-top:2px;line-height:1.7}
 .finder-inputs .inrow{display:flex;align-items:center;gap:10px;margin-top:8px}
 .finder-inputs input{flex:1;min-width:0;width:100%;font-size:22px;font-weight:800;
   padding:14px 16px;border:1.5px solid #bbb;border-radius:0;min-height:60px;background:#fff}
@@ -215,12 +218,12 @@ table.size td:first-child{font-weight:900;background:var(--mist)}
 .finder-inputs .btn{width:100%;min-height:60px;font-size:17px}
 .finder-result{background:#fdf8ec;border:1.5px solid var(--gold);padding:24px 26px;
   display:flex;flex-direction:column;justify-content:center}
-.finder-result .sf-hint{color:#555;font-size:15px}
+.finder-result .sf-hint{color:#555;font-size:16px;line-height:1.9}
 .finder-result .sf-size{font-size:44px;font-weight:900;line-height:1.15}
 .finder-result .sf-size span{color:var(--gold-dark);font-size:21px}
-.finder-result .sf-detail{margin-top:10px;font-size:14.5px;color:#444;line-height:1.7}
+.finder-result .sf-detail{margin-top:10px;font-size:16px;color:#444;line-height:1.9}
 .finder-result .sf-dm{margin-top:16px;font-weight:800;color:var(--gold-dark)}
-.finder-note{margin-top:18px;font-size:12.5px;color:var(--gray)}
+.finder-note{margin-top:18px;font-size:14px;color:var(--gray);line-height:1.85}
 .finder-note a{font-weight:800;color:var(--gold-dark)}
 @media(max-width:900px){.finder-grid{grid-template-columns:1fr}.finder{padding:26px 20px}}
 
@@ -230,32 +233,49 @@ table.size td:first-child{font-weight:900;background:var(--mist)}
 .review-card{background:var(--mist);border:1px solid var(--line);padding:26px 24px;position:relative}
 .review-card::before{content:"";position:absolute;top:0;left:0;width:38px;height:4px;background:var(--gold)}
 .review-card blockquote{font-size:16px;font-weight:700;line-height:1.85}
-.review-card .who{margin-top:16px;font-size:13px;color:var(--gray);font-weight:700}
-.review-note{margin-top:20px;font-size:12.5px;color:var(--gray)}
+.review-card .who{margin-top:16px;font-size:14.5px;color:var(--gray);font-weight:700;line-height:1.7}
+.review-note{margin-top:20px;font-size:14px;color:var(--gray);line-height:1.8}
 
 /* ---------- guide ---------- */
 .guide{background:var(--black);color:#fff}
 .guide .sec-head h2{color:#fff}
-.guide .sec-head p{color:#bbb}
+.guide .sec-head p{color:#c9c9c9}
 .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .guide-card{border:1px solid #333;padding:30px 26px;background:#111;
   display:flex;flex-direction:column}
-.guide-card .en{font-size:11px;color:var(--gold)}
+.guide-card .en{font-size:12px;color:var(--gold)}
 .guide-card h3{font-size:20px;font-weight:900;margin:10px 0 12px}
-.guide-card p{font-size:14.5px;color:#c9c9c9;margin-bottom:20px}
+.guide-card p{font-size:16px;color:#c9c9c9;margin-bottom:20px;line-height:1.95}
 .guide-card .btn{margin-top:auto;min-height:48px;padding:11px 22px;font-size:14px;align-self:flex-start}
 
 /* ---------- lb club ---------- */
 .club{background:linear-gradient(120deg,#141414 55%,#241d10);color:#fff}
 .club-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.club .en{color:var(--gold);font-size:11.5px}
+.club .en{color:var(--gold);font-size:12px}
 .club h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.4;margin:12px 0 18px}
-.club p{color:#d6d6d6;max-width:34em}
+.club p{color:#d6d6d6;max-width:34em;line-height:1.95}
 .club ul{margin:22px 0 30px;list-style:none}
-.club li{padding:9px 0 9px 28px;position:relative;font-size:15px;border-bottom:1px solid #333}
+.club li{padding:10px 0 10px 28px;position:relative;font-size:16px;border-bottom:1px solid #333}
 .club li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:3px;background:var(--gold)}
 .club-logo{text-align:center}
 .club-logo img{width:min(340px,80%);margin:0 auto}
+
+
+/* ---------- instagram ---------- */
+.insta{background:var(--black);color:#fff}
+.insta .sec-head .en{color:var(--gold)}
+.insta .sec-head p{color:#c9c9c9}
+.insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.insta-grid a{display:block;aspect-ratio:1/1;overflow:hidden;background:#111}
+.insta-grid img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.insta-grid a:hover img{transform:scale(1.04)}
+.insta-foot{margin-top:32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.insta-id{font-size:20px;font-weight:900;letter-spacing:.03em;line-height:1.5}
+@media(max-width:640px){
+  .insta-grid{grid-template-columns:1fr 1fr}
+  .insta-foot{gap:16px}
+  .insta-foot .btn{width:100%}
+}
 
 /* ---------- footer ---------- */
 footer{background:var(--black);color:#999;border-top:1px solid #262626;padding:64px 0 40px}
@@ -263,10 +283,10 @@ footer{background:var(--black);color:#999;border-top:1px solid #262626;padding:6
 footer .logo img{height:44px}
 .foot-links{display:flex;gap:44px;margin-left:auto;flex-wrap:wrap}
 .foot-links h5{color:#fff;font-size:12px;letter-spacing:.18em;margin-bottom:12px}
-.foot-links a{display:block;color:#999;text-decoration:none;font-size:13.5px;padding:3px 0}
+.foot-links a{display:block;color:#999;text-decoration:none;font-size:14.5px;padding:7px 0}
 .foot-links a:hover{color:var(--gold)}
 .foot-mission{width:100%;margin-top:44px;padding-top:26px;border-top:1px solid #262626;
-  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px}
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;line-height:1.7}
 .foot-mission .m{color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em}
 
 /* ---------- modal ---------- */
@@ -283,28 +303,28 @@ footer .logo img{height:44px}
 @media(min-width:901px){.modal-photo .main{flex:1;aspect-ratio:auto}}
 .modal-photo .main img{width:100%;height:100%;object-fit:cover}
 .thumbs{display:flex;gap:8px;padding:10px;flex-wrap:wrap}
-.thumbs button{width:64px;height:64px;padding:0;border:2px solid transparent;background:#fff;cursor:pointer;overflow:hidden}
+.thumbs button{width:68px;height:68px;padding:0;border:2px solid transparent;background:#fff;cursor:pointer;overflow:hidden}
 .thumbs button.on{border-color:var(--gold)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .modal-body{padding:36px 34px 34px}
-.modal-body .en{font-size:11px;color:var(--gold-dark)}
+.modal-body .en{font-size:12px;color:var(--gold-dark)}
 .modal-body h3{font-size:25px;font-weight:900;line-height:1.4;margin:8px 0 6px}
-.modal-body .tag{color:#444;font-size:14.5px}
+.modal-body .tag{color:#444;font-size:16px;line-height:1.9}
 .modal-body .mprice{font-size:24px;font-weight:900;margin:16px 0 4px}
 .modal-body .mprice small{font-size:12px;color:var(--gray);font-weight:600}
-.spec{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.spec{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
 .spec th,.spec td{border-top:1px solid var(--line);padding:9px 4px;text-align:left;vertical-align:top}
-.spec th{width:6.5em;color:var(--gray);font-weight:700;font-size:13px}
+.spec th{width:6.5em;color:var(--gray);font-weight:700;font-size:14px}
 .size-row{display:flex;flex-direction:column;gap:12px;margin:6px 0 4px}
 .size-chips{display:flex;flex-wrap:wrap;gap:7px}
 .size-chips span{border:1px solid #bbb;padding:7px 0;width:52px;text-align:center;
   font-size:13.5px;font-weight:700}
 .size-fit{background:#fdf8ec;border-left:3px solid var(--gold);
-  padding:12px 14px;font-size:13px;line-height:1.65}
+  padding:12px 14px;font-size:14.5px;line-height:1.8}
 .size-fit b{display:block;font-size:12px;letter-spacing:.1em;color:var(--gold-dark);margin-bottom:3px}
 .modal-body .btn{width:100%;margin-top:20px}
-.modal-body .dm{display:block;text-align:center;margin-top:13px;font-size:13.5px;font-weight:700;color:var(--gold-dark)}
-.modal-note{font-size:12px;color:var(--gray);margin-top:14px}
+.modal-body .dm{display:block;text-align:center;margin-top:13px;padding:8px 0;font-size:15px;font-weight:700;color:var(--gold-dark)}
+.modal-note{font-size:13.5px;color:var(--gray);margin-top:14px;line-height:1.75}
 
 /* ---------- responsive ---------- */
 @media(max-width:900px){
@@ -333,10 +353,12 @@ footer .logo img{height:44px}
   .logo img{height:33px}
   .proof-grid{grid-template-columns:1fr}
   .modal-body{padding:26px 20px 24px}
+  table.size{font-size:13.5px}
+  table.size th,table.size td{padding:10px 4px}
   .hero-text h1{font-size:27px}
   .fact .num{font-size:20px}
-  .fact p{font-size:11.5px}
-  .proof-card .plink{font-size:12px;letter-spacing:.02em}
+  .fact p{font-size:13.5px;line-height:1.75}
+  .proof-card .plink{font-size:13.5px;letter-spacing:.02em}
   .model-head{gap:8px 16px}
   .model-head .price-from{margin-left:0;display:flex;align-items:baseline;gap:10px;font-size:18px}
   .model-head .price-from small{display:inline}
@@ -371,7 +393,7 @@ footer .logo img{height:44px}
     <div class="hero-text">
       <div class="en">Goalkeeper Gloves, Made by a GK's Parent</div>
       <h1>グローブは真似できても、<br><span class="u">生まれた理由</span>は、<br>真似できない。</h1>
-      <p>息子のための妥協なき一双から始まった、GKグローブブランド。<span class="nw">指を守る</span>設計を、<span class="nw">4号サイズ</span>からプロのピッチまで。</p>
+      <p>息子のための妥協なき一双から始まった、GKグローブブランド。<span class="nw">指を守る</span>設計を、<span class="nw">4号</span>からプロのピッチまで。</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#gloves">グローブを見る</a>
         <a class="btn btn-ghost" href="#size">サイズの選び方</a>
@@ -386,8 +408,8 @@ footer .logo img{height:44px}
 <!-- FACTS -->
 <div class="facts">
   <div class="facts-in">
-    <div class="fact"><div class="num">4<span>号</span>サイズから</div><p>小さな手にも合う、<span class="nw">4号サイズから。</span>ジュニアGKのための設計です。</p></div>
-    <div class="fact"><div class="num">FLEX <span>GUARD</span></div><p>取り外し式フィンガーセーバー搭載<span class="nw">（JAPAN 001）。</span><span class="nw">指を守るための設計です。</span></p></div>
+    <div class="fact"><div class="num">4<span>号</span>から</div><p>小さな手にも合う、<span class="nw">4号から。</span>ジュニアGKのための設計です。</p></div>
+    <div class="fact"><div class="num">FLEX <span>GUARD</span></div><p>取り外し式フィンガーセーバーを、<span class="nw">4号から</span>搭載<span class="nw">（JAPAN 001）。</span><span class="nw">指を守るための設計です。</span></p></div>
     <div class="fact"><div class="num">47<span>都道府県</span></div><p>全国47都道府県すべてから、<span class="nw">ご注文をいただきました。</span></p></div>
     <div class="fact"><div class="num">プロ<span>GK</span>着用</div><p>Jリーグのピッチで戦うGKたちにも<span class="nw">選ばれています。</span></p></div>
   </div>
@@ -445,7 +467,8 @@ footer .logo img{height:44px}
       <h2>無いなら、<br>作るしかなかった。</h2>
       <p>息子は6歳でゴールキーパーを始めました。2学年上の試合で飛んでくる強いシュートに、<b>「指を守れるグローブ」</b>がどうしても必要でした。</p>
       <p>年間10双ほど買っても、安心できる一双は見つからない。探して、試して、それでも無かった。だから、親である自分が作ることにしました。</p>
-      <p>そうして生まれたのが、<b>JAPAN 001</b>。「息子のための妥協なき一双」です。作る様子を発信し始めたら、同じ悩みを持つ保護者の方々から注文が届くようになり、ブランドになりました。</p>
+      <p>そうして生まれたのが、<b>JAPAN 001</b>。「息子のための妥協なき一双」です。</p>
+      <p>作る様子を発信し始めたら、同じ悩みを持つ保護者の方々から注文が届くようになり、ブランドになりました。</p>
       <p>今では、Jリーガー、世代別日本代表、強豪校のGKたちにも届いています。始まりは今も変わりません。</p>
       <div class="sign">日本のGKの価値を高めたい。<br>GKがリスペクトされる環境を、作りたい。</div>
     </div>
@@ -458,7 +481,8 @@ footer .logo img{height:44px}
     <div class="sec-head">
       <div class="en">Gloves Lineup</div>
       <h2>グローブ ラインナップ</h2>
-      <p>全モデルに、グリップラテックス「BEAST CONTACT」を搭載。カードを選ぶと、写真と仕様、サイズの注意書きが開きます。ご購入は、公式ショップBASEの商品ページで承ります。</p>
+      <p>全モデルに、グリップラテックス「BEAST CONTACT」を搭載。カードを選ぶと、写真と仕様、サイズの注意書きが開きます。</p>
+      <p>ご購入は、公式ショップBASEの商品ページで承ります。</p>
     </div>
     <div id="lineup"></div>
   </div>
@@ -474,7 +498,7 @@ footer .logo img{height:44px}
     </div>
     <div class="tech-grid">
       <div class="tech-card"><div class="tname"><span>LATEX</span>BEAST CONTACT</div><p>圧倒的グリップのラテックス。乾いた日も雨の日も、ボールを逃がさない掴み心地を追求しました。</p></div>
-      <div class="tech-card"><div class="tname"><span>FINGER SAVE</span>FLEX GUARD</div><p>取り外し式フィンガーセーバー。指の怪我のリスクを下げるために生まれた、L1Bの原点の技術です。</p><span class="only">JAPAN 001 のみ搭載</span></div>
+      <div class="tech-card"><div class="tname"><span>FINGER SAVE</span>FLEX GUARD</div><p>取り外し式フィンガーセーバー。指の怪我のリスクを下げるために生まれた、L1Bの原点の技術です。4号から、ジュニアGKのために。</p><span class="only">JAPAN 001 のみ搭載</span></div>
       <div class="tech-card"><div class="tname"><span>INNER GRIP</span>INNER LOCK</div><p>グローブ内側のシリコンが、手のズレを抑えます。<span class="nw">キャッチの瞬間、</span>手とグローブを一体化させます。</p></div>
       <div class="tech-card"><div class="tname"><span>STRAP</span>SOLO FIT</div><p>1人で着けられるベルト設計。試合前の慌ただしい時間でも、自分の手でしっかり締められます。</p><span class="only">JAPAN 001 のみ搭載</span></div>
       <div class="tech-card"><div class="tname"><span>DURABILITY</span>LONG LIFE</div><p>耐久性にこだわった設計。弊社調べでは平均4ヶ月、最長1年の使用実績。土のグラウンドでも使えると、プロからも評価されています。</p></div>
@@ -494,7 +518,7 @@ footer .logo img{height:44px}
       <div>
         <div class="size-step"><div class="n">1</div><div><h4>手の「幅」を測る</h4><p>親指の付け根から小指側まで、手のひらのいちばん広い部分を<span class="nw">測ってください。</span></p></div></div>
         <div class="size-step"><div class="n">2</div><div><h4>手の「長さ」を測る</h4><p>中指の先から、手首のしわまでを測ってください。</p></div></div>
-        <div class="size-step"><div class="n">3</div><div><h4>表と照らし合わせる</h4><p>目安は「ぴったりから5mm」。幅と長さが別の号にかかる場合は、大きめの号を選んでください。成長を見越す場合も、1サイズ上までが目安です。</p></div></div>
+        <div class="size-step"><div class="n">3</div><div><h4>表と照らし合わせる</h4><p>目安は「ぴったりから5mm」。幅と長さが別の号にかかる場合は、大きめの号を選んでください。</p><p>成長を見越す場合も、1サイズ上までが目安です。</p></div></div>
       </div>
       <div>
         <table class="size">
@@ -517,7 +541,8 @@ footer .logo img{height:44px}
     <div class="finder" id="finder">
       <div class="en">Size Finder</div>
       <h3>かんたん サイズ診断</h3>
-      <p class="lead">手の幅と長さを入れるだけで、目安のサイズが分かります。幅と長さで号が分かれる場合は、公式ルールどおり「大きめの号」をおすすめします。</p>
+      <p class="lead">手の幅と長さを入れるだけで、目安のサイズが分かります。</p>
+      <p class="lead">幅と長さで号が分かれる場合は、公式ルールどおり「大きめの号」をおすすめします。</p>
       <div class="finder-grid">
         <div class="finder-inputs">
           <label for="sfW">手の幅<small>親指の付け根から小指側まで、いちばん広い部分（ステップ1）</small>
@@ -564,6 +589,29 @@ footer .logo img{height:44px}
       </div>
     </div>
     <p class="review-note">※ 応募エピソードで紹介した原文のまま引用しています。個人が特定される情報は掲載していません。</p>
+  </div>
+</section>
+
+
+<!-- INSTAGRAM -->
+<section class="insta" id="instagram">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Instagram</div>
+      <h2>日々の投稿は、Instagramで</h2>
+      <p>着用選手の姿や新作情報、クリニックの様子を、日々の投稿でお届けしています。</p>
+      <p>サイズの相談やお問い合わせも、InstagramのDMからどうぞ。</p>
+    </div>
+    <div class="insta-grid">
+      <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" aria-label="Instagramで河田晃兵選手の投稿を見る"><img src="assets/img/poster-kawata.jpg" alt="河田晃兵選手" loading="lazy"></a>
+      <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" aria-label="Instagramで宮本流維選手の投稿を見る"><img src="assets/img/poster-miyamoto.jpg" alt="宮本流維選手" loading="lazy"></a>
+      <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" aria-label="Instagramで梅田陸空選手の投稿を見る"><img src="assets/img/poster-umeda.jpg" alt="梅田陸空選手" loading="lazy"></a>
+      <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" aria-label="Instagramで植田力翔選手の投稿を見る"><img src="assets/img/hero-ueda.jpg" alt="日本代表のGKユニフォームで手をあげる植田力翔選手" loading="lazy"></a>
+    </div>
+    <div class="insta-foot">
+      <div class="insta-id">@l1tlebeast_official</div>
+      <a class="btn btn-gold" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagramを見る</a>
+    </div>
   </div>
 </section>
 
@@ -723,8 +771,7 @@ const MODELS = [
     {id:"beast-blue", color:"青黒", img:"beast-blue-1.jpg", price:9900, base:168316297, gal:["beast-blue-g01.jpg","beast-blue-g02.jpg","beast-blue-g03.jpg","beast-blue-g04.jpg"]},
     {id:"beast-lime", color:"ライム", img:"beast-lime-1.jpg", price:9900, base:162035106, gal:["beast-lime-g01.jpg","beast-lime-g02.jpg","beast-lime-g03.jpg","beast-lime-g04.jpg"]},
     {id:"beast-white", color:"ホワイト", img:"beast-white-1.png", price:9900, base:139136223, gal:["beast-white-g01.png","beast-white-g02.jpg","beast-white-g03.jpg","beast-white-g04.jpg","beast-white-g05.jpg"]},
-    {id:"beast-bg", color:"ブラックゴールド", img:"beast-bg-1.jpg", price:9900, base:148766195, gal:["beast-bg-g01.jpg","beast-bg-g02.jpg","beast-bg-g03.jpg"]},
-    {id:"beast-purple", color:"パープル（No.31）", img:"beast-purple-1.jpg", price:9900, base:162035369, gal:["beast-purple-g01.jpg","beast-purple-g02.jpg","beast-purple-g03.jpg"]}
+    {id:"beast-bg", color:"ブラックゴールド", img:"beast-bg-1.jpg", price:9900, base:148766195, gal:["beast-bg-g01.jpg","beast-bg-g02.jpg","beast-bg-g03.jpg"]}
   ]},
  {key:"bstrike", name:"B-STRIKE NEO", en:"B-Strike Neo — Roll Finger / Wide Fit",
   line:"ロールフィンガー／ワイドフィット。<span class=\"nw\">宮本流維選手</span> 着用。",
