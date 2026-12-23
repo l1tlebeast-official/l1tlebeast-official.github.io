@@ -326,6 +326,21 @@ footer .logo img{height:44px}
 .modal-body .dm{display:block;text-align:center;margin-top:13px;padding:8px 0;font-size:15px;font-weight:700;color:var(--gold-dark)}
 .modal-note{font-size:13.5px;color:var(--gray);margin-top:14px;line-height:1.75}
 
+/* ---------- modal guide (gloves only) ---------- */
+.modal-guide{background:var(--black);padding:38px 34px 42px;border-top:4px solid var(--gold)}
+.mg-head{text-align:center;margin-bottom:24px}
+.mg-head .mg-en{display:block;font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.mg-head h4{color:#fff;font-size:21px;font-weight:900;line-height:1.5;margin-top:6px}
+.modal-guide img{display:block;width:100%;max-width:620px;height:auto;margin:0 auto 16px}
+.mg-finder{max-width:620px;margin:30px auto 0;text-align:center;border-top:1px solid #2c2c2c;padding-top:28px}
+.mg-finder .mg-lead{color:#fff;font-size:19px;font-weight:900;line-height:1.6}
+.mg-finder .mg-sub{color:#bbb;font-size:15px;line-height:1.85;margin:8px 0 18px}
+.mg-finder .btn{width:100%;max-width:440px;min-height:58px;font-size:16.5px}
+@media(max-width:640px){
+  .modal-guide{padding:30px 16px 34px}
+  .mg-head h4{font-size:18.5px}
+}
+
 /* ---------- responsive ---------- */
 @media(max-width:900px){
   .hero-in{grid-template-columns:1fr;min-height:0}
@@ -356,6 +371,7 @@ footer .logo img{height:44px}
   table.size{font-size:13.5px}
   table.size th,table.size td{padding:10px 4px}
   .hero-text h1{font-size:27px}
+  .fact{padding:24px 14px;min-width:0}
   .fact .num{font-size:20px}
   .fact p{font-size:13.5px;line-height:1.75}
   .proof-card .plink{font-size:13.5px;letter-spacing:.02em}
@@ -741,6 +757,22 @@ footer .logo img{height:44px}
         <p class="modal-note">受注生産のため、お届けまでお時間をいただきます。12月31日までのご注文分は2月末のお届け予定です。</p>
       </div>
     </div>
+    <div class="modal-guide">
+      <div class="mg-head">
+        <span class="mg-en">COMMON GUIDE</span>
+        <h4>サイズガイド・モデルの比較・技術</h4>
+      </div>
+      <img src="assets/guide/guide-size.jpg" alt="サイズガイド：手の測り方とサイズ表（4号〜10号）" loading="lazy">
+      <img src="assets/guide/guide-measure.jpg" alt="手の測り方：手のひらの長さと幅の測り方" loading="lazy">
+      <img src="assets/guide/guide-choice.jpg" alt="サイズ選び方の目安：ぴったりから5mmの余裕を推奨" loading="lazy">
+      <img src="assets/guide/guide-models.jpg" alt="モデルの比較：IMPACT／JAPAN 001／BEAST No／B-STRIKE NEOの特徴と搭載技術" loading="lazy">
+      <img src="assets/guide/guide-tech.jpg" alt="技術のまとめ：BEAST CONTACT／FLEX GUARD／INNER LOCK／SOLO FIT／LONG LIFE" loading="lazy">
+      <div class="mg-finder">
+        <p class="mg-lead">サイズが決められない方は</p>
+        <p class="mg-sub">手の幅と長さを入れるだけで、おすすめの号が分かります。</p>
+        <button class="btn btn-gold" type="button" id="mgFinderBtn">サイズ診断をする</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -750,10 +782,11 @@ const SHOP = "https://l1tlebeast77.official.ec/items/";
 
 const MODELS = [
  {key:"japan001", name:"JAPAN 001", en:"Japan 001 — Negative Cut",
-  line:"指を守る設計。4号から、ジュニアGKのために。",
-  desc:"指を守るために生まれた、L1Bの原点。<span class=\"nw\">ネガティブカット</span>で指に沿い、取り外し式フィンガーセーバー「FLEX GUARD」を<span class=\"nw\">搭載。</span>4号から、<span class=\"nw\">ジュニアGKのために。</span>",
+  line:"指を守る設計。4〜7号、ジュニアGKのために。",
+  desc:"指を守るために生まれた、L1Bの原点。<span class=\"nw\">ネガティブカット</span>で指に沿い、取り外し式フィンガーセーバー「FLEX GUARD」を<span class=\"nw\">搭載。</span>4〜7号、<span class=\"nw\">ジュニアGKのために。</span>",
   from:"¥9,350",
-  spec:{カット:"ネガティブカット",フィット:"タイトめ（指に沿う）",搭載技術:"BEAST CONTACT／FLEX GUARD／INNER LOCK／SOLO FIT／LONG LIFE"},
+  sizes:["4号","5号","6号","7号"],
+  spec:{カット:"ネガティブカット",フィット:"タイトめ（指に沿う）",対応サイズ:"4〜7号",搭載技術:"BEAST CONTACT／FLEX GUARD／INNER LOCK／SOLO FIT／LONG LIFE"},
   fit:"タイトめの作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。幅と長さが別の号にかかる場合は、大きめの号をどうぞ。",
   products:[
     {id:"japan001-camo", color:"CAMO WHITE", img:"japan001-camo-1.jpg", price:9350, base:162761203, gal:["japan001-camo-g01.jpg","japan001-camo-g02.jpg","japan001-camo-g03.jpg","japan001-camo-g04.jpg","japan001-camo-g05.jpg"]},
@@ -888,7 +921,7 @@ function openProduct(m, p){
   document.getElementById("mSpec").innerHTML =
     Object.entries(m.spec).map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
   document.getElementById("mSizes").innerHTML =
-    ["4号","5号","6号","7号","8号","9号","10号"].map(s => `<span>${s}</span>`).join("");
+    (m.sizes || ["4号","5号","6号","7号","8号","9号","10号"]).map(s => `<span>${s}</span>`).join("");
   document.getElementById("mFit").innerHTML = m.fit;
   document.getElementById("mBuy").href = SHOP + p.base;
   currentGal = p.gal.map(f => `assets/gallery/${p.id}/${f}`);
@@ -915,6 +948,10 @@ document.querySelectorAll(".card[data-model]").forEach(c => {
   });
 });
 document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("mgFinderBtn").addEventListener("click", () => {
+  closeModal();
+  document.getElementById("size").scrollIntoView({behavior:"smooth"});
+});
 back.addEventListener("click", e => { if (e.target === back) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
