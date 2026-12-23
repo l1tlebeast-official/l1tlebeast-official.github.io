@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L1TLE BEAST｜親が我が子のために作ったGKグローブ</title>
+<meta name="description" content="息子のための妥協なき一双から始まった、GKグローブブランド L1TLE BEAST。4号から、指を守る設計。日本のGKに、自信と誇りを。">
+<style>
+:root{
+  --black:#0a0a0a; --ink:#141414; --gray:#6f6f6f; --line:#e3e3e0;
+  --paper:#ffffff; --mist:#f7f7f5; --gold:#BA9A54; --gold-dark:#9a7f3f;
+  --max:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  color:var(--ink); background:var(--paper); line-height:1.75;
+  -webkit-font-smoothing:antialiased; font-size:16px;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{text-wrap:balance}
+p{overflow-wrap:break-word}
+p,.cline,.desc,blockquote,.finder-note,.review-card .who{text-wrap:pretty}
+.nw{white-space:nowrap}
+#gloves,#technology,#size,#reviews,#story,#guide,#lbclub{scroll-margin-top:84px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.en{letter-spacing:.22em;font-weight:700;text-transform:uppercase}
+.gold{color:var(--gold)}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--gold);color:#141414;text-align:center;
+  font-size:13px;font-weight:700;letter-spacing:.06em;padding:9px 16px}
+.topbar b{background:#141414;color:#fff;padding:1px 8px;margin-right:10px;letter-spacing:.12em}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:var(--black);color:#fff;
+  border-bottom:1px solid #262626}
+.header-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:72px;
+  display:flex;align-items:center;gap:28px}
+.logo img{height:40px;width:auto}
+nav.main{margin-left:auto;display:flex;align-items:center;gap:30px}
+nav.main a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.18em;color:#e9e9e9}
+nav.main a:hover{color:var(--gold)}
+nav.main a.club{
+  color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;
+  padding:9px 20px;letter-spacing:.14em;transition:.2s}
+nav.main a.club:hover{background:var(--gold);color:#141414}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;
+  font-size:26px;line-height:1;padding:10px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{background:var(--black);color:#fff;overflow:hidden}
+.hero-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.12fr .88fr;min-height:640px}
+.hero-text{padding:88px 24px 80px;display:flex;flex-direction:column;justify-content:center}
+.hero-text .en{color:var(--gold);font-size:12px;margin-bottom:26px}
+.hero-text h1{font-size:clamp(30px,3.9vw,47px);line-height:1.42;font-weight:900;letter-spacing:.02em}
+.hero-text h1 .u{box-shadow:inset 0 -0.42em 0 rgba(186,154,84,.45)}
+.hero-text p{margin-top:28px;color:#cfcfcf;font-size:16.5px;max-width:32em}
+.hero-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+  padding:14px 30px;font-weight:800;letter-spacing:.08em;font-size:15px;text-decoration:none;
+  border:1.5px solid transparent;cursor:pointer;transition:.2s}
+.btn-gold{background:var(--gold);color:#141414}
+.btn-gold:hover{background:var(--gold-dark);color:#fff}
+.btn-ghost{border-color:#555;color:#fff;background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-black{background:var(--black);color:#fff}
+.btn-black:hover{background:#2a2a2a}
+.hero-photo{position:relative;min-height:420px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--black) 0%,transparent 26%)}
+
+/* ---------- facts band ---------- */
+.facts{border-bottom:1px solid var(--line);background:#fff}
+.facts-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 26px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact .num{font-size:30px;font-weight:900;line-height:1.15}
+.fact .num span{color:var(--gold)}
+.fact p{font-size:13.5px;color:var(--gray);margin-top:6px;line-height:1.6}
+
+/* ---------- proof ---------- */
+.proof{background:var(--mist);border-bottom:1px solid var(--line)}
+.proof-in{max-width:var(--max);margin:0 auto;padding:44px 24px}
+.proof .en{font-size:11px;color:var(--gold-dark);text-align:center}
+.proof h2{text-align:center;font-size:21px;font-weight:900;margin:10px 0 26px}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.proof-card{background:#fff;border:1px solid var(--line);padding:20px 18px}
+.proof-card .p-photo{margin:-20px -18px 16px;aspect-ratio:4/5;overflow:hidden;background:#111}
+.proof-card .p-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.vfacade{margin:-20px -18px 16px;aspect-ratio:4/5;overflow:hidden;background:#111;
+  position:relative;cursor:pointer}
+.vfacade img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:58px;height:58px;border-radius:50%;background:rgba(186,154,84,.94);color:#141414;
+  display:flex;align-items:center;justify-content:center;font-size:21px;padding-left:4px;
+  box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.vfacade .vlabel{position:absolute;left:0;right:0;bottom:0;background:rgba(10,10,10,.78);
+  color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;padding:8px 12px}
+.vfacade.playing{aspect-ratio:auto;cursor:default}
+.vfacade video{width:100%;display:block;background:#000}
+.proof-card .plink{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;
+  letter-spacing:.05em;color:var(--gold-dark);text-decoration:none;border-bottom:2px solid var(--gold)}
+.proof-card .plink:hover{color:var(--black)}
+.proof-card .role{font-size:11px;letter-spacing:.16em;color:var(--gold-dark);font-weight:800}
+.proof-card .name{font-size:19px;font-weight:900;margin-top:4px}
+.proof-card .team{font-size:13px;color:var(--gray)}
+.proof-card .model{margin-top:10px;font-size:13px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+section + section{padding-top:0}
+.sec-head{margin-bottom:44px}
+.sec-head .en{font-size:11.5px;color:var(--gold-dark)}
+.sec-head h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.35;margin-top:10px}
+.sec-head p{color:var(--gray);margin-top:14px;max-width:44em}
+
+/* ---------- story ---------- */
+.story{background:var(--black);color:#fff}
+.story-in{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.story-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/3.6}
+.story .en{color:var(--gold);font-size:11.5px}
+.story h2{font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:1.4;margin:14px 0 26px}
+.story p{color:#d6d6d6;margin-bottom:18px;font-size:16.5px}
+.story p b{color:#fff}
+.story .sign{margin-top:30px;border-left:3px solid var(--gold);padding-left:18px;
+  font-size:19px;font-weight:800;line-height:1.6}
+
+/* ---------- lineup ---------- */
+.model-block{margin-bottom:72px}
+.model-block:last-child{margin-bottom:0}
+.model-head{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;
+  border-bottom:2px solid var(--black);padding-bottom:16px;margin-bottom:28px}
+.model-head h3{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.2}
+.model-head h3 .en{font-size:12px;color:var(--gold-dark);display:block;margin-bottom:6px}
+.model-head .desc{color:var(--gray);font-size:14.5px;max-width:36em}
+.model-head .price-from{margin-left:auto;font-weight:900;font-size:20px;white-space:nowrap}
+.model-head .price-from small{display:block;font-size:11px;color:var(--gray);font-weight:700;letter-spacing:.1em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
+#lineup .model-block:last-child .cards{grid-template-columns:minmax(248px,400px)}
+.card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;
+  cursor:pointer;transition:.2s;text-align:left;font:inherit;padding:0}
+.card:hover{border-color:var(--black);transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(0,0,0,.10)}
+.card .ph{background:var(--mist);aspect-ratio:1/1;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .cname{font-weight:900;font-size:15.5px;line-height:1.45;word-break:keep-all}
+.card .cline{font-size:13px;color:var(--gray);line-height:1.6;flex:1}
+.card .cprice{font-weight:900;font-size:17px;margin-top:8px}
+.card .cprice small{font-size:11px;color:var(--gray);font-weight:600}
+.card .cdetail{margin-top:10px;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--gold-dark)}
+.card.plain{cursor:default}
+.card.plain:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.card a.btn{margin-top:12px;min-height:46px;padding:10px 18px;font-size:13.5px}
+
+/* ---------- technology ---------- */
+.tech{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tech-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tech-card{grid-column:span 2}
+.tech-card:nth-child(4),.tech-card:nth-child(5){grid-column:span 3}
+@media(max-width:900px){
+  .tech-card{grid-column:span 3}
+  .tech-card:nth-child(5){grid-column:span 6}
+}
+@media(max-width:640px){
+  .tech-card,.tech-card:nth-child(4),.tech-card:nth-child(5){grid-column:span 6}
+}
+.tech-card{background:#fff;border:1px solid var(--line);padding:26px 22px;position:relative}
+.tech-card::before{content:"";position:absolute;top:0;left:0;width:38px;height:4px;background:var(--gold)}
+.tech-card .tname{font-size:19px;font-weight:900;letter-spacing:.05em;margin-top:8px}
+.tech-card .tname span{display:block;font-size:11px;color:var(--gold-dark);letter-spacing:.14em;margin-bottom:4px}
+.tech-card p{font-size:13.5px;color:#444;margin-top:10px;line-height:1.7}
+.tech-card .only{margin-top:12px;display:inline-block;font-size:11px;font-weight:800;
+  background:var(--black);color:#fff;padding:3px 10px;letter-spacing:.08em}
+
+/* ---------- size guide ---------- */
+.size-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.size-steps{counter-reset:step}
+.size-step{display:flex;gap:16px;margin-bottom:22px}
+.size-step .n{flex:0 0 40px;height:40px;background:var(--black);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.size-step h4{font-size:16.5px;font-weight:900}
+.size-step p{font-size:14px;color:#444}
+table.size{width:100%;border-collapse:collapse;font-size:14.5px}
+table.size th,table.size td{border:1px solid var(--line);padding:11px 12px;text-align:center}
+table.size th{background:var(--black);color:#fff;font-size:13px;letter-spacing:.06em}
+table.size td:first-child{font-weight:900;background:var(--mist)}
+.fit-note{margin-top:36px;background:#fdf8ec;border:1.5px solid var(--gold);padding:22px 24px;
+  display:grid;grid-template-columns:260px 1fr 1fr;gap:6px 30px;align-items:start}
+.fit-note h4{font-size:15.5px;font-weight:900}
+.fit-note p{font-size:14px;color:#444}
+.fit-note a{font-weight:800;color:var(--gold-dark)}
+@media(max-width:900px){
+  .fit-note{grid-template-columns:1fr}
+  .fit-note p + p{margin-top:8px}
+}
+
+/* ---------- size finder ---------- */
+.finder{margin-top:56px;border:2px solid var(--black);padding:34px 32px;background:#fff}
+.finder .en{font-size:11.5px;color:var(--gold-dark)}
+.finder h3{font-size:clamp(22px,2.8vw,30px);font-weight:900;margin-top:8px;line-height:1.35}
+.finder .lead{color:#444;margin-top:10px;max-width:44em;font-size:15px}
+.finder-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px;align-items:stretch}
+.finder-inputs label{display:block;font-weight:900;font-size:16px;margin-bottom:18px}
+.finder-inputs label small{display:block;font-weight:600;color:var(--gray);font-size:13px;margin-top:2px}
+.finder-inputs .inrow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.finder-inputs input{flex:1;min-width:0;width:100%;font-size:22px;font-weight:800;
+  padding:14px 16px;border:1.5px solid #bbb;border-radius:0;min-height:60px;background:#fff}
+.finder-inputs input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.finder-inputs .unit{font-size:16px;font-weight:800;flex:0 0 auto}
+.finder-inputs .btn{width:100%;min-height:60px;font-size:17px}
+.finder-result{background:#fdf8ec;border:1.5px solid var(--gold);padding:24px 26px;
+  display:flex;flex-direction:column;justify-content:center}
+.finder-result .sf-hint{color:#555;font-size:15px}
+.finder-result .sf-size{font-size:44px;font-weight:900;line-height:1.15}
+.finder-result .sf-size span{color:var(--gold-dark);font-size:21px}
+.finder-result .sf-detail{margin-top:10px;font-size:14.5px;color:#444;line-height:1.7}
+.finder-result .sf-dm{margin-top:16px;font-weight:800;color:var(--gold-dark)}
+.finder-note{margin-top:18px;font-size:12.5px;color:var(--gray)}
+.finder-note a{font-weight:800;color:var(--gold-dark)}
+@media(max-width:900px){.finder-grid{grid-template-columns:1fr}.finder{padding:26px 20px}}
+
+/* ---------- reviews ---------- */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+@media(min-width:901px){.review-grid{grid-template-columns:1fr 1fr}}
+.review-card{background:var(--mist);border:1px solid var(--line);padding:26px 24px;position:relative}
+.review-card::before{content:"";position:absolute;top:0;left:0;width:38px;height:4px;background:var(--gold)}
+.review-card blockquote{font-size:16px;font-weight:700;line-height:1.85}
+.review-card .who{margin-top:16px;font-size:13px;color:var(--gray);font-weight:700}
+.review-note{margin-top:20px;font-size:12.5px;color:var(--gray)}
+
+/* ---------- guide ---------- */
+.guide{background:var(--black);color:#fff}
+.guide .sec-head h2{color:#fff}
+.guide .sec-head p{color:#bbb}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.guide-card{border:1px solid #333;padding:30px 26px;background:#111;
+  display:flex;flex-direction:column}
+.guide-card .en{font-size:11px;color:var(--gold)}
+.guide-card h3{font-size:20px;font-weight:900;margin:10px 0 12px}
+.guide-card p{font-size:14.5px;color:#c9c9c9;margin-bottom:20px}
+.guide-card .btn{margin-top:auto;min-height:48px;padding:11px 22px;font-size:14px;align-self:flex-start}
+
+/* ---------- lb club ---------- */
+.club{background:linear-gradient(120deg,#141414 55%,#241d10);color:#fff}
+.club-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.club .en{color:var(--gold);font-size:11.5px}
+.club h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.4;margin:12px 0 18px}
+.club p{color:#d6d6d6;max-width:34em}
+.club ul{margin:22px 0 30px;list-style:none}
+.club li{padding:9px 0 9px 28px;position:relative;font-size:15px;border-bottom:1px solid #333}
+.club li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:3px;background:var(--gold)}
+.club-logo{text-align:center}
+.club-logo img{width:min(340px,80%);margin:0 auto}
+
+/* ---------- footer ---------- */
+footer{background:var(--black);color:#999;border-top:1px solid #262626;padding:64px 0 40px}
+.foot-in{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+footer .logo img{height:44px}
+.foot-links{display:flex;gap:44px;margin-left:auto;flex-wrap:wrap}
+.foot-links h5{color:#fff;font-size:12px;letter-spacing:.18em;margin-bottom:12px}
+.foot-links a{display:block;color:#999;text-decoration:none;font-size:13.5px;padding:3px 0}
+.foot-links a:hover{color:var(--gold)}
+.foot-mission{width:100%;margin-top:44px;padding-top:26px;border-top:1px solid #262626;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px}
+.foot-mission .m{color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em}
+
+/* ---------- modal ---------- */
+.modal-back{position:fixed;inset:0;background:rgba(8,8,8,.72);z-index:100;
+  display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 14px}
+.modal-back.open{display:flex}
+.modal{background:#fff;max-width:980px;width:100%;position:relative;animation:up .22s ease}
+@keyframes up{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}
+.modal-close{position:absolute;top:0;right:0;width:52px;height:52px;background:var(--black);
+  color:#fff;border:0;font-size:22px;cursor:pointer;z-index:2}
+.modal-grid{display:grid;grid-template-columns:1.02fr .98fr}
+.modal-photo{background:var(--mist);display:flex;flex-direction:column}
+.modal-photo .main{aspect-ratio:1/1;overflow:hidden}
+@media(min-width:901px){.modal-photo .main{flex:1;aspect-ratio:auto}}
+.modal-photo .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;padding:10px;flex-wrap:wrap}
+.thumbs button{width:64px;height:64px;padding:0;border:2px solid transparent;background:#fff;cursor:pointer;overflow:hidden}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:36px 34px 34px}
+.modal-body .en{font-size:11px;color:var(--gold-dark)}
+.modal-body h3{font-size:25px;font-weight:900;line-height:1.4;margin:8px 0 6px}
+.modal-body .tag{color:#444;font-size:14.5px}
+.modal-body .mprice{font-size:24px;font-weight:900;margin:16px 0 4px}
+.modal-body .mprice small{font-size:12px;color:var(--gray);font-weight:600}
+.spec{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.spec th,.spec td{border-top:1px solid var(--line);padding:9px 4px;text-align:left;vertical-align:top}
+.spec th{width:6.5em;color:var(--gray);font-weight:700;font-size:13px}
+.size-row{display:flex;flex-direction:column;gap:12px;margin:6px 0 4px}
+.size-chips{display:flex;flex-wrap:wrap;gap:7px}
+.size-chips span{border:1px solid #bbb;padding:7px 0;width:52px;text-align:center;
+  font-size:13.5px;font-weight:700}
+.size-fit{background:#fdf8ec;border-left:3px solid var(--gold);
+  padding:12px 14px;font-size:13px;line-height:1.65}
+.size-fit b{display:block;font-size:12px;letter-spacing:.1em;color:var(--gold-dark);margin-bottom:3px}
+.modal-body .btn{width:100%;margin-top:20px}
+.modal-body .dm{display:block;text-align:center;margin-top:13px;font-size:13.5px;font-weight:700;color:var(--gold-dark)}
+.modal-note{font-size:12px;color:var(--gray);margin-top:14px}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;min-height:0}
+  .hero-text{padding:60px 24px 44px}
+  .hero-photo{min-height:0;order:2;aspect-ratio:1080/1920}
+  .hero-photo img{object-position:50% 50%}
+  .hero-photo::after{background:linear-gradient(180deg,var(--black) 0%,transparent 12%)}
+  .facts-in{grid-template-columns:1fr 1fr}
+  .fact{border-top:1px solid var(--line)}
+  .proof-grid{grid-template-columns:1fr 1fr}
+  .story-in,.size-grid,.club-in{grid-template-columns:1fr}
+  .story-photo img{height:auto}
+  .guide-grid{grid-template-columns:1fr}
+  .modal-grid{grid-template-columns:1fr}
+  section{padding:68px 0}
+}
+@media(max-width:640px){
+  nav.main{display:none;position:absolute;top:72px;left:0;right:0;background:var(--black);
+    flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 20px;border-bottom:1px solid #262626}
+  nav.main.open{display:flex}
+  nav.main a{padding:13px 2px;border-bottom:1px solid #222}
+  nav.main a.club{text-align:center;margin-top:12px;border-bottom:1.5px solid var(--gold)}
+  .burger{display:block}
+  .header-in{gap:12px}
+  .logo img{height:33px}
+  .proof-grid{grid-template-columns:1fr}
+  .modal-body{padding:26px 20px 24px}
+  .hero-text h1{font-size:27px}
+  .fact .num{font-size:20px}
+  .fact p{font-size:11.5px}
+  .proof-card .plink{font-size:12px;letter-spacing:.02em}
+  .model-head{gap:8px 16px}
+  .model-head .price-from{margin-left:0;display:flex;align-items:baseline;gap:10px;font-size:18px}
+  .model-head .price-from small{display:inline}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><b>受注生産</b>全商品、受注生産でお作りします。12月31日までのご注文分は、2月末のお届け予定です。</div>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="L1TLE BEAST トップへ">
+      <img src="assets/logo-white.png" alt="L1TLE BEAST">
+    </a>
+    <button class="burger" id="burger" aria-label="メニューを開く">☰</button>
+    <nav class="main" id="mainnav">
+      <a href="#gloves">GLOVES</a>
+      <a href="#technology">TECHNOLOGY</a>
+      <a href="#size">SIZE GUIDE</a>
+      <a href="#reviews">VOICE</a>
+      <a href="#story">STORY</a>
+      <a href="#guide">GUIDE</a>
+      <a class="club" href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener">LB CLUB</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-text">
+      <div class="en">Goalkeeper Gloves, Made by a GK's Parent</div>
+      <h1>グローブは真似できても、<br><span class="u">生まれた理由</span>は、<br>真似できない。</h1>
+      <p>息子のための妥協なき一双から始まった、GKグローブブランド。<span class="nw">指を守る</span>設計を、<span class="nw">4号サイズ</span>からプロのピッチまで。</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#gloves">グローブを見る</a>
+        <a class="btn btn-ghost" href="#size">サイズの選び方</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/img/hero-ueda.jpg" alt="日本代表のGKユニフォームで手をあげる植田力翔選手">
+    </div>
+  </div>
+</div>
+
+<!-- FACTS -->
+<div class="facts">
+  <div class="facts-in">
+    <div class="fact"><div class="num">4<span>号</span>サイズから</div><p>小さな手にも合う、<span class="nw">4号サイズから。</span>ジュニアGKのための設計です。</p></div>
+    <div class="fact"><div class="num">FLEX <span>GUARD</span></div><p>取り外し式フィンガーセーバー搭載<span class="nw">（JAPAN 001）。</span><span class="nw">指を守るための設計です。</span></p></div>
+    <div class="fact"><div class="num">47<span>都道府県</span></div><p>全国47都道府県すべてから、<span class="nw">ご注文をいただきました。</span></p></div>
+    <div class="fact"><div class="num">プロ<span>GK</span>着用</div><p>Jリーグのピッチで戦うGKたちにも<span class="nw">選ばれています。</span></p></div>
+  </div>
+</div>
+
+<!-- PROOF -->
+<div class="proof">
+  <div class="proof-in">
+    <div class="en">Worn &amp; Supervised by Top Goalkeepers</div>
+    <h2>トップの現場で、使われています</h2>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="vfacade" data-video="assets/video/kawata-review.mp4" role="button" tabindex="0" aria-label="河田晃兵選手のレビュー動画を再生">
+          <img src="assets/img/poster-kawata.jpg" alt="河田晃兵選手のレビュー動画" loading="lazy">
+          <span class="vplay">▶</span><span class="vlabel">本人のレビュー動画（約58秒）</span>
+        </div>
+        <div class="role">監修</div><div class="name">河田晃兵 選手</div><div class="team">ヴァンフォーレ甲府</div>
+        <div class="model">BEAST No. 監修モデル</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener">使用グローブ（BEAST No.）をBASEで見る →</a>
+      </div>
+      <div class="proof-card">
+        <div class="vfacade" data-video="assets/video/miyamoto-review.mp4" role="button" tabindex="0" aria-label="宮本流維選手のレビュー動画を再生">
+          <img src="assets/img/poster-miyamoto.jpg" alt="宮本流維選手のレビュー動画" loading="lazy">
+          <span class="vplay">▶</span><span class="vlabel">本人のレビュー動画（約1分21秒）</span>
+        </div>
+        <div class="role">着用</div><div class="name">宮本流維 選手</div><div class="team">FC琉球</div>
+        <div class="model">B-STRIKE NEO 着用モデル</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/164729431" target="_blank" rel="noopener">使用グローブ（B-STRIKE NEO）をBASEで見る →</a>
+      </div>
+      <div class="proof-card">
+        <div class="vfacade" data-video="assets/video/umeda-review.mp4" role="button" tabindex="0" aria-label="梅田陸空選手のレビュー動画を再生">
+          <img src="assets/img/poster-umeda.jpg" alt="梅田陸空選手のレビュー動画" loading="lazy">
+          <span class="vplay">▶</span><span class="vlabel">本人のレビュー動画（約1分2秒）</span>
+        </div>
+        <div class="role">着用</div><div class="name">梅田陸空 選手</div><div class="team">FC大阪</div>
+        <div class="model">BEAST No. 着用</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener">使用グローブ（BEAST No.）をBASEで見る →</a>
+      </div>
+      <div class="proof-card">
+        <div class="p-photo"><img src="assets/img/hero-ueda.jpg" alt="日本代表のGKユニフォームで手をあげる植田力翔選手" loading="lazy"></div>
+        <div class="role">U-15日本代表</div><div class="name">植田力翔 選手</div><div class="team">京都サンガF.C.U-15</div>
+        <div class="model">BEAST No. 着用</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener">使用グローブ（BEAST No.）をBASEで見る →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap story-in">
+    <div class="story-photo"><img src="assets/img/japan001-camo-1.jpg" alt="JAPAN 001 CAMO WHITE"></div>
+    <div>
+      <div class="en">Our Story</div>
+      <h2>無いなら、<br>作るしかなかった。</h2>
+      <p>息子は6歳でゴールキーパーを始めました。2学年上の試合で飛んでくる強いシュートに、<b>「指を守れるグローブ」</b>がどうしても必要でした。</p>
+      <p>年間10双ほど買っても、安心できる一双は見つからない。探して、試して、それでも無かった。だから、親である自分が作ることにしました。</p>
+      <p>そうして生まれたのが、<b>JAPAN 001</b>。「息子のための妥協なき一双」です。作る様子を発信し始めたら、同じ悩みを持つ保護者の方々から注文が届くようになり、ブランドになりました。</p>
+      <p>今では、Jリーガー、世代別日本代表、強豪校のGKたちにも届いています。始まりは今も変わりません。</p>
+      <div class="sign">日本のGKの価値を高めたい。<br>GKがリスペクトされる環境を、作りたい。</div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOVES -->
+<section id="gloves">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Gloves Lineup</div>
+      <h2>グローブ ラインナップ</h2>
+      <p>全モデルに、グリップラテックス「BEAST CONTACT」を搭載。カードを選ぶと、写真と仕様、サイズの注意書きが開きます。ご購入は、公式ショップBASEの商品ページで承ります。</p>
+    </div>
+    <div id="lineup"></div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="tech" id="technology">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Technology</div>
+      <h2>L1Bの技術</h2>
+      <p>一双ごとに、名前のある技術を。すべて、「指を守る」「しっかり掴む」「長く使う」のためにあります。</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card"><div class="tname"><span>LATEX</span>BEAST CONTACT</div><p>圧倒的グリップのラテックス。乾いた日も雨の日も、ボールを逃がさない掴み心地を追求しました。</p></div>
+      <div class="tech-card"><div class="tname"><span>FINGER SAVE</span>FLEX GUARD</div><p>取り外し式フィンガーセーバー。指の怪我のリスクを下げるために生まれた、L1Bの原点の技術です。</p><span class="only">JAPAN 001 のみ搭載</span></div>
+      <div class="tech-card"><div class="tname"><span>INNER GRIP</span>INNER LOCK</div><p>グローブ内側のシリコンが、手のズレを抑えます。<span class="nw">キャッチの瞬間、</span>手とグローブを一体化させます。</p></div>
+      <div class="tech-card"><div class="tname"><span>STRAP</span>SOLO FIT</div><p>1人で着けられるベルト設計。試合前の慌ただしい時間でも、自分の手でしっかり締められます。</p><span class="only">JAPAN 001 のみ搭載</span></div>
+      <div class="tech-card"><div class="tname"><span>DURABILITY</span>LONG LIFE</div><p>耐久性にこだわった設計。弊社調べでは平均4ヶ月、最長1年の使用実績。土のグラウンドでも使えると、プロからも評価されています。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section id="size">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Size Guide</div>
+      <h2>サイズの選び方</h2>
+      <p>GKグローブは、サイズが合ってこそ指を守れます。測り方は3ステップです。</p>
+    </div>
+    <div class="size-grid">
+      <div>
+        <div class="size-step"><div class="n">1</div><div><h4>手の「幅」を測る</h4><p>親指の付け根から小指側まで、手のひらのいちばん広い部分を<span class="nw">測ってください。</span></p></div></div>
+        <div class="size-step"><div class="n">2</div><div><h4>手の「長さ」を測る</h4><p>中指の先から、手首のしわまでを測ってください。</p></div></div>
+        <div class="size-step"><div class="n">3</div><div><h4>表と照らし合わせる</h4><p>目安は「ぴったりから5mm」。幅と長さが別の号にかかる場合は、大きめの号を選んでください。成長を見越す場合も、1サイズ上までが目安です。</p></div></div>
+      </div>
+      <div>
+        <table class="size">
+          <tr><th>サイズ</th><th>手の幅</th><th>手の長さ</th><th>学年の目安</th></tr>
+          <tr><td>4号</td><td>57〜63mm</td><td>約13.5〜14.5cm</td><td>小1〜2</td></tr>
+          <tr><td>5号</td><td>63〜69mm</td><td>約14.5〜15.5cm</td><td>小3〜4</td></tr>
+          <tr><td>6号</td><td>69〜75mm</td><td>約15.5〜16.5cm</td><td>小5〜6</td></tr>
+          <tr><td>7号</td><td>75〜81mm</td><td>約16.5〜17.5cm</td><td>中1〜2</td></tr>
+          <tr><td>8号</td><td>81〜87mm</td><td>約17.5〜18.5cm</td><td>中3〜高校</td></tr>
+          <tr><td>9号</td><td>87〜93mm</td><td>約18.5〜19.5cm</td><td>高校〜大人</td></tr>
+          <tr><td>10号</td><td>93〜99mm</td><td>約19.5〜20.5cm</td><td>大人・大きめ</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="fit-note">
+      <h4>迷ったら、買う前に相談できます</h4>
+      <p>手の厚みや指の太さでも、合うサイズは変わります。手の写真や測った数値を <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">InstagramのDM</a> で送っていただければ、サイズをご案内します。</p>
+      <p>サイズ交換は、到着後7日以内・未使用品のみ承ります（送料は購入者さまのご負担です）。</p>
+    </div>
+    <div class="finder" id="finder">
+      <div class="en">Size Finder</div>
+      <h3>かんたん サイズ診断</h3>
+      <p class="lead">手の幅と長さを入れるだけで、目安のサイズが分かります。幅と長さで号が分かれる場合は、公式ルールどおり「大きめの号」をおすすめします。</p>
+      <div class="finder-grid">
+        <div class="finder-inputs">
+          <label for="sfW">手の幅<small>親指の付け根から小指側まで、いちばん広い部分（ステップ1）</small>
+            <span class="inrow"><input type="number" id="sfW" inputmode="decimal" min="40" max="120" step="0.5" placeholder="例：72"><span class="unit">mm</span></span>
+          </label>
+          <label for="sfL">手の長さ<small>中指の先から、手首のしわまで（ステップ2）</small>
+            <span class="inrow"><input type="number" id="sfL" inputmode="decimal" min="10" max="25" step="0.1" placeholder="例：16.2"><span class="unit">cm</span></span>
+          </label>
+          <button class="btn btn-gold" type="button" id="sfBtn">サイズを診断する</button>
+        </div>
+        <div class="finder-result" id="sfResult" aria-live="polite">
+          <p class="sf-hint">数値を入れて「サイズを診断する」を押すと、おすすめのサイズがここに表示されます。</p>
+        </div>
+      </div>
+      <p class="finder-note">目安は「ぴったりから5mm」。成長を見越す場合も、1サイズ上までがおすすめです。手の厚みや指の太さでも合うサイズは変わります。迷ったら、<a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">InstagramのDM</a>で実測相談ができます（手の写真や、測った数値を送ってください）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Voices</div>
+      <h2>お客様の声</h2>
+      <p>第1回L1Bエピソードグランプリに寄せられた、実際の応募エピソードからの引用です。</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <blockquote>「キャッチが出来るようになり、自信が付き、セーブの数が増えて、<span class="nw">チームメイト、</span>コーチからもリスペクトされるようになりました」</blockquote>
+        <div class="who">小学3年生GKの保護者（エピソードグランプリ応募）</div>
+      </div>
+      <div class="review-card">
+        <blockquote>「信頼できるグローブに出会えて、自信を持ってプレーにチャレンジできるようになった」</blockquote>
+        <div class="who">小学6年生GKの保護者（エピソードグランプリ応募）</div>
+      </div>
+      <div class="review-card">
+        <blockquote>「『ジュニア用だから』と妥協していない、本物のグローブだと<span class="nw">感じました」</span></blockquote>
+        <div class="who">モニター選手の保護者（エピソードグランプリ応募）</div>
+      </div>
+      <div class="review-card">
+        <blockquote>「L1Bと出会ってから手のケガは<span class="nw">なくなりました」</span></blockquote>
+        <div class="who">GKの娘を持つ保護者（エピソードグランプリ応募）</div>
+      </div>
+    </div>
+    <p class="review-note">※ 応募エピソードで紹介した原文のまま引用しています。個人が特定される情報は掲載していません。</p>
+  </div>
+</section>
+
+<!-- APPAREL & GOODS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Apparel &amp; Goods</div>
+      <h2>アパレル・グッズ</h2>
+    </div>
+    <div class="cards" id="apparel"></div>
+  </div>
+</section>
+
+<!-- NOTE APPS -->
+<section class="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Note Apps</div>
+      <h2>ノートアプリ</h2>
+      <p>GKの親が作った、記録と改善のためのノートアプリ。買い切り・月額料金なし。購入後、ファイルでお届けします。</p>
+    </div>
+    <div class="cards" id="notes"></div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="guide" id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Guide</div>
+      <h2>ご購入の前に</h2>
+      <p>L1Bは受注生産です。気持ちよくお買い物いただくために、大切なことを先にお伝えします。</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <div class="en">Delivery</div>
+        <h3>納期について</h3>
+        <p>全商品、ご注文を受けてからお作りする受注生産です。在庫からの即納はありません。<span class="nw">12月31日までのご注文分は、</span>2月末のお届け予定です。お届け時期は、必ずご注文前にご確認ください。</p>
+      </div>
+      <div class="guide-card">
+        <div class="en">Size Exchange</div>
+        <h3>サイズ交換について</h3>
+        <p>サイズ交換は、到着後7日以内・未使用品のみ承ります（送料は購入者さまのご負担です）。手の厚みや指の太さでも合うサイズは変わるので、不安な方はご購入前のDM相談がおすすめです。</p>
+        <a class="btn btn-gold" href="#size">サイズガイドを見る</a>
+      </div>
+      <div class="guide-card">
+        <div class="en">Contact</div>
+        <h3>お問い合わせ</h3>
+        <p>サイズの相談、商品のこと、ご注文のこと。<span class="nw">お問い合わせは、</span>BASEではなくInstagramのDMへお願いします。GKの親として、同じ目線でお答えします。</p>
+        <a class="btn btn-gold" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagram プロフィールへ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LB CLUB -->
+<section class="club" id="lbclub">
+  <div class="wrap club-in">
+    <div>
+      <div class="en">Community</div>
+      <h2>LB CLUB</h2>
+      <p>L1Bのコミュニティ「LB CLUB」。GKを頑張る子どもたちと、その<span class="nw">親御さん、</span>GKを愛する人たちの場所です。</p>
+      <ul>
+        <li>月額500円</li>
+        <li>25%OFF ＋ 送料無料</li>
+        <li>LB CLUB限定モデルが購入できます</li>
+        <li>キーパーノートアプリ（レギュラー版）の無料配布</li>
+      </ul>
+      <a class="btn btn-gold" href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener">LB CLUB を見る</a>
+    </div>
+    <div class="club-logo"><img src="assets/logo-gold.png" alt="L1TLE BEAST ロゴ"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="logo" href="#top"><img src="assets/logo-white.png" alt="L1TLE BEAST"></a>
+      <div class="foot-links">
+        <div>
+          <h5>SHOP</h5>
+          <a href="#gloves">グローブ</a>
+          <a href="#technology">技術について</a>
+          <a href="#size">サイズガイド</a>
+          <a href="#reviews">お客様の声</a>
+          <a href="#guide">ご購入ガイド</a>
+        </div>
+        <div>
+          <h5>LINKS</h5>
+          <a href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">BASE 公式ショップ</a>
+          <a href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener">LB CLUB（コミュニティ）</a>
+          <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagram 公式</a>
+          <a href="https://note.com/lbclubl1tlebeast" target="_blank" rel="noopener">note</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-mission">
+      <div class="m">日本のGKに、自信と誇りを。</div>
+      <div>ご購入は BASE 公式ショップで承ります。© L1TLE BEAST</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="閉じる">×</button>
+    <div class="modal-grid">
+      <div class="modal-photo">
+        <div class="main"><img id="mMain" src="" alt=""></div>
+        <div class="thumbs" id="mThumbs"></div>
+      </div>
+      <div class="modal-body">
+        <div class="en" id="mEn"></div>
+        <h3 id="mName"></h3>
+        <div class="tag" id="mTag"></div>
+        <div class="mprice" id="mPrice"></div>
+        <table class="spec" id="mSpec"></table>
+        <div class="size-row">
+          <div class="size-chips" id="mSizes"></div>
+          <div class="size-fit"><b>FIT NOTE</b><span id="mFit"></span></div>
+        </div>
+        <a class="btn btn-gold" id="mBuy" href="#" target="_blank" rel="noopener">BASEで購入する</a>
+        <a class="dm" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">サイズを相談する（Instagram DM）</a>
+        <p class="modal-note">受注生産のため、お届けまでお時間をいただきます。12月31日までのご注文分は2月末のお届け予定です。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const IG = "https://www.instagram.com/l1tlebeast_official";
+const SHOP = "https://l1tlebeast77.official.ec/items/";
+
+const MODELS = [
+ {key:"japan001", name:"JAPAN 001", en:"Japan 001 — Negative Cut",
+  line:"指を守る設計。4号から、ジュニアGKのために。",
+  desc:"指を守るために生まれた、L1Bの原点。<span class=\"nw\">ネガティブカット</span>で指に沿い、取り外し式フィンガーセーバー「FLEX GUARD」を<span class=\"nw\">搭載。</span>4号から、<span class=\"nw\">ジュニアGKのために。</span>",
+  from:"¥9,350",
+  spec:{カット:"ネガティブカット",フィット:"タイトめ（指に沿う）",搭載技術:"BEAST CONTACT／FLEX GUARD／INNER LOCK／SOLO FIT／LONG LIFE"},
+  fit:"タイトめの作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。幅と長さが別の号にかかる場合は、大きめの号をどうぞ。",
+  products:[
+    {id:"japan001-camo", color:"CAMO WHITE", img:"japan001-camo-1.jpg", price:9350, base:162761203, gal:["japan001-camo-g01.jpg","japan001-camo-g02.jpg","japan001-camo-g03.jpg","japan001-camo-g04.jpg","japan001-camo-g05.jpg"]},
+    {id:"japan001-bt", color:"BLACK × ターコイズ", img:"japan001-bt-1.jpg", price:9350, base:162035647, gal:["japan001-bt-g01.jpg","japan001-bt-g02.jpg","japan001-bt-g03.jpg","japan001-bt-g04.jpg","japan001-bt-g05.jpg"]}
+  ]},
+ {key:"beast", name:"BEAST No.", en:"Beast No. — Hybrid Cut",
+  line:"ハイブリッドカット。河田晃兵<span class=\"nw\">選手 監修。</span>",
+  desc:"面で取る、ハイブリッドカット。キャッチ率の向上を目指した一双。<span class=\"nw\">ヴァンフォーレ甲府</span>・河田晃兵選手の監修モデルです。",
+  from:"¥9,900",
+  spec:{カット:"ハイブリッドカット",フィット:"標準（面で取る設計）",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",監修:"河田晃兵 選手（ヴァンフォーレ甲府）"},
+  fit:"標準的な作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。迷ったら大きめの号をどうぞ。",
+  products:[
+    {id:"beast-turq", color:"ターコイズ", img:"beast-turq-1.jpg", price:9900, base:168316254, gal:["beast-turq-g01.jpg","beast-turq-g02.jpg","beast-turq-g03.jpg","beast-turq-g04.jpg"]},
+    {id:"beast-pink", color:"ピンク", img:"beast-pink-1.jpg", price:9900, base:168316279, gal:["beast-pink-g01.jpg","beast-pink-g02.jpg","beast-pink-g03.jpg","beast-pink-g04.jpg"]},
+    {id:"beast-blue", color:"青黒", img:"beast-blue-1.jpg", price:9900, base:168316297, gal:["beast-blue-g01.jpg","beast-blue-g02.jpg","beast-blue-g03.jpg","beast-blue-g04.jpg"]},
+    {id:"beast-lime", color:"ライム", img:"beast-lime-1.jpg", price:9900, base:162035106, gal:["beast-lime-g01.jpg","beast-lime-g02.jpg","beast-lime-g03.jpg","beast-lime-g04.jpg"]},
+    {id:"beast-white", color:"ホワイト", img:"beast-white-1.png", price:9900, base:139136223, gal:["beast-white-g01.png","beast-white-g02.jpg","beast-white-g03.jpg","beast-white-g04.jpg","beast-white-g05.jpg"]},
+    {id:"beast-bg", color:"ブラックゴールド", img:"beast-bg-1.jpg", price:9900, base:148766195, gal:["beast-bg-g01.jpg","beast-bg-g02.jpg","beast-bg-g03.jpg"]},
+    {id:"beast-purple", color:"パープル（No.31）", img:"beast-purple-1.jpg", price:9900, base:162035369, gal:["beast-purple-g01.jpg","beast-purple-g02.jpg","beast-purple-g03.jpg"]}
+  ]},
+ {key:"bstrike", name:"B-STRIKE NEO", en:"B-Strike Neo — Roll Finger / Wide Fit",
+  line:"ロールフィンガー／ワイドフィット。<span class=\"nw\">宮本流維選手</span> 着用。",
+  desc:"ロールフィンガーのワイドフィット。ゆとりのある作りで、面でしっかり取る<span class=\"nw\">タイプ。</span>FC琉球・宮本流維選手の着用モデルです。",
+  from:"¥9,900",
+  spec:{カット:"ロールフィンガー",フィット:"ワイドフィット（ゆとり重視）",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",着用:"宮本流維 選手（FC琉球）"},
+  fit:"ワイドフィットで、ゆとりのある作りです。指が細めの方は、普段の号から始めてください。迷ったらDMでご相談を。",
+  products:[
+    {id:"bstrike-ele", color:"レ・エレファン", img:"bstrike-ele-1.jpg", price:9900, base:164729431, gal:["bstrike-ele-g01.jpg","bstrike-ele-g02.jpg","bstrike-ele-g03.jpg","bstrike-ele-g04.jpg"]},
+    {id:"bstrike-lev", color:"Levante レヴァンテ", img:"bstrike-lev-1.jpg", price:9900, base:164729201, gal:["bstrike-lev-g01.jpg","bstrike-lev-g02.jpg","bstrike-lev-g03.jpg","bstrike-lev-g04.jpg"]},
+    {id:"bstrike-simple", color:"simple line", img:"bstrike-simple-1.jpg", price:9900, base:162748596, gal:["bstrike-simple-g01.jpg","bstrike-simple-g02.jpg","bstrike-simple-g03.jpg","bstrike-simple-g04.jpg"]}
+  ]},
+ {key:"impact", name:"IMPACT", en:"Impact — Roll Finger / Tight Fit",
+  line:"ロールフィンガー／タイトフィット。<span class=\"nw\">栗栖汰志選手</span> 着用。",
+  desc:"ロールフィンガーのタイトフィット。指先の感覚を大切にするGKへ。藤枝MYFC・栗栖汰志選手の着用モデルです。",
+  from:"¥11,000",
+  spec:{カット:"ロールフィンガー",フィット:"タイト（指先感覚重視）",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE",着用:"栗栖汰志 選手（藤枝MYFC）"},
+  fit:"タイトな作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。窮屈さが不安な方は、大きめの号をどうぞ。",
+  products:[
+    {id:"impact-neon", color:"Neon", img:"impact-neon-1.jpg", price:11000, base:162184610, gal:["impact-neon-g01.jpg","impact-neon-g02.jpg","impact-neon-g03.jpg","impact-neon-g04.jpg","impact-neon-g05.jpg"]},
+    {id:"impact-saxe", color:"SAXE BLUE", img:"impact-saxe-1.jpg", price:11000, base:161889995, gal:["impact-saxe-g01.jpg","impact-saxe-g02.jpg","impact-saxe-g03.jpg","impact-saxe-g04.jpg"]}
+  ]},
+ {key:"future", name:"FUTURE BEAST", en:"Future Beast — Negative Cut",
+  line:"ネガティブカット（親指のみ<span class=\"nw\">フラット）。</span>素手感覚に近い掴み心地。",
+  desc:"未来のスターは、この一双から。ネガティブカット（親指のみフラットカット）で、素手感覚に近い掴み心地を。",
+  from:"¥11,000",
+  spec:{カット:"ネガティブカット（親指のみフラット）",フィット:"タイトめ",搭載技術:"BEAST CONTACT／INNER LOCK／LONG LIFE"},
+  fit:"タイトめの作りです。<span class=\"nw\">「ぴったりから5mm」</span>が目安。迷ったら大きめの号をどうぞ。",
+  products:[
+    {id:"future1", color:"カラー 1", img:"future1-1.jpg", price:11000, base:143503080, gal:["future1-g01.jpg","future1-g02.jpg","future1-g03.jpg"]},
+    {id:"future2", color:"カラー 2", img:"future2-1.jpg", price:11000, base:143503874, gal:["future2-g01.jpg","future2-g02.jpg","future2-g03.jpg"]}
+  ]},
+ {key:"semiorder", name:"セミオーダー", en:"Semi Order — Your Own Colors",
+  line:"自分の色で作る、オリジナルカラーの5双セット。",
+  desc:"世界に一双だけ、自分の色で作る。JAPAN 001／B-STRIKE／BEAST No. から選べる、オリジナルカラーの5双セット。",
+  from:"¥60,000",
+  spec:{内容:"オリジナルカラー 5双セット",対象モデル:"JAPAN 001／B-STRIKE／BEAST No.",搭載技術:"モデルに準ずる"},
+  fit:"サイズはモデルに準じます。色の組み合わせとあわせて、ご注文前にInstagram DMでご相談ください。",
+  products:[
+    {id:"semiorder", color:"オリジナルカラーセット", img:"semiorder-3.jpg", price:60000, base:110353907, gal:["semiorder-g01.jpg","semiorder-g02.jpg","semiorder-g03.jpg","semiorder-g04.jpg","semiorder-g05.jpg"]}
+  ]}
+];
+
+const APPAREL = [
+ {name:"タフタ ダウンジャケット（ブラック）", line:"左胸に爪痕エンブレム、背中に大きく<span class=\"nw\">ロゴ。</span>完全受注生産・返品交換不可", price:16000, img:"jacket-1.jpg", base:169457611},
+ {name:"BAGBASEコラボ デイパック（18L）", line:"GKの道具が入る、18リットルのデイパック", price:8000, img:"daypack-b-1.jpg", base:null},
+ {name:"L1B キャップ", line:"ロゴキャップ", price:5500, img:"cap-1.jpg", base:152720053},
+ {name:"LB シンプルTシャツ", line:"ロゴTシャツ", price:5000, img:"tshirt-1.jpg", base:152721400},
+ {name:"L1TLE BEAST ロゴパーカー", line:"GKの誇りを着る、ロゴパーカー", price:5500, img:"parker-1.jpg", base:133010089},
+ {name:"ヘアバンド VIBRANT SOLID", line:"プレー中の髪と汗を、もう気にしない", price:2500, img:"hairband1-1.jpg", base:163933292},
+ {name:"ヘアバンド PASTEL & NEON", line:"プレー中の髪と汗を、もう気にしない", price:2500, img:"hairband2-1.jpg", base:163932957},
+ {name:"ウォール君 ステンレスボトル", line:"ワンタッチ式ステンレスボトル", price:6000, img:"bottle-1.jpg", base:133503821}
+];
+
+const NOTES = [
+ {name:"GOAL KEEPER NOTE", line:"GKの親が作った、毎日続く<span class=\"nw\">キーパーノート。</span>ジュニア版＋レギュラー版の<span class=\"nw\">両版入り</span>", price:1500, img:"keepernote-1.jpg", base:169941172},
+ {name:"GOAL KEEPER NOTE PRO", line:"ユースからプロへ。スタッツ自動計算・失点分析・ピッチ図解つき", price:2500, img:"keepernotepro-1.jpg", base:169941309},
+ {name:"SOCCER NOTE", line:"毎日続く<span class=\"nw\">サッカーノート。</span><span class=\"nw\">フィールドプレイヤー版、</span>ジュニア＋レギュラーの<span class=\"nw\">両版入り</span>", price:1500, img:"soccernote-1.jpg", base:169960137},
+ {name:"SOCCER NOTE PRO", line:"ユースからプロへ。試合を数字と図で<span class=\"nw\">分析する</span>サッカーノート", price:2500, img:"soccernotepro-1.jpg", base:169960200}
+];
+
+const yen = n => "¥" + n.toLocaleString("ja-JP");
+const lineup = document.getElementById("lineup");
+
+MODELS.forEach(m => {
+  const block = document.createElement("div");
+  block.className = "model-block";
+  const cards = m.products.map((p,i) => `
+    <button class="card" data-model="${m.key}" data-idx="${i}">
+      <span class="ph"><img src="assets/img/${p.img}" alt="${m.name} ${p.color}" loading="lazy"></span>
+      <span class="body">
+        <span class="cname">${m.name}<span class="nw">【${p.color}】</span></span>
+        <span class="cline">${m.line}</span>
+        <span class="cprice">${yen(p.price)} <small>税込・受注生産</small></span>
+        <span class="cdetail">写真と仕様を見る →</span>
+      </span>
+    </button>`).join("");
+  block.innerHTML = `
+    <div class="model-head">
+      <h3><span class="en">${m.en}</span>${m.name}</h3>
+      <div class="desc">${m.desc}</div>
+      <div class="price-from"><small>PRICE</small>${m.from}〜</div>
+    </div>
+    <div class="cards">${cards}</div>`;
+  lineup.appendChild(block);
+});
+
+function plainCards(list, el){
+  document.getElementById(el).innerHTML = list.map(a => `
+    <div class="card plain">
+      <span class="ph"><img src="assets/img/${a.img}" alt="${a.name}" loading="lazy"></span>
+      <span class="body">
+        <span class="cname">${a.name}</span>
+        <span class="cline">${a.line}</span>
+        <span class="cprice">${yen(a.price)} <small>税込</small></span>
+        <a class="btn btn-black" href="${a.base ? SHOP + a.base : 'https://l1tlebeast77.official.ec/'}" target="_blank" rel="noopener">BASEで見る</a>
+      </span>
+    </div>`).join("");
+}
+plainCards(APPAREL, "apparel");
+plainCards(NOTES, "notes");
+
+/* ---------- modal ---------- */
+const back = document.getElementById("modalBack");
+const mMain = document.getElementById("mMain");
+const mThumbs = document.getElementById("mThumbs");
+let currentGal = [];
+
+function openProduct(m, p){
+  document.getElementById("mEn").textContent = m.en;
+  document.getElementById("mName").textContent = m.name + "【" + p.color + "】";
+  document.getElementById("mTag").innerHTML = m.desc;
+  document.getElementById("mPrice").innerHTML = yen(p.price) + " <small>税込・受注生産</small>";
+  document.getElementById("mSpec").innerHTML =
+    Object.entries(m.spec).map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  document.getElementById("mSizes").innerHTML =
+    ["4号","5号","6号","7号","8号","9号","10号"].map(s => `<span>${s}</span>`).join("");
+  document.getElementById("mFit").innerHTML = m.fit;
+  document.getElementById("mBuy").href = SHOP + p.base;
+  currentGal = p.gal.map(f => `assets/gallery/${p.id}/${f}`);
+  setMain(0);
+  mThumbs.innerHTML = currentGal.map((src,i) =>
+    `<button data-i="${i}" aria-label="写真${i+1}"><img src="${src}" alt=""></button>`).join("");
+  mThumbs.querySelectorAll("button").forEach(b =>
+    b.addEventListener("click", () => setMain(+b.dataset.i)));
+  back.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function setMain(i){
+  mMain.src = currentGal[i];
+  mThumbs.querySelectorAll("button").forEach((b,j) => b.classList.toggle("on", i === j));
+}
+function closeModal(){
+  back.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.querySelectorAll(".card[data-model]").forEach(c => {
+  c.addEventListener("click", () => {
+    const m = MODELS.find(x => x.key === c.dataset.model);
+    openProduct(m, m.products[+c.dataset.idx]);
+  });
+});
+document.getElementById("modalClose").addEventListener("click", closeModal);
+back.addEventListener("click", e => { if (e.target === back) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+/* ---------- video facades (click to load) ---------- */
+document.querySelectorAll(".vfacade").forEach(f => {
+  const start = () => {
+    if (f.classList.contains("playing")) return;
+    f.classList.add("playing");
+    const v = document.createElement("video");
+    v.src = f.dataset.video;
+    v.controls = true;
+    v.playsInline = true;
+    v.autoplay = true;
+    f.innerHTML = "";
+    f.appendChild(v);
+  };
+  f.addEventListener("click", start);
+  f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); } });
+});
+
+/* ---------- size finder ---------- */
+const SF_TABLE = [
+  {size:4,  wMin:57, wMax:63, lMin:13.5, lMax:14.5, grade:"小1〜2"},
+  {size:5,  wMin:63, wMax:69, lMin:14.5, lMax:15.5, grade:"小3〜4"},
+  {size:6,  wMin:69, wMax:75, lMin:15.5, lMax:16.5, grade:"小5〜6"},
+  {size:7,  wMin:75, wMax:81, lMin:16.5, lMax:17.5, grade:"中1〜2"},
+  {size:8,  wMin:81, wMax:87, lMin:17.5, lMax:18.5, grade:"中3〜高校"},
+  {size:9,  wMin:87, wMax:93, lMin:18.5, lMax:19.5, grade:"高校〜大人"},
+  {size:10, wMin:93, wMax:99, lMin:19.5, lMax:20.5, grade:"大人・大きめ"}
+];
+function sfPick(v, minK, maxK){
+  let idx = -1;
+  SF_TABLE.forEach((r,i) => { if (v >= r[minK] && v < r[maxK]) idx = i; });
+  if (idx >= 0) return {idx, out:false};
+  const last = SF_TABLE.length - 1;
+  if (v === SF_TABLE[last][maxK]) return {idx:last, out:false};
+  return {idx: v < SF_TABLE[0][minK] ? 0 : last, out:true};
+}
+document.getElementById("sfBtn").addEventListener("click", () => {
+  const w = parseFloat(document.getElementById("sfW").value);
+  const l = parseFloat(document.getElementById("sfL").value);
+  const box = document.getElementById("sfResult");
+  if (isNaN(w) || isNaN(l)) {
+    box.innerHTML = '<p class="sf-hint">手の幅（mm）と手の長さ（cm）の、両方を入れてください。測り方は、上の「サイズの選び方」のステップ1・2をご覧ください。</p>';
+    return;
+  }
+  const pw = sfPick(w, "wMin", "wMax");
+  const pl = sfPick(l, "lMin", "lMax");
+  const ri = Math.max(pw.idx, pl.idx);
+  const rec = SF_TABLE[ri];
+  const wSize = SF_TABLE[pw.idx].size, lSize = SF_TABLE[pl.idx].size;
+  let detail = `手の幅 ${w}mm は${wSize}号、手の長さ ${l}cm は${lSize}号の範囲です。`;
+  detail += (wSize === lSize)
+    ? "幅と長さで、同じ号になりました。"
+    : "幅と長さで号が分かれる場合は、公式ルールどおり大きめの号をおすすめします。";
+  detail += "目安は「ぴったりから5mm」です。";
+  if (ri + 1 < SF_TABLE.length) detail += `成長を見越す場合は、1サイズ上の${SF_TABLE[ri + 1].size}号までが目安です。`;
+  if (pw.out || pl.out) detail += "※ 入力された数値が表の範囲の外のため、いちばん近い号を表示しています。";
+  box.innerHTML = `
+    <div class="sf-size">${rec.size}号 <span>（${rec.grade}の目安）</span></div>
+    <p class="sf-detail">${detail}</p>
+    <a class="sf-dm" href="${IG}" target="_blank" rel="noopener">迷ったら、サイズを相談する（Instagram DM）→</a>`;
+});
+
+/* ---------- mobile nav ---------- */
+const nav = document.getElementById("mainnav");
+document.getElementById("burger").addEventListener("click", () => nav.classList.toggle("open"));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+</script>
+</body>
+</html>
