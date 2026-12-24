@@ -387,11 +387,59 @@ footer .logo img{height:44px}
 @media(max-width:340px){
   .story .sign{font-size:16.5px}
 }
+
+/* ---------- countdown (added 2026-12-24) ---------- */
+.countdown{background:#fdf8ec;border-bottom:1.5px solid var(--gold)}
+.countdown-in{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;
+  align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+.cd-label{background:var(--black);color:#fff;font-size:12px;font-weight:800;
+  letter-spacing:.14em;padding:3px 12px;white-space:nowrap}
+.cd-text{font-size:16.5px;font-weight:900;letter-spacing:.03em}
+.cd-text b{color:var(--gold-dark)}
+
+/* ---------- language toggle (added 2026-12-24) ---------- */
+.lang-toggle{display:flex;align-items:center;gap:5px;color:#777;font-size:13px;
+  font-weight:800;flex:0 0 auto}
+.lang-toggle button{background:none;border:0;color:#cfcfcf;font:inherit;font-weight:800;
+  letter-spacing:.08em;cursor:pointer;padding:10px 5px}
+.lang-toggle button.on{color:var(--gold)}
+@media(max-width:640px){
+  .lang-toggle{margin-left:auto}
+  header .burger{margin-left:0}
+}
+
+/* ---------- size filter (added 2026-12-24) ---------- */
+.size-filter{margin-bottom:34px}
+.sf-cap{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--gold-dark)}
+.sf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sf-chips button{border:1.5px solid #bbb;background:#fff;padding:9px 0;width:64px;
+  text-align:center;font-size:14.5px;font-weight:800;cursor:pointer;min-height:46px;
+  font-family:inherit;color:var(--ink)}
+.sf-chips button[data-size="all"]{width:88px}
+.sf-chips button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.sf-none{margin-top:16px;font-size:14.5px;color:var(--gray);line-height:1.8}
+
+/* ---------- voice cta (added 2026-12-24) ---------- */
+.voice-links{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:900px){.voice-links{grid-template-columns:1fr}}
+.voice-box{background:#fff;border:1.5px solid var(--gold);padding:26px 24px}
+.voice-box h3{font-size:18px;font-weight:900;margin-bottom:10px}
+.voice-box p{font-size:15.5px;color:#444;line-height:1.9}
+.voice-box .btn{margin-top:18px;min-height:48px;padding:11px 22px;font-size:14px}
 </style>
+
+<!-- Google tag (gtag.js) : GA4 測定IDは発行後に「G-XXXXXXXXXX」を実際のIDへ差し替えてください（src と gtag('config', ...) の2か所） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
 </head>
 <body>
 
-<div class="topbar"><b>受注生産</b>全商品、受注生産でお作りします。<span class="nw">12月31日までのご注文分は、</span><span class="nw">2月末のお届け予定です。</span></div>
+<div class="topbar" data-i18n="topbar"><b>受注生産</b>全商品、受注生産でお作りします。<span class="nw">12月31日までのご注文分は、</span><span class="nw">2月末のお届け予定です。</span></div>
 
 <header>
   <div class="header-in">
@@ -408,6 +456,9 @@ footer .logo img{height:44px}
       <a href="#guide">GUIDE</a>
       <a class="club" href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener">LB CLUB</a>
     </nav>
+    <div class="lang-toggle" role="group" aria-label="Language / 言語">
+      <button type="button" id="langJp" class="on">JP</button><span>｜</span><button type="button" id="langEn">EN</button>
+    </div>
   </div>
 </header>
 
@@ -416,11 +467,11 @@ footer .logo img{height:44px}
   <div class="hero-in">
     <div class="hero-text">
       <div class="en">Goalkeeper Gloves, Made by a GK's Parent</div>
-      <h1>グローブは真似できても、<br><span class="u">生まれた理由</span>は、<br>真似できない。</h1>
-      <p>息子のための妥協なき一双から始まった、GKグローブブランド。<span class="nw">指を守る</span>設計を、<span class="nw">4号</span>からプロのピッチまで。</p>
+      <h1 data-i18n="heroH1">グローブは真似できても、<br><span class="u">生まれた理由</span>は、<br>真似できない。</h1>
+      <p data-i18n="heroP">息子のための妥協なき一双から始まった、GKグローブブランド。<span class="nw">指を守る</span>設計を、<span class="nw">4号</span>からプロのピッチまで。</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#gloves">グローブを見る</a>
-        <a class="btn btn-ghost" href="#size">サイズの選び方</a>
+        <a class="btn btn-gold" href="#gloves" data-i18n="heroBtn1">グローブを見る</a>
+        <a class="btn btn-ghost" href="#size" data-i18n="heroBtn2">サイズの選び方</a>
       </div>
     </div>
     <div class="hero-photo">
@@ -429,13 +480,22 @@ footer .logo img{height:44px}
   </div>
 </div>
 
+
+<!-- DEADLINE COUNTDOWN -->
+<div class="countdown">
+  <div class="countdown-in">
+    <span class="cd-label" data-i18n="cdLabel">受付締切</span>
+    <span class="cd-text" id="cdText"></span>
+  </div>
+</div>
+
 <!-- FACTS -->
 <div class="facts">
   <div class="facts-in">
-    <div class="fact"><div class="num">4<span>号</span>から</div><p>小さな手にも合う、<span class="nw">4号から。</span>ジュニアGKのための設計です。</p></div>
-    <div class="fact"><div class="num">FLEX <span>GUARD</span></div><p>取り外し式フィンガーセーバーを、<span class="nw">4号から</span>搭載<span class="nw">（JAPAN 001）。</span><span class="nw">指を守るための設計です。</span></p></div>
-    <div class="fact"><div class="num">47<span>都道府県</span></div><p>全国47都道府県すべてから、<span class="nw">ご注文をいただきました。</span></p></div>
-    <div class="fact"><div class="num">プロ<span>GK</span>着用</div><p>Jリーグのピッチで戦うGKたちにも<span class="nw">選ばれています。</span></p></div>
+    <div class="fact"><div class="num" data-i18n="fact1num">4<span>号</span>から</div><p data-i18n="fact1p">小さな手にも合う、<span class="nw">4号から。</span>ジュニアGKのための設計です。</p></div>
+    <div class="fact"><div class="num">FLEX <span>GUARD</span></div><p data-i18n="fact2p">取り外し式フィンガーセーバーを、<span class="nw">4号から</span>搭載<span class="nw">（JAPAN 001）。</span><span class="nw">指を守るための設計です。</span></p></div>
+    <div class="fact"><div class="num" data-i18n="fact3num">47<span>都道府県</span></div><p data-i18n="fact3p">全国47都道府県すべてから、<span class="nw">ご注文をいただきました。</span></p></div>
+    <div class="fact"><div class="num" data-i18n="fact4num">プロ<span>GK</span>着用</div><p data-i18n="fact4p">Jリーグのピッチで戦うGKたちにも<span class="nw">選ばれています。</span></p></div>
   </div>
 </div>
 
@@ -443,40 +503,40 @@ footer .logo img{height:44px}
 <div class="proof">
   <div class="proof-in">
     <div class="en">Worn &amp; Supervised by Top Goalkeepers</div>
-    <h2>トップの現場で、使われています</h2>
+    <h2 data-i18n="proofH2">トップの現場で、使われています</h2>
     <div class="proof-grid">
       <div class="proof-card">
         <div class="vfacade" data-video="assets/video/kawata-review.mp4" role="button" tabindex="0" aria-label="河田晃兵選手のレビュー動画を再生">
           <img src="assets/img/poster-kawata.jpg" alt="河田晃兵選手のレビュー動画" loading="lazy">
-          <span class="vplay">▶</span><span class="vlabel">本人のレビュー動画（約58秒）</span>
+          <span class="vplay">▶</span><span class="vlabel" data-i18n="vlabel1">本人のレビュー動画（約58秒）</span>
         </div>
-        <div class="role">監修</div><div class="name">河田晃兵 選手</div><div class="team">ヴァンフォーレ甲府</div>
-        <div class="model">BEAST No. 監修モデル</div>
-        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener">使用グローブ（BEAST No.）をBASEで見る →</a>
+        <div class="role" data-i18n="roleSup">監修</div><div class="name">河田晃兵 選手</div><div class="team">ヴァンフォーレ甲府</div>
+        <div class="model" data-i18n="pm1">BEAST No. 監修モデル</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener" data-i18n="plinkBeast">使用グローブ（BEAST No.）をBASEで見る →</a>
       </div>
       <div class="proof-card">
         <div class="vfacade" data-video="assets/video/miyamoto-review.mp4" role="button" tabindex="0" aria-label="宮本流維選手のレビュー動画を再生">
           <img src="assets/img/poster-miyamoto.jpg" alt="宮本流維選手のレビュー動画" loading="lazy">
-          <span class="vplay">▶</span><span class="vlabel">本人のレビュー動画（約1分21秒）</span>
+          <span class="vplay">▶</span><span class="vlabel" data-i18n="vlabel2">本人のレビュー動画（約1分21秒）</span>
         </div>
-        <div class="role">着用</div><div class="name">宮本流維 選手</div><div class="team">FC琉球</div>
-        <div class="model">B-STRIKE NEO 着用モデル</div>
-        <a class="plink" href="https://l1tlebeast77.official.ec/items/164729431" target="_blank" rel="noopener">使用グローブ（B-STRIKE NEO）をBASEで見る →</a>
+        <div class="role" data-i18n="roleWorn">着用</div><div class="name">宮本流維 選手</div><div class="team">FC琉球</div>
+        <div class="model" data-i18n="pm2">B-STRIKE NEO 着用モデル</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/164729431" target="_blank" rel="noopener" data-i18n="plinkBstrike">使用グローブ（B-STRIKE NEO）をBASEで見る →</a>
       </div>
       <div class="proof-card">
         <div class="vfacade" data-video="assets/video/umeda-review.mp4" role="button" tabindex="0" aria-label="梅田陸空選手のレビュー動画を再生">
           <img src="assets/img/poster-umeda.jpg" alt="梅田陸空選手のレビュー動画" loading="lazy">
-          <span class="vplay">▶</span><span class="vlabel">本人のレビュー動画（約1分2秒）</span>
+          <span class="vplay">▶</span><span class="vlabel" data-i18n="vlabel3">本人のレビュー動画（約1分2秒）</span>
         </div>
-        <div class="role">着用</div><div class="name">梅田陸空 選手</div><div class="team">FC大阪</div>
-        <div class="model">BEAST No. 着用</div>
-        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener">使用グローブ（BEAST No.）をBASEで見る →</a>
+        <div class="role" data-i18n="roleWorn">着用</div><div class="name">梅田陸空 選手</div><div class="team">FC大阪</div>
+        <div class="model" data-i18n="pm3">BEAST No. 着用</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener" data-i18n="plinkBeast">使用グローブ（BEAST No.）をBASEで見る →</a>
       </div>
       <div class="proof-card">
         <div class="p-photo"><img src="assets/img/hero-ueda.jpg" alt="日本代表のGKユニフォームで手をあげる植田力翔選手" loading="lazy"></div>
-        <div class="role">U-15日本代表</div><div class="name">植田力翔 選手</div><div class="team">京都サンガF.C.U-15</div>
-        <div class="model">BEAST No. 着用</div>
-        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener">使用グローブ（BEAST No.）をBASEで見る →</a>
+        <div class="role" data-i18n="roleU15">U-15日本代表</div><div class="name">植田力翔 選手</div><div class="team">京都サンガF.C.U-15</div>
+        <div class="model" data-i18n="pm3">BEAST No. 着用</div>
+        <a class="plink" href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener" data-i18n="plinkBeast">使用グローブ（BEAST No.）をBASEで見る →</a>
       </div>
     </div>
   </div>
@@ -488,13 +548,13 @@ footer .logo img{height:44px}
     <div class="story-photo"><img src="assets/img/japan001-camo-1.jpg" alt="JAPAN 001 CAMO WHITE"></div>
     <div>
       <div class="en">Our Story</div>
-      <h2>無いなら、<br>作るしかなかった。</h2>
-      <p>息子は6歳でゴールキーパーを始めました。2学年上の試合で飛んでくる強いシュートに、<b>「指を守れるグローブ」</b>がどうしても必要でした。</p>
-      <p>年間10双ほど買っても、安心できる一双は見つからない。探して、試して、それでも無かった。だから、親である自分が作ることにしました。</p>
-      <p>そうして生まれたのが、<b>JAPAN 001</b>。「息子のための妥協なき一双」です。</p>
-      <p>作る様子を発信し始めたら、同じ悩みを持つ保護者の方々から注文が届くようになり、ブランドになりました。</p>
-      <p>今では、Jリーガー、世代別日本代表、強豪校のGKたちにも届いています。始まりは今も変わりません。</p>
-      <div class="sign">日本のGKの価値を高めたい。<br>GKがリスペクトされる環境を、作りたい。</div>
+      <h2 data-i18n="storyH2">無いなら、<br>作るしかなかった。</h2>
+      <p data-i18n="storyP1">息子は6歳でゴールキーパーを始めました。2学年上の試合で飛んでくる強いシュートに、<b>「指を守れるグローブ」</b>がどうしても必要でした。</p>
+      <p data-i18n="storyP2">年間10双ほど買っても、安心できる一双は見つからない。探して、試して、それでも無かった。だから、親である自分が作ることにしました。</p>
+      <p data-i18n="storyP3">そうして生まれたのが、<b>JAPAN 001</b>。「息子のための妥協なき一双」です。</p>
+      <p data-i18n="storyP4">作る様子を発信し始めたら、同じ悩みを持つ保護者の方々から注文が届くようになり、ブランドになりました。</p>
+      <p data-i18n="storyP5">今では、Jリーガー、世代別日本代表、強豪校のGKたちにも届いています。始まりは今も変わりません。</p>
+      <div class="sign" data-i18n="storySign">日本のGKの価値を高めたい。<br>GKがリスペクトされる環境を、作りたい。</div>
     </div>
   </div>
 </section>
@@ -504,9 +564,23 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Gloves Lineup</div>
-      <h2>グローブ ラインナップ</h2>
-      <p>全モデルに、グリップラテックス「BEAST CONTACT」を搭載。カードを選ぶと、写真と仕様、サイズの注意書きが開きます。</p>
-      <p>ご購入は、公式ショップBASEの商品ページで承ります。</p>
+      <h2 data-i18n="glovesH2">グローブ ラインナップ</h2>
+      <p data-i18n="glovesP1">全モデルに、グリップラテックス「BEAST CONTACT」を搭載。カードを選ぶと、写真と仕様、サイズの注意書きが開きます。</p>
+      <p data-i18n="glovesP2">ご購入は、公式ショップBASEの商品ページで承ります。</p>
+    </div>
+    <div class="size-filter">
+      <span class="sf-cap" data-i18n="filterCap">サイズで絞る</span>
+      <div class="sf-chips" id="sfChips">
+        <button type="button" class="on" data-size="all" data-i18n="chipAll">すべて</button>
+        <button type="button" data-size="4" data-i18n="chip4">4号</button>
+        <button type="button" data-size="5" data-i18n="chip5">5号</button>
+        <button type="button" data-size="6" data-i18n="chip6">6号</button>
+        <button type="button" data-size="7" data-i18n="chip7">7号</button>
+        <button type="button" data-size="8" data-i18n="chip8">8号</button>
+        <button type="button" data-size="9" data-i18n="chip9">9号</button>
+        <button type="button" data-size="10" data-i18n="chip10">10号</button>
+      </div>
+      <p class="sf-none" id="sfNone" hidden data-i18n="filterNone">この号に対応するモデルの情報は、各商品の詳細でご確認ください。サイズの相談は、InstagramのDMでも承ります。</p>
     </div>
     <div id="lineup"></div>
   </div>
@@ -517,15 +591,15 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Technology</div>
-      <h2>L1Bの技術</h2>
-      <p>一双ごとに、名前のある技術を。すべて、「指を守る」「しっかり掴む」「長く使う」のためにあります。</p>
+      <h2 data-i18n="techH2">L1Bの技術</h2>
+      <p data-i18n="techP">一双ごとに、名前のある技術を。すべて、「指を守る」「しっかり掴む」「長く使う」のためにあります。</p>
     </div>
     <div class="tech-grid">
-      <div class="tech-card"><div class="tname"><span>LATEX</span>BEAST CONTACT</div><p>圧倒的グリップのラテックス。乾いた日も雨の日も、ボールを逃がさない掴み心地を追求しました。</p></div>
-      <div class="tech-card"><div class="tname"><span>FINGER SAVE</span>FLEX GUARD</div><p>取り外し式フィンガーセーバー。指の怪我のリスクを下げるために生まれた、L1Bの原点の技術です。4号から、ジュニアGKのために。</p><span class="only">JAPAN 001 のみ搭載</span></div>
-      <div class="tech-card"><div class="tname"><span>INNER GRIP</span>INNER LOCK</div><p>グローブ内側のシリコンが、手のズレを抑えます。<span class="nw">キャッチの瞬間、</span>手とグローブを一体化させます。</p></div>
-      <div class="tech-card"><div class="tname"><span>STRAP</span>SOLO FIT</div><p>1人で着けられるベルト設計。試合前の慌ただしい時間でも、自分の手でしっかり締められます。</p><span class="only">JAPAN 001 のみ搭載</span></div>
-      <div class="tech-card"><div class="tname"><span>DURABILITY</span>LONG LIFE</div><p>耐久性にこだわった設計。弊社調べでは平均4ヶ月、最長1年の使用実績。土のグラウンドでも使えると、プロからも評価されています。</p></div>
+      <div class="tech-card"><div class="tname"><span>LATEX</span>BEAST CONTACT</div><p data-i18n="techP1">圧倒的グリップのラテックス。乾いた日も雨の日も、ボールを逃がさない掴み心地を追求しました。</p></div>
+      <div class="tech-card"><div class="tname"><span>FINGER SAVE</span>FLEX GUARD</div><p data-i18n="techP2">取り外し式フィンガーセーバー。指の怪我のリスクを下げるために生まれた、L1Bの原点の技術です。4号から、ジュニアGKのために。</p><span class="only" data-i18n="techOnly">JAPAN 001 のみ搭載</span></div>
+      <div class="tech-card"><div class="tname"><span>INNER GRIP</span>INNER LOCK</div><p data-i18n="techP3">グローブ内側のシリコンが、手のズレを抑えます。<span class="nw">キャッチの瞬間、</span>手とグローブを一体化させます。</p></div>
+      <div class="tech-card"><div class="tname"><span>STRAP</span>SOLO FIT</div><p data-i18n="techP4">1人で着けられるベルト設計。試合前の慌ただしい時間でも、自分の手でしっかり締められます。</p><span class="only" data-i18n="techOnly">JAPAN 001 のみ搭載</span></div>
+      <div class="tech-card"><div class="tname"><span>DURABILITY</span>LONG LIFE</div><p data-i18n="techP5">耐久性にこだわった設計。弊社調べでは平均4ヶ月、最長1年の使用実績。土のグラウンドでも使えると、プロからも評価されています。</p></div>
     </div>
   </div>
 </section>
@@ -535,54 +609,54 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Size Guide</div>
-      <h2>サイズの選び方</h2>
-      <p>GKグローブは、サイズが合ってこそ指を守れます。測り方は3ステップです。</p>
-      <p>フィットはモデルごとに異なります。JAPAN 001は標準、IMPACTはタイト、BEAST No.は標準（ややワイド）、B-STRIKE NEOはワイドです。</p>
+      <h2 data-i18n="sizeH2">サイズの選び方</h2>
+      <p data-i18n="sizeP1">GKグローブは、サイズが合ってこそ指を守れます。測り方は3ステップです。</p>
+      <p data-i18n="sizeP2">フィットはモデルごとに異なります。JAPAN 001は標準、IMPACTはタイト、BEAST No.は標準（ややワイド）、B-STRIKE NEOはワイドです。</p>
     </div>
     <div class="size-grid">
       <div>
-        <div class="size-step"><div class="n">1</div><div><h4>手の「幅」を測る</h4><p>親指の付け根から小指側まで、手のひらのいちばん広い部分を<span class="nw">測ってください。</span></p></div></div>
-        <div class="size-step"><div class="n">2</div><div><h4>手の「長さ」を測る</h4><p>中指の先から、手首のしわまでを測ってください。</p></div></div>
-        <div class="size-step"><div class="n">3</div><div><h4>表と照らし合わせる</h4><p>目安は「ぴったりから5mm」。幅と長さが別の号にかかる場合は、大きめの号を選んでください。</p><p>成長を見越す場合も、1サイズ上までが目安です。</p></div></div>
+        <div class="size-step"><div class="n">1</div><div><h4 data-i18n="s1h">手の「幅」を測る</h4><p data-i18n="s1p">親指の付け根から小指側まで、手のひらのいちばん広い部分を<span class="nw">測ってください。</span></p></div></div>
+        <div class="size-step"><div class="n">2</div><div><h4 data-i18n="s2h">手の「長さ」を測る</h4><p data-i18n="s2p">中指の先から、手首のしわまでを測ってください。</p></div></div>
+        <div class="size-step"><div class="n">3</div><div><h4 data-i18n="s3h">表と照らし合わせる</h4><p data-i18n="s3p1">目安は「ぴったりから5mm」。幅と長さが別の号にかかる場合は、大きめの号を選んでください。</p><p data-i18n="s3p2">成長を見越す場合も、1サイズ上までが目安です。</p></div></div>
       </div>
       <div>
         <table class="size">
-          <tr><th>サイズ</th><th>手の幅</th><th>手の長さ</th><th>学年の目安</th></tr>
-          <tr><td>4号</td><td>57〜63mm</td><td>約13.5〜14.5cm</td><td>小1〜2</td></tr>
-          <tr><td>5号</td><td>63〜69mm</td><td>約14.5〜15.5cm</td><td>小3〜4</td></tr>
-          <tr><td>6号</td><td>69〜75mm</td><td>約15.5〜16.5cm</td><td>小5〜6</td></tr>
-          <tr><td>7号</td><td>75〜81mm</td><td>約16.5〜17.5cm</td><td>中1〜2</td></tr>
-          <tr><td>8号</td><td>81〜87mm</td><td>約17.5〜18.5cm</td><td>中3〜高校</td></tr>
-          <tr><td>9号</td><td>87〜93mm</td><td>約18.5〜19.5cm</td><td>高校〜大人</td></tr>
-          <tr><td>10号</td><td>93〜99mm</td><td>約19.5〜20.5cm</td><td>大人・大きめ</td></tr>
+          <tr><th data-i18n="thSize">サイズ</th><th data-i18n="thW">手の幅</th><th data-i18n="thL">手の長さ</th><th data-i18n="thG">学年の目安</th></tr>
+          <tr><td>4号</td><td>57〜63mm</td><td>約13.5〜14.5cm</td><td data-i18n="g1">小1〜2</td></tr>
+          <tr><td>5号</td><td>63〜69mm</td><td>約14.5〜15.5cm</td><td data-i18n="g2">小3〜4</td></tr>
+          <tr><td>6号</td><td>69〜75mm</td><td>約15.5〜16.5cm</td><td data-i18n="g3">小5〜6</td></tr>
+          <tr><td>7号</td><td>75〜81mm</td><td>約16.5〜17.5cm</td><td data-i18n="g4">中1〜2</td></tr>
+          <tr><td>8号</td><td>81〜87mm</td><td>約17.5〜18.5cm</td><td data-i18n="g5">中3〜高校</td></tr>
+          <tr><td>9号</td><td>87〜93mm</td><td>約18.5〜19.5cm</td><td data-i18n="g6">高校〜大人</td></tr>
+          <tr><td>10号</td><td>93〜99mm</td><td>約19.5〜20.5cm</td><td data-i18n="g7">大人・大きめ</td></tr>
         </table>
       </div>
     </div>
     <div class="fit-note">
-      <h4>迷ったら、買う前に相談できます</h4>
-      <p>手の厚みや指の太さでも、合うサイズは変わります。手の写真や測った数値を <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">InstagramのDM</a> で送っていただければ、サイズをご案内します。</p>
-      <p>サイズ交換は、到着後7日以内・未使用品のみ承ります（送料は購入者さまのご負担です）。</p>
+      <h4 data-i18n="fitH">迷ったら、買う前に相談できます</h4>
+      <p data-i18n="fitP1">手の厚みや指の太さでも、合うサイズは変わります。手の写真や測った数値を <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">InstagramのDM</a> で送っていただければ、サイズをご案内します。</p>
+      <p data-i18n="fitP2">サイズ交換は、到着後7日以内・未使用品のみ承ります（送料は購入者さまのご負担です）。</p>
     </div>
     <div class="finder" id="finder">
       <div class="en">Size Finder</div>
-      <h3>かんたん サイズ診断</h3>
-      <p class="lead">手の幅と長さを入れるだけで、目安のサイズが分かります。</p>
-      <p class="lead">幅と長さで号が分かれる場合は、公式ルールどおり「大きめの号」をおすすめします。</p>
+      <h3 data-i18n="fH3">かんたん サイズ診断</h3>
+      <p class="lead" data-i18n="fLead1">手の幅と長さを入れるだけで、目安のサイズが分かります。</p>
+      <p class="lead" data-i18n="fLead2">幅と長さで号が分かれる場合は、公式ルールどおり「大きめの号」をおすすめします。</p>
       <div class="finder-grid">
         <div class="finder-inputs">
-          <label for="sfW">手の幅<small>親指の付け根から小指側まで、いちばん広い部分（ステップ1）</small>
+          <label for="sfW">手の幅<small data-i18n="fSmall1">親指の付け根から小指側まで、いちばん広い部分（ステップ1）</small>
             <span class="inrow"><input type="number" id="sfW" inputmode="decimal" min="40" max="120" step="0.5" placeholder="例：72"><span class="unit">mm</span></span>
           </label>
-          <label for="sfL">手の長さ<small>中指の先から、手首のしわまで（ステップ2）</small>
+          <label for="sfL">手の長さ<small data-i18n="fSmall2">中指の先から、手首のしわまで（ステップ2）</small>
             <span class="inrow"><input type="number" id="sfL" inputmode="decimal" min="10" max="25" step="0.1" placeholder="例：16.2"><span class="unit">cm</span></span>
           </label>
-          <button class="btn btn-gold" type="button" id="sfBtn">サイズを診断する</button>
+          <button class="btn btn-gold" type="button" id="sfBtn" data-i18n="fBtn">サイズを診断する</button>
         </div>
         <div class="finder-result" id="sfResult" aria-live="polite">
-          <p class="sf-hint">数値を入れて「サイズを診断する」を押すと、おすすめのサイズがここに表示されます。</p>
+          <p class="sf-hint" data-i18n="fHint">数値を入れて「サイズを診断する」を押すと、おすすめのサイズがここに表示されます。</p>
         </div>
       </div>
-      <p class="finder-note">目安は「ぴったりから5mm」。成長を見越す場合も、1サイズ上までがおすすめです。手の厚みや指の太さでも合うサイズは変わります。迷ったら、<a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">InstagramのDM</a>で実測相談ができます（手の写真や、測った数値を送ってください）。</p>
+      <p class="finder-note" data-i18n="fNote">目安は「ぴったりから5mm」。成長を見越す場合も、1サイズ上までがおすすめです。手の厚みや指の太さでも合うサイズは変わります。迷ったら、<a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">InstagramのDM</a>で実測相談ができます（手の写真や、測った数値を送ってください）。</p>
     </div>
   </div>
 </section>
@@ -592,8 +666,8 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Voices</div>
-      <h2>お客様の声</h2>
-      <p>第1回L1Bエピソードグランプリに寄せられた、実際の応募エピソードからの引用です。</p>
+      <h2 data-i18n="revH2">お客様の声</h2>
+      <p data-i18n="revP">第1回L1Bエピソードグランプリに寄せられた、実際の応募エピソードからの引用です。</p>
     </div>
     <div class="review-grid">
       <div class="review-card">
@@ -613,7 +687,19 @@ footer .logo img{height:44px}
         <div class="who">GKの娘を持つ保護者（エピソードグランプリ応募）</div>
       </div>
     </div>
-    <p class="review-note">※ 応募エピソードで紹介した原文のまま引用しています。個人が特定される情報は掲載していません。</p>
+    <p class="review-note" data-i18n="revNote">※ 応募エピソードで紹介した原文のまま引用しています。個人が特定される情報は掲載していません。</p>
+    <div class="voice-links">
+      <div class="voice-box">
+        <h3 data-i18n="voiceHlH">Instagramでも公開中</h3>
+        <p data-i18n="voiceHl">お客様の声は、Instagramのハイライト『お客様の声』でも公開中です</p>
+        <a class="btn btn-black" href="https://www.instagram.com/l1tlebeast_official/" target="_blank" rel="noopener" data-i18n="voiceHlB">Instagramで見る</a>
+      </div>
+      <div class="voice-box">
+        <h3 data-i18n="voiceRecT">あなたの声を聞かせてください</h3>
+        <p data-i18n="voiceRecP">L1Bのグローブを使った感想や、お子さまの変化をぜひ教えてください。いただいた声は、Instagramやこのページで紹介させていただくことがあります。</p>
+        <a class="btn btn-gold" href="https://ig.me/m/l1tlebeast_official" target="_blank" rel="noopener" data-i18n="voiceRecB">Instagram DMで声を送る</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -623,9 +709,9 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Instagram</div>
-      <h2>日々の投稿は、Instagramで</h2>
-      <p>着用選手の姿や新作情報、クリニックの様子を、日々の投稿でお届けしています。</p>
-      <p>サイズの相談やお問い合わせも、InstagramのDMからどうぞ。</p>
+      <h2 data-i18n="igH2">日々の投稿は、Instagramで</h2>
+      <p data-i18n="igP1">着用選手の姿や新作情報、クリニックの様子を、日々の投稿でお届けしています。</p>
+      <p data-i18n="igP2">サイズの相談やお問い合わせも、InstagramのDMからどうぞ。</p>
     </div>
     <div class="insta-grid">
       <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" aria-label="Instagramで河田晃兵選手の投稿を見る"><img src="assets/img/poster-kawata.jpg" alt="河田晃兵選手" loading="lazy"></a>
@@ -635,7 +721,7 @@ footer .logo img{height:44px}
     </div>
     <div class="insta-foot">
       <div class="insta-id">@l1tlebeast_official</div>
-      <a class="btn btn-gold" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagramを見る</a>
+      <a class="btn btn-gold" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" data-i18n="igBtn">Instagramを見る</a>
     </div>
   </div>
 </section>
@@ -645,7 +731,7 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Apparel &amp; Goods</div>
-      <h2>アパレル・グッズ</h2>
+      <h2 data-i18n="appH2">アパレル・グッズ</h2>
     </div>
     <div class="cards" id="apparel"></div>
   </div>
@@ -656,8 +742,8 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Note Apps</div>
-      <h2>ノートアプリ</h2>
-      <p>GKの親が作った、記録と改善のためのノートアプリ。買い切り・月額料金なし。購入後、ファイルでお届けします。</p>
+      <h2 data-i18n="noteH2">ノートアプリ</h2>
+      <p data-i18n="noteP">GKの親が作った、記録と改善のためのノートアプリ。買い切り・月額料金なし。購入後、ファイルでお届けします。</p>
     </div>
     <div class="cards" id="notes"></div>
   </div>
@@ -668,26 +754,26 @@ footer .logo img{height:44px}
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Guide</div>
-      <h2>ご購入の前に</h2>
-      <p>L1Bは受注生産です。気持ちよくお買い物いただくために、大切なことを先にお伝えします。</p>
+      <h2 data-i18n="guideH2">ご購入の前に</h2>
+      <p data-i18n="guideP">L1Bは受注生産です。気持ちよくお買い物いただくために、大切なことを先にお伝えします。</p>
     </div>
     <div class="guide-grid">
       <div class="guide-card">
         <div class="en">Delivery</div>
-        <h3>納期について</h3>
-        <p>全商品、ご注文を受けてからお作りする受注生産です。在庫からの即納はありません。<span class="nw">12月31日までのご注文分は、</span>2月末のお届け予定です。お届け時期は、必ずご注文前にご確認ください。</p>
+        <h3 data-i18n="g1h">納期について</h3>
+        <p data-i18n="g1p">全商品、ご注文を受けてからお作りする受注生産です。在庫からの即納はありません。<span class="nw">12月31日までのご注文分は、</span>2月末のお届け予定です。お届け時期は、必ずご注文前にご確認ください。</p>
       </div>
       <div class="guide-card">
         <div class="en">Size Exchange</div>
-        <h3>サイズ交換について</h3>
-        <p>サイズ交換は、到着後7日以内・未使用品のみ承ります（送料は購入者さまのご負担です）。手の厚みや指の太さでも合うサイズは変わるので、不安な方はご購入前のDM相談がおすすめです。</p>
-        <a class="btn btn-gold" href="#size">サイズガイドを見る</a>
+        <h3 data-i18n="g2h">サイズ交換について</h3>
+        <p data-i18n="g2p">サイズ交換は、到着後7日以内・未使用品のみ承ります（送料は購入者さまのご負担です）。手の厚みや指の太さでも合うサイズは変わるので、不安な方はご購入前のDM相談がおすすめです。</p>
+        <a class="btn btn-gold" href="#size" data-i18n="g2b">サイズガイドを見る</a>
       </div>
       <div class="guide-card">
         <div class="en">Contact</div>
-        <h3>お問い合わせ</h3>
-        <p>サイズの相談、商品のこと、ご注文のこと。<span class="nw">お問い合わせは、</span>BASEではなくInstagramのDMへお願いします。GKの親として、同じ目線でお答えします。</p>
-        <a class="btn btn-gold" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagram プロフィールへ</a>
+        <h3 data-i18n="g3h">お問い合わせ</h3>
+        <p data-i18n="g3p">サイズの相談、商品のこと、ご注文のこと。<span class="nw">お問い合わせは、</span>BASEではなくInstagramのDMへお願いします。GKの親として、同じ目線でお答えします。</p>
+        <a class="btn btn-gold" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" data-i18n="g3b">Instagram プロフィールへ</a>
       </div>
     </div>
   </div>
@@ -699,14 +785,14 @@ footer .logo img{height:44px}
     <div>
       <div class="en">Community</div>
       <h2>LB CLUB</h2>
-      <p>L1Bのコミュニティ「LB CLUB」。GKを頑張る子どもたちと、その<span class="nw">親御さん、</span>GKを愛する人たちの場所です。</p>
+      <p data-i18n="clubP">L1Bのコミュニティ「LB CLUB」。GKを頑張る子どもたちと、その<span class="nw">親御さん、</span>GKを愛する人たちの場所です。</p>
       <ul>
-        <li>月額500円</li>
-        <li>25%OFF ＋ 送料無料</li>
-        <li>LB CLUB限定モデルが購入できます</li>
-        <li>キーパーノートアプリ（レギュラー版）の無料配布</li>
+        <li data-i18n="clubL1">月額500円</li>
+        <li data-i18n="clubL2">25%OFF ＋ 送料無料</li>
+        <li data-i18n="clubL3">LB CLUB限定モデルが購入できます</li>
+        <li data-i18n="clubL4">キーパーノートアプリ（レギュラー版）の無料配布</li>
       </ul>
-      <a class="btn btn-gold" href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener">LB CLUB を見る</a>
+      <a class="btn btn-gold" href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener" data-i18n="clubBtn">LB CLUB を見る</a>
     </div>
     <div class="club-logo"><img src="assets/logo-gold.png" alt="L1TLE BEAST ロゴ"></div>
   </div>
@@ -720,24 +806,24 @@ footer .logo img{height:44px}
       <div class="foot-links">
         <div>
           <h5>SHOP</h5>
-          <a href="#gloves">グローブ</a>
-          <a href="#technology">技術について</a>
-          <a href="#size">サイズガイド</a>
-          <a href="#reviews">お客様の声</a>
-          <a href="#guide">ご購入ガイド</a>
+          <a href="#gloves" data-i18n="fL1">グローブ</a>
+          <a href="#technology" data-i18n="fL2">技術について</a>
+          <a href="#size" data-i18n="fL3">サイズガイド</a>
+          <a href="#reviews" data-i18n="fL4">お客様の声</a>
+          <a href="#guide" data-i18n="fL5">ご購入ガイド</a>
         </div>
         <div>
           <h5>LINKS</h5>
-          <a href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">BASE 公式ショップ</a>
-          <a href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener">LB CLUB（コミュニティ）</a>
-          <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagram 公式</a>
+          <a href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener" data-i18n="fL6">BASE 公式ショップ</a>
+          <a href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener" data-i18n="fL7">LB CLUB（コミュニティ）</a>
+          <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" data-i18n="fL8">Instagram 公式</a>
           <a href="https://note.com/lbclubl1tlebeast" target="_blank" rel="noopener">note</a>
         </div>
       </div>
     </div>
     <div class="foot-mission">
-      <div class="m">日本のGKに、自信と誇りを。</div>
-      <div>ご購入は BASE 公式ショップで承ります。© L1TLE BEAST</div>
+      <div class="m" data-i18n="footM">日本のGKに、自信と誇りを。</div>
+      <div data-i18n="footN">ご購入は BASE 公式ショップで承ります。© L1TLE BEAST</div>
     </div>
   </div>
 </footer>
@@ -761,15 +847,15 @@ footer .logo img{height:44px}
           <div class="size-chips" id="mSizes"></div>
           <div class="size-fit"><b>FIT NOTE</b><span id="mFit"></span></div>
         </div>
-        <a class="btn btn-gold" id="mBuy" href="#" target="_blank" rel="noopener">BASEで購入する</a>
-        <a class="dm" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">サイズを相談する（Instagram DM）</a>
-        <p class="modal-note">受注生産のため、お届けまでお時間をいただきます。12月31日までのご注文分は2月末のお届け予定です。</p>
+        <a class="btn btn-gold" id="mBuy" href="#" target="_blank" rel="noopener" data-i18n="mBuy">BASEで購入する</a>
+        <a class="dm" href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener" data-i18n="mDm">サイズを相談する（Instagram DM）</a>
+        <p class="modal-note" data-i18n="mNote">受注生産のため、お届けまでお時間をいただきます。12月31日までのご注文分は2月末のお届け予定です。</p>
       </div>
     </div>
     <div class="modal-guide">
       <div class="mg-head">
         <span class="mg-en">COMMON GUIDE</span>
-        <h4>サイズガイド・モデルの比較・技術</h4>
+        <h4 data-i18n="mgH4">サイズガイド・モデルの比較・技術</h4>
       </div>
       <img src="assets/guide/guide-size.jpg" alt="サイズガイド：手の測り方とサイズ表（4号〜10号）" loading="lazy">
       <img src="assets/guide/guide-measure.jpg" alt="手の測り方：手のひらの長さと幅の測り方" loading="lazy">
@@ -777,9 +863,9 @@ footer .logo img{height:44px}
       <img src="assets/guide/guide-models.jpg" alt="モデルの比較：IMPACT／JAPAN 001／BEAST No／B-STRIKE NEOの特徴と搭載技術" loading="lazy">
       <img src="assets/guide/guide-tech.jpg" alt="技術のまとめ：BEAST CONTACT／FLEX GUARD／INNER LOCK／SOLO FIT／LONG LIFE" loading="lazy">
       <div class="mg-finder">
-        <p class="mg-lead">サイズが決められない方は</p>
-        <p class="mg-sub">手の幅と長さを入れるだけで、おすすめの号が分かります。</p>
-        <button class="btn btn-gold" type="button" id="mgFinderBtn">サイズ診断をする</button>
+        <p class="mg-lead" data-i18n="mgLead">サイズが決められない方は</p>
+        <p class="mg-sub" data-i18n="mgSub">手の幅と長さを入れるだけで、おすすめの号が分かります。</p>
+        <button class="btn btn-gold" type="button" id="mgFinderBtn" data-i18n="mgBtn">サイズ診断をする</button>
       </div>
     </div>
   </div>
@@ -931,9 +1017,9 @@ function openProduct(m, p){
   document.getElementById("mEn").textContent = m.en;
   document.getElementById("mName").textContent = m.name + "【" + p.color + "】";
   document.getElementById("mTag").innerHTML = m.desc;
-  document.getElementById("mPrice").innerHTML = yen(p.price) + " <small>税込・受注生産</small>";
+  document.getElementById("mPrice").innerHTML = yen(p.price) + ' <small>' + priceNote() + '</small>';
   document.getElementById("mSpec").innerHTML =
-    Object.entries(m.spec).map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+    Object.entries(m.spec).map(([k,v]) => `<tr><th>${specKey(k)}</th><td>${v}</td></tr>`).join("");
   document.getElementById("mSizes").innerHTML =
     (m.sizes || ["4号","5号","6号","7号","8号","9号","10号"]).map(s => `<span>${s}</span>`).join("");
   document.getElementById("mFit").innerHTML = m.fit;
@@ -1005,11 +1091,14 @@ function sfPick(v, minK, maxK){
   return {idx: v < SF_TABLE[0][minK] ? 0 : last, out:true};
 }
 document.getElementById("sfBtn").addEventListener("click", () => {
+  const en = (typeof LANG !== "undefined" && LANG === "en");
   const w = parseFloat(document.getElementById("sfW").value);
   const l = parseFloat(document.getElementById("sfL").value);
   const box = document.getElementById("sfResult");
   if (isNaN(w) || isNaN(l)) {
-    box.innerHTML = '<p class="sf-hint">手の幅（mm）と手の長さ（cm）の、両方を入れてください。測り方は、上の「サイズの選び方」のステップ1・2をご覧ください。</p>';
+    box.innerHTML = '<p class="sf-hint">' + (en
+      ? 'Please enter both your hand width (mm) and hand length (cm). See Steps 1 and 2 in "How to Choose Your Size" above for how to measure.'
+      : '手の幅（mm）と手の長さ（cm）の、両方を入れてください。測り方は、上の「サイズの選び方」のステップ1・2をご覧ください。') + '</p>';
     return;
   }
   const pw = sfPick(w, "wMin", "wMax");
@@ -1017,23 +1106,283 @@ document.getElementById("sfBtn").addEventListener("click", () => {
   const ri = Math.max(pw.idx, pl.idx);
   const rec = SF_TABLE[ri];
   const wSize = SF_TABLE[pw.idx].size, lSize = SF_TABLE[pl.idx].size;
-  let detail = `手の幅 ${w}mm は${wSize}号、手の長さ ${l}cm は${lSize}号の範囲です。`;
-  detail += (wSize === lSize)
-    ? "幅と長さで、同じ号になりました。"
-    : "幅と長さで号が分かれる場合は、公式ルールどおり大きめの号をおすすめします。";
-  detail += "目安は「ぴったりから5mm」です。";
-  if (ri + 1 < SF_TABLE.length) detail += `成長を見越す場合は、1サイズ上の${SF_TABLE[ri + 1].size}号までが目安です。`;
-  if (pw.out || pl.out) detail += "※ 入力された数値が表の範囲の外のため、いちばん近い号を表示しています。";
+  const GRADE_EN = {4:"Gr. 1–2", 5:"Gr. 3–4", 6:"Gr. 5–6", 7:"Jr. High 1–2", 8:"Jr. High 3 – High School", 9:"High School – Adult", 10:"Adult · Large"};
+  let detail, sizeLine;
+  if (en) {
+    detail = `Hand width ${w}mm falls in size ${wSize}, and hand length ${l}cm in size ${lSize}. `;
+    detail += (wSize === lSize)
+      ? "Both measurements point to the same size."
+      : "When width and length suggest different sizes, we recommend the larger one, following our official rule.";
+    detail += " Our guide is 5mm of room from a snug fit.";
+    if (ri + 1 < SF_TABLE.length) detail += ` Allowing for growth, up to one size up (size ${SF_TABLE[ri + 1].size}) is the guide.`;
+    if (pw.out || pl.out) detail += " * Your measurements fall outside the chart, so the closest size is shown.";
+    sizeLine = `Size ${rec.size} <span>(${GRADE_EN[rec.size]} guide)</span>`;
+  } else {
+    detail = `手の幅 ${w}mm は${wSize}号、手の長さ ${l}cm は${lSize}号の範囲です。`;
+    detail += (wSize === lSize)
+      ? "幅と長さで、同じ号になりました。"
+      : "幅と長さで号が分かれる場合は、公式ルールどおり大きめの号をおすすめします。";
+    detail += "目安は「ぴったりから5mm」です。";
+    if (ri + 1 < SF_TABLE.length) detail += `成長を見越す場合は、1サイズ上の${SF_TABLE[ri + 1].size}号までが目安です。`;
+    if (pw.out || pl.out) detail += "※ 入力された数値が表の範囲の外のため、いちばん近い号を表示しています。";
+    sizeLine = `${rec.size}号 <span>（${rec.grade}の目安）</span>`;
+  }
   box.innerHTML = `
-    <div class="sf-size">${rec.size}号 <span>（${rec.grade}の目安）</span></div>
+    <div class="sf-size">${sizeLine}</div>
     <p class="sf-detail">${detail}</p>
-    <a class="sf-dm" href="${IG}" target="_blank" rel="noopener">迷ったら、サイズを相談する（Instagram DM）→</a>`;
+    <a class="sf-dm" href="${IG}" target="_blank" rel="noopener">${en ? "Not sure? Ask about size (Instagram DM) →" : "迷ったら、サイズを相談する（Instagram DM）→"}</a>`;
 });
-
 /* ---------- mobile nav ---------- */
 const nav = document.getElementById("mainnav");
 document.getElementById("burger").addEventListener("click", () => nav.classList.toggle("open"));
 nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+</script>
+<script>
+/* ================================================================
+   Added 2026-12-24: countdown / size filter / JP-EN toggle / GA4 events
+   ================================================================ */
+var LANG = "ja";
+var ORIG_TITLE = document.title;
+
+function priceNote(){
+  return LANG === "en" ? "Incl. tax · Made to order" : "税込・受注生産";
+}
+var SPEC_EN = {"カット":"Cut","フィット":"Fit","対応サイズ":"Sizes","搭載技術":"Technology",
+  "監修":"Supervised by","着用":"Worn by","内容":"Contents","対象モデル":"Base Models"};
+function specKey(k){
+  return LANG === "en" && SPEC_EN[k] ? SPEC_EN[k] : k;
+}
+
+/* ---------- deadline countdown (JST, end of current month) ---------- */
+function renderCountdown(){
+  var el = document.getElementById("cdText");
+  if (!el) return;
+  var now = new Date();
+  var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  var m = jst.getMonth(), d = jst.getDate();
+  var last = new Date(jst.getFullYear(), m + 1, 0).getDate();
+  var left = last - d;
+  if (LANG === "en") {
+    var MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    el.innerHTML = "Orders for " + MN[m] + " close on " + MN[m] + " " + last + ". " +
+      (left > 0 ? "<b>" + left + " day" + (left === 1 ? "" : "s") + " left</b>" : "<b>Closes today</b>");
+  } else {
+    el.innerHTML = (m + 1) + "月分の受付は" + (m + 1) + "月" + last + "日まで。" +
+      (left > 0 ? "<b>あと" + left + "日</b>" : "<b>本日が締切日です</b>");
+  }
+}
+
+/* ---------- size filter (uses explicit MODELS sizes only) ---------- */
+(function(){
+  var blocks = document.querySelectorAll("#lineup .model-block");
+  blocks.forEach(function(b, i){
+    var s = (MODELS[i] && MODELS[i].sizes) ? MODELS[i].sizes.map(function(x){ return parseInt(x, 10); }) : [];
+    b.dataset.sizes = s.join(",");
+  });
+  var chips = document.getElementById("sfChips");
+  if (!chips) return;
+  chips.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-size]");
+    if (!btn) return;
+    chips.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    var v = btn.dataset.size, shown = 0;
+    blocks.forEach(function(b){
+      var ok = v === "all" || (b.dataset.sizes && b.dataset.sizes.split(",").indexOf(v) >= 0);
+      b.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    document.getElementById("sfNone").hidden = shown > 0;
+  });
+})();
+
+/* ---------- GA4: clicks on links to BASE ---------- */
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest('a[href*="l1tlebeast77.official.ec"]') : null;
+  if (a && typeof gtag === "function") {
+    gtag("event", "base_link_click", {
+      link_url: a.href,
+      link_text: (a.textContent || "").trim().slice(0, 60)
+    });
+  }
+});
+
+/* ---------- JP / EN toggle ---------- */
+var I18N = {
+  topbar: '<b>MADE TO ORDER</b>Every item is made to order. <span class="nw">Orders placed by Dec 31</span><span class="nw"> will be delivered by the end of February.</span>',
+  heroH1: 'A glove can be imitated.<br>The <span class="u">reason it was born</span> cannot.',
+  heroP: 'Born from one uncompromising pair made for my own son — a GK glove brand with finger-protecting design, from size 4 to the professional pitch.',
+  heroBtn1: 'Shop Gloves',
+  heroBtn2: 'How to Choose Your Size',
+  fact1num: 'From <span>Size 4</span>',
+  fact1p: 'Designed for junior goalkeepers, starting at a small size 4.',
+  fact2p: 'A removable finger saver, fitted from size 4 (JAPAN 001) — designed to protect young fingers.',
+  fact3num: '47 <span>Prefectures</span>',
+  fact3p: 'Orders received from all 47 prefectures across Japan.',
+  fact4num: 'Worn by <span>Pro GKs</span>',
+  fact4p: 'Chosen by goalkeepers playing on J.League pitches.',
+  proofH2: 'Trusted on Top-Level Pitches',
+  vlabel1: "His own review video (0:58)",
+  vlabel2: "His own review video (1:21)",
+  vlabel3: "His own review video (1:02)",
+  roleSup: 'Supervised by',
+  roleWorn: 'Worn by',
+  roleU15: 'Japan U-15 National Team',
+  pm1: 'Signature model: BEAST No.',
+  pm2: 'Wears: B-STRIKE NEO',
+  pm3: 'Wears: BEAST No.',
+  plinkBeast: 'See his glove (BEAST No.) on BASE →',
+  plinkBstrike: 'See his glove (B-STRIKE NEO) on BASE →',
+  storyH2: "If It Doesn't Exist,<br>We Had to Make It.",
+  storyP1: 'My son started playing goalkeeper at six. Facing powerful shots from players two grades above him, he truly needed <b>gloves that could protect his fingers</b>.',
+  storyP2: 'We bought around ten pairs a year, yet never found one pair we could fully trust. We searched, we tried — and still could not find it. So, as his parent, I decided to make them myself.',
+  storyP3: 'That is how <b>JAPAN 001</b> was born — one uncompromising pair, made for my son.',
+  storyP4: 'When I began sharing the making process, orders started arriving from parents with the same worries. That is how the brand began.',
+  storyP5: 'Today, L1B reaches J.League players, youth national team goalkeepers, and top school teams. The beginning has never changed.',
+  storySign: 'We want to raise the value of Japanese goalkeepers.<br>And build an environment where goalkeepers are respected.',
+  glovesH2: 'Gloves Lineup',
+  glovesP1: 'Every model features our BEAST CONTACT grip latex. Select a card to see photos, specs, and size notes.',
+  glovesP2: 'Purchases are made on our official BASE shop.',
+  techH2: 'L1B Technology',
+  techP: 'Named technologies in every pair — all of them exist to protect fingers, grip the ball firmly, and last a long time.',
+  techP1: 'Our high-grip latex. Pursued for a catching feel that holds the ball, on dry days and in the rain.',
+  techP2: 'A removable finger saver — the original L1B technology, created to reduce the risk of finger injuries. From size 4, for junior goalkeepers.',
+  techOnly: 'JAPAN 001 only',
+  techP3: 'Silicone inside the glove keeps your hand from slipping, uniting hand and glove at the moment of the catch.',
+  techP4: 'A strap design you can fasten on your own — secure it with your own hands, even in the rush before a match.',
+  techP5: 'Built for durability. In our testing, pairs last four months on average and up to a year. Even on dirt pitches, professionals rate them highly.',
+  sizeH2: 'How to Choose Your Size',
+  sizeP1: 'A goalkeeper glove can only protect fingers when the size fits. Measuring takes three steps.',
+  sizeP2: 'Fit differs by model: JAPAN 001 is Standard, IMPACT is Tight, BEAST No. is Standard (slightly wide), and B-STRIKE NEO is Wide.',
+  s1h: 'Measure the width of your hand',
+  s1p: 'Measure the widest part of your palm, from the base of the thumb to the little-finger side.',
+  s2h: 'Measure the length of your hand',
+  s2p: 'Measure from the tip of the middle finger to the crease of the wrist.',
+  s3h: 'Compare with the chart',
+  s3p1: 'Our guide is "5mm of room from a snug fit." If width and length fall in different sizes, choose the larger one.',
+  s3p2: 'Even when allowing for growth, one size up is the guide.',
+  thSize: 'Size', thW: 'Hand Width', thL: 'Hand Length', thG: 'Grade Guide',
+  g1: 'Gr. 1–2', g2: 'Gr. 3–4', g3: 'Gr. 5–6', g4: 'Jr. High 1–2',
+  g5: 'Jr. High 3 – High School', g6: 'High School – Adult', g7: 'Adult · Large',
+  fitH: 'Not Sure? Ask Before You Buy',
+  fitP1: 'The right size also depends on hand thickness and finger width. Send a photo of the hand or your measurements via <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagram DM</a> and we will recommend a size.',
+  fitP2: 'Size exchanges are accepted within 7 days of arrival, for unused items only (return shipping is the buyer\'s responsibility).',
+  fH3: 'Easy Size Finder',
+  fLead1: 'Enter your hand width and length to see your recommended size.',
+  fLead2: 'If width and length suggest different sizes, we recommend the larger one, following our official rule.',
+  fSmall1: 'From the base of the thumb to the little-finger side — the widest part (Step 1)',
+  fSmall2: 'From the tip of the middle finger to the crease of the wrist (Step 2)',
+  fBtn: 'Find My Size',
+  fHint: 'Enter your measurements and press "Find My Size" — your recommended size will appear here.',
+  fNote: 'Our guide is "5mm of room from a snug fit." Even when allowing for growth, one size up is the guide. The right size also depends on hand thickness and finger width. If you are unsure, ask us via <a href="https://www.instagram.com/l1tlebeast_official" target="_blank" rel="noopener">Instagram DM</a> with a photo of the hand or your measurements.',
+  revH2: 'Customer Voices',
+  revP: 'Quoted from real entries submitted to the 1st L1B Episode Grand Prix.',
+  revNote: '* Quoted exactly as written in the submitted episodes. No personally identifying information is included.',
+  voiceHlH: 'Also on Instagram',
+  voiceHl: "Customer voices are also on our Instagram Highlights: 'お客様の声'",
+  voiceHlB: 'View on Instagram',
+  voiceRecT: 'Tell Us Your Story',
+  voiceRecP: 'We would love to hear how L1B gloves are working for your young goalkeeper. Stories we receive may be featured on our Instagram or on this page.',
+  voiceRecB: 'Send via Instagram DM',
+  igH2: 'Follow Along on Instagram',
+  igP1: 'Players wearing L1B, new releases, and clinic news — posted daily on Instagram.',
+  igP2: 'Size advice and questions are also welcome via Instagram DM.',
+  igBtn: 'View Instagram',
+  appH2: 'Apparel & Goods',
+  noteH2: 'Note Apps',
+  noteP: 'Note apps created by a GK parent, for recording and improving. One-time purchase, no monthly fees. Delivered as a file after purchase.',
+  guideH2: 'Before You Buy',
+  guideP: 'L1B is made to order. A few important things, before you order.',
+  g1h: 'Delivery',
+  g1p: 'Every item is made to order after your order is placed — there is no immediate shipping from stock. Orders placed by Dec 31 will be delivered by the end of February. Please check the delivery timing before ordering.',
+  g2h: 'Size Exchanges',
+  g2p: 'Size exchanges are accepted within 7 days of arrival, for unused items only (return shipping is the buyer\'s responsibility). The right size also depends on hand thickness and finger width, so we recommend a DM consultation before purchase if you are unsure.',
+  g2b: 'View the Size Guide',
+  g3h: 'Contact',
+  g3p: 'For size advice, product questions, or order questions, please contact us via Instagram DM — not BASE. As a fellow GK parent, we will answer from the same perspective.',
+  g3b: 'Go to Instagram Profile',
+  clubP: 'LB CLUB is the L1B community — a place for kids working hard as goalkeepers, their parents, and everyone who loves the position.',
+  clubL1: '¥500 / month',
+  clubL2: '25% OFF + free shipping',
+  clubL3: 'Access to LB CLUB exclusive models',
+  clubL4: 'Free Keeper Note app (Regular edition)',
+  clubBtn: 'View LB CLUB',
+  fL1: 'Gloves', fL2: 'Technology', fL3: 'Size Guide', fL4: 'Customer Voices', fL5: 'Buying Guide',
+  fL6: 'BASE Official Shop', fL7: 'LB CLUB (Community)', fL8: 'Instagram',
+  footM: "Confidence and pride, for Japan's goalkeepers.",
+  footN: 'Purchases are made on our official BASE shop. © L1TLE BEAST',
+  mBuy: 'Buy on BASE',
+  mDm: 'Ask about size (Instagram DM)',
+  mNote: 'Made to order — please allow time for delivery. Orders placed by Dec 31 will be delivered by the end of February.',
+  mgH4: 'Size Guide · Model Comparison · Technology',
+  mgLead: "Can't Decide Your Size?",
+  mgSub: 'Enter your hand width and length to see your recommended size.',
+  mgBtn: 'Find My Size',
+  cdLabel: 'DEADLINE',
+  filterCap: 'FILTER BY SIZE',
+  chipAll: 'All',
+  chip4: 'Size 4', chip5: 'Size 5', chip6: 'Size 6', chip7: 'Size 7',
+  chip8: 'Size 8', chip9: 'Size 9', chip10: 'Size 10',
+  filterNone: 'Please check each product\'s details for this size. You can also ask us about size via Instagram DM.'
+};
+
+var ORIG_HTML = {};
+document.querySelectorAll("[data-i18n]").forEach(function(el){
+  ORIG_HTML[el.dataset.i18n] = el.innerHTML;
+});
+
+var DYN_MAPS = [
+  {sel: ".card .cprice small", map: {"税込・受注生産": "Incl. tax · Made to order", "税込": "Incl. tax"}},
+  {sel: ".cdetail", map: {"写真と仕様を見る →": "View photos & specs →"}},
+  {sel: ".card.plain a.btn", map: {"BASEで見る": "View on BASE"}}
+];
+function swapDyn(l){
+  DYN_MAPS.forEach(function(item){
+    document.querySelectorAll(item.sel).forEach(function(el){
+      var cur = el.textContent.trim();
+      if (l === "en" && item.map[cur] !== undefined) {
+        el.textContent = item.map[cur];
+      } else if (l === "ja") {
+        for (var jp in item.map) { if (item.map[jp] === cur) { el.textContent = jp; break; } }
+      }
+    });
+  });
+  document.querySelectorAll(".fit-label").forEach(function(el){
+    if (l === "en") el.textContent = el.textContent.replace(/^フィット：/, "Fit: ");
+    else el.textContent = el.textContent.replace(/^Fit: /, "フィット：");
+  });
+}
+function setLabelText(id, txt){
+  var l = document.querySelector('label[for="' + id + '"]');
+  if (l && l.firstChild) l.firstChild.textContent = txt;
+}
+function setLang(l){
+  LANG = l;
+  try { localStorage.setItem("l1b-lang", l); } catch (e) {}
+  document.documentElement.lang = (l === "en" ? "en" : "ja");
+  document.title = (l === "en") ? "L1TLE BEAST | GK Gloves Made by a Parent, for Their Child" : ORIG_TITLE;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.dataset.i18n;
+    if (l === "en" && I18N[k] !== undefined) el.innerHTML = I18N[k];
+    else if (l === "ja" && ORIG_HTML[k] !== undefined) el.innerHTML = ORIG_HTML[k];
+  });
+  var jp = document.getElementById("langJp"), en = document.getElementById("langEn");
+  if (jp) jp.classList.toggle("on", l === "ja");
+  if (en) en.classList.toggle("on", l === "en");
+  setLabelText("sfW", l === "en" ? "Hand width" : "手の幅");
+  setLabelText("sfL", l === "en" ? "Hand length" : "手の長さ");
+  swapDyn(l);
+  renderCountdown();
+}
+var langJpBtn = document.getElementById("langJp");
+var langEnBtn = document.getElementById("langEn");
+if (langJpBtn) langJpBtn.addEventListener("click", function(){ setLang("ja"); });
+if (langEnBtn) langEnBtn.addEventListener("click", function(){ setLang("en"); });
+
+renderCountdown();
+var savedLang = null;
+try { savedLang = localStorage.getItem("l1b-lang"); } catch (e) {}
+if (savedLang === "en" || location.hash === "#en") setLang("en");
+
 </script>
 </body>
 </html>
