@@ -22,7 +22,7 @@ img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,h4{text-wrap:balance}
 p{overflow-wrap:break-word}
-p,.cline,.desc,blockquote,.finder-note,.review-card .who{text-wrap:pretty}
+p,.cline,.desc,blockquote,.finder-note,.review-card .who,.story .sign{text-wrap:pretty}
 .nw{white-space:nowrap}
 #gloves,#technology,#size,#reviews,#story,#guide,#lbclub,#instagram{scroll-margin-top:84px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
@@ -31,7 +31,7 @@ p,.cline,.desc,blockquote,.finder-note,.review-card .who{text-wrap:pretty}
 
 /* ---------- top bar ---------- */
 .topbar{background:var(--gold);color:#141414;text-align:center;
-  font-size:14px;font-weight:700;letter-spacing:.06em;padding:9px 16px}
+  font-size:14px;font-weight:700;letter-spacing:.06em;padding:9px 16px;text-wrap:pretty}
 .topbar b{background:#141414;color:#fff;padding:1px 8px;margin-right:10px;letter-spacing:.12em}
 
 /* ---------- header ---------- */
@@ -371,8 +371,10 @@ footer .logo img{height:44px}
   .proof-grid{grid-template-columns:1fr}
   .modal-body{padding:26px 20px 24px}
   table.size{font-size:13.5px}
-  table.size th,table.size td{padding:10px 4px;white-space:normal}
-  .hero-text h1{font-size:27px}
+  table.size th,table.size td{padding:10px 4px}
+  table.size td{white-space:normal}
+  .hero-text h1{font-size:min(27px,6.4vw)}
+  .guide-card{padding:26px 20px}
   .fact{padding:24px 14px;min-width:0}
   .fact .num{font-size:20px}
   .fact p{font-size:13.5px;line-height:1.75}
@@ -382,11 +384,14 @@ footer .logo img{height:44px}
   .model-head .price-from{margin-left:0;display:flex;align-items:baseline;gap:10px;font-size:18px}
   .model-head .price-from small{display:inline}
 }
+@media(max-width:340px){
+  .story .sign{font-size:16.5px}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar"><b>受注生産</b>全商品、受注生産でお作りします。12月31日までのご注文分は、2月末のお届け予定です。</div>
+<div class="topbar"><b>受注生産</b>全商品、受注生産でお作りします。<span class="nw">12月31日までのご注文分は、</span><span class="nw">2月末のお届け予定です。</span></div>
 
 <header>
   <div class="header-in">
