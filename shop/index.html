@@ -266,16 +266,19 @@ table.size td{white-space:nowrap}
 .guide-card .btn{margin-top:auto;min-height:48px;padding:11px 22px;font-size:14px;align-self:flex-start}
 
 /* ---------- lb club ---------- */
-.club{background:linear-gradient(120deg,#141414 55%,#1a1a1a);color:#fff}
+.club{background:#fff;color:var(--ink);border-top:3px solid var(--black);border-bottom:3px solid var(--black);padding:88px 0 96px}
 .club-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.club .en{color:var(--gold);font-size:14px;letter-spacing:.3em;font-weight:800}
-.club h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.4;margin:12px 0 18px}
-.club p{color:#d6d6d6;max-width:34em;line-height:1.95}
-.club ul{margin:22px 0 30px;list-style:none}
-.club li{padding:10px 0 10px 28px;position:relative;font-size:16px;border-bottom:1px solid #333}
-.club li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:3px;background:var(--gold)}
-.club-logo{text-align:center}
-.club-logo img{width:min(340px,80%);margin:0 auto}
+.club .en{display:inline-block;background:var(--black);color:#fff;font-size:13.5px;letter-spacing:.22em;font-weight:900;padding:9px 16px}
+.club h2{font-size:clamp(48px,6.5vw,76px);font-weight:900;line-height:1.12;letter-spacing:.02em;color:var(--black);margin:22px 0 16px}
+.club p{color:#3d3d3d;max-width:34em;line-height:1.95}
+.club-price{margin:28px 0 4px;font-size:clamp(38px,5.4vw,54px);font-weight:900;color:var(--black);letter-spacing:.03em;line-height:1.2}
+.club ul{margin:20px 0 34px;list-style:none;border-top:2px solid var(--black)}
+.club li{display:flex;align-items:baseline;gap:18px;padding:15px 2px;font-size:16.5px;font-weight:700;border-bottom:1px solid #d9d9d6}
+.club-no{font-size:22px;font-weight:900;color:var(--black);letter-spacing:.04em;flex:0 0 auto;line-height:1}
+.club .btn{padding:17px 44px;font-size:16px}
+.club-logo{border:2.5px solid var(--black);padding:46px 30px 40px;text-align:center;position:relative}
+.club-logo .card-label{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--black);white-space:nowrap}
+.club-logo img{width:min(320px,82%);margin:0 auto}
 
 
 /* ---------- instagram ---------- */
@@ -806,18 +809,18 @@ html[lang="ja"] .fact p .nw{white-space:nowrap}
 <section class="club" id="lbclub">
   <div class="wrap club-in">
     <div>
-      <div class="en">Community</div>
+      <div class="en">MEMBERS ONLY — LB CLUB</div>
       <h2>LB CLUB</h2>
       <p data-i18n="clubP">L1Bのコミュニティ「LB CLUB」。GKを頑張る子どもたちと、その<span class="nw">親御さん、</span>GKを愛する人たちの<span class="nw">場所です。</span></p>
+      <div class="club-price"><span data-i18n="clubL1">月額500円</span></div>
       <ul>
-        <li data-i18n="clubL1">月額500円</li>
-        <li data-i18n="clubL2">25%OFF ＋ 送料無料</li>
-        <li data-i18n="clubL3">LB CLUB限定モデルが購入できます</li>
-        <li data-i18n="clubL4">キーパーノートアプリ（レギュラー版）<span class="nw">の無料配布</span></li>
+        <li><span class="club-no">01</span><span data-i18n="clubL2">25%OFF ＋ 送料無料</span></li>
+        <li><span class="club-no">02</span><span data-i18n="clubL3">LB CLUB限定モデルが<span class="nw">購入できます</span></span></li>
+        <li><span class="club-no">03</span><span data-i18n="clubL4">キーパーノートアプリ（レギュラー版）<span class="nw">の無料配布</span></span></li>
       </ul>
-      <a class="btn btn-gold" href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener" data-i18n="clubBtn">LB CLUB を見る</a>
+      <a class="btn btn-black" href="https://l1tlebeast77.official.ec/community" target="_blank" rel="noopener" data-i18n="clubBtn">LB CLUB を見る</a>
     </div>
-    <div class="club-logo"><img src="assets/logo-white.png" alt="L1TLE BEAST ロゴ"></div>
+    <div class="club-logo"><span class="card-label">MEMBERS ONLY</span><img src="assets/logo-black.png" alt="L1TLE BEAST ロゴ"></div>
   </div>
 </section>
 
