@@ -110,8 +110,17 @@ section{padding:84px 0;border-bottom:1px solid var(--line)}
 .sizebox .steps div{font-size:12px;color:var(--sub);line-height:1.9}
 .sizebox .steps b{display:block;color:#fff;font-size:13px}
 .sizebox .steps .sn{font-family:"Anton",sans-serif;font-size:20px;color:#fff}
-input[type=range]{width:100%;accent-color:#fff;height:34px}
-.ruler{display:flex;justify-content:space-between;font-family:"Anton",sans-serif;color:var(--sub);font-size:12px;margin-top:2px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.inputs{grid-template-columns:1fr}}
+.inp{border:1px solid #3d3d3d;padding:16px}
+.inp label{display:block;font-size:11px;letter-spacing:.18em;color:var(--sub);margin-bottom:10px}
+.inp .row{display:flex;align-items:baseline;gap:8px}
+.inp input{width:100%;background:#000;border:1px solid #3d3d3d;color:#fff;font-family:"Anton",sans-serif;font-size:34px;padding:8px 10px;outline:none}
+.inp input:focus{border-color:#fff}
+.inp .unit{font-family:"Anton",sans-serif;font-size:16px;color:var(--sub)}
+.inp .hint{font-size:11px;color:var(--sub);margin-top:10px;line-height:1.8}
+.inp .from{font-size:12px;margin-top:8px;color:var(--sub)}
+.inp .from b{color:#fff;font-size:15px}
 .yoursize{margin-top:24px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:baseline}
 .yoursize .big{font-family:"Anton",sans-serif;font-size:64px;line-height:1}
 .yoursize .lbl{font-size:10px;letter-spacing:.24em;color:var(--sub)}
@@ -346,15 +355,27 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
     <div class="shead"><div class="snum">05</div><h2>Find Your Fit</h2><div class="jp2">サイズガイド</div></div>
     <div class="sizebox">
       <div class="steps">
-        <div><span class="sn">01</span><b>測る</b>手首のしわから、中指の先までの長さを測る</div>
-        <div><span class="sn">02</span><b>合わせる</b>下のスライダーを、測った長さに合わせる</div>
+        <div><span class="sn">01</span><b>測る</b>手のひらの長さと、手の幅を測る</div>
+        <div><span class="sn">02</span><b>打ち込む</b>測った数字を、そのまま入力する</div>
         <div><span class="sn">03</span><b>決める</b>おすすめサイズが出ます。迷ったら大きめを選びます</div>
       </div>
-      <input type="range" id="len" min="13.5" max="20.5" step="0.1" value="17">
-      <div class="ruler"><span>13.5cm</span><span>17.0cm</span><span>20.5cm</span></div>
+      <div class="inputs">
+        <div class="inp">
+          <label>縦 — 手のひらの長さ</label>
+          <div class="row"><input type="number" id="inLen" inputmode="decimal" step="0.1" min="10" max="25" placeholder="17.0"><span class="unit">cm</span></div>
+          <div class="hint">手首のしわから、中指の先まで</div>
+          <div class="from">長さからは <b id="fromLen">—</b></div>
+        </div>
+        <div class="inp">
+          <label>横 — 手の幅</label>
+          <div class="row"><input type="number" id="inWid" inputmode="decimal" step="0.1" min="4" max="12" placeholder="7.8"><span class="unit">cm</span></div>
+          <div class="hint">親指を除いた、手のひらの横幅</div>
+          <div class="from">幅からは <b id="fromWid">—</b></div>
+        </div>
+      </div>
       <div class="yoursize">
-        <div><div class="lbl">YOUR SIZE</div><div class="big"><span id="szNum">7</span>号</div></div>
-        <div class="det">区分：<b id="szCat">ADULT</b><br>手のひらの長さ：<b id="szP">16.5–17.5</b>cm<br>手の幅（親指を除く）：<b id="szL">75–81</b>mm</div>
+        <div><div class="lbl">YOUR SIZE</div><div class="big"><span id="szNum">—</span></div></div>
+        <div class="det" id="szDet">長さと幅を入力すると、おすすめサイズが出ます。<br>長さと幅で号数が違う場合は、大きい方をおすすめします。</div>
       </div>
       <table class="szt" id="szt">
         <tr><th>区分</th><th>サイズ</th><th>手のひらの長さ</th><th>手の幅</th><th>目安</th></tr>
@@ -452,25 +473,36 @@ document.querySelectorAll('[data-t]').forEach(function(el){el.addEventListener('
 setTech(0);
 
 var SIZES=[
- {s:4,cat:'JUNIOR',p:'13.5–14.5',l:'57–63'},
- {s:5,cat:'JUNIOR',p:'14.5–15.5',l:'63–69'},
- {s:6,cat:'JUNIOR',p:'15.5–16.5',l:'69–75'},
- {s:7,cat:'ADULT',p:'16.5–17.5',l:'75–81'},
- {s:8,cat:'ADULT',p:'17.5–18.5',l:'81–87'},
- {s:9,cat:'ADULT',p:'18.5–19.5',l:'87–93'},
- {s:10,cat:'ADULT',p:'19.5–20.5',l:'93–99'}
+ {s:4,cat:'JUNIOR',plo:13.5,phi:14.5,wlo:57,whi:63},
+ {s:5,cat:'JUNIOR',plo:14.5,phi:15.5,wlo:63,whi:69},
+ {s:6,cat:'JUNIOR',plo:15.5,phi:16.5,wlo:69,whi:75},
+ {s:7,cat:'ADULT',plo:16.5,phi:17.5,wlo:75,whi:81},
+ {s:8,cat:'ADULT',plo:17.5,phi:18.5,wlo:81,whi:87},
+ {s:9,cat:'ADULT',plo:18.5,phi:19.5,wlo:87,whi:93},
+ {s:10,cat:'ADULT',plo:19.5,phi:20.5,wlo:93,whi:99}
 ];
-var lenEl=document.getElementById('len');
+function byLen(v){for(var i=0;i<SIZES.length;i++){if(v<SIZES[i].phi)return SIZES[i]}return SIZES[SIZES.length-1]}
+function byWid(mm){for(var i=0;i<SIZES.length;i++){if(mm<SIZES[i].whi)return SIZES[i]}return SIZES[SIZES.length-1]}
+var inLen=document.getElementById('inLen'), inWid=document.getElementById('inWid');
 function updSize(){
-  var v=parseFloat(lenEl.value), pick=SIZES[SIZES.length-1];
-  for(var i=0;i<SIZES.length;i++){var hi=13.5+(i+1)*1.0;if(v<hi){pick=SIZES[i];break}}
-  document.getElementById('szNum').textContent=pick.s;
-  document.getElementById('szCat').textContent=pick.cat;
-  document.getElementById('szP').textContent=pick.p;
-  document.getElementById('szL').textContent=pick.l;
-  document.querySelectorAll('#szt tr[data-s]').forEach(function(tr){tr.classList.toggle('hl',+tr.dataset.s===pick.s)});
+  var lv=parseFloat(inLen.value), wv=parseFloat(inWid.value);
+  var sl=(lv>=10&&lv<=25)?byLen(lv):null;
+  var sw=(wv>=4&&wv<=12)?byWid(wv*10):null;
+  document.getElementById('fromLen').textContent=sl?sl.s+'号':'—';
+  document.getElementById('fromWid').textContent=sw?sw.s+'号':'—';
+  var num=document.getElementById('szNum'), det=document.getElementById('szDet');
+  if(sl&&sw){
+    var pick=sl.s>=sw.s?sl:sw;
+    num.textContent=pick.s+'号';
+    det.innerHTML='区分：<b>'+pick.cat+'</b><br>手のひらの長さ：<b>'+pick.plo+'–'+pick.phi+'</b>cm<br>手の幅（親指を除く）：<b>'+pick.wlo+'–'+pick.whi+'</b>mm'+(sl.s!==sw.s?'<br>長さと幅で違うため、大きい方を出しています':'');
+    document.querySelectorAll('#szt tr[data-s]').forEach(function(tr){tr.classList.toggle('hl',+tr.dataset.s===pick.s)});
+  }else{
+    num.textContent='—';
+    det.innerHTML='長さと幅を入力すると、おすすめサイズが出ます。<br>長さと幅で号数が違う場合は、大きい方をおすすめします。';
+    document.querySelectorAll('#szt tr[data-s]').forEach(function(tr){tr.classList.remove('hl')});
+  }
 }
-lenEl.addEventListener('input',updSize);updSize();
+inLen.addEventListener('input',updSize);inWid.addEventListener('input',updSize);updSize();
 
 function tick(){
   var now=new Date();
