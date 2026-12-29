@@ -145,6 +145,20 @@ table.szt tr.hl td{background:#fff;color:#000;font-weight:700}
 .vn{font-size:11px;color:var(--sub);letter-spacing:.16em;margin-top:6px}
 video.pv{width:100%;max-width:340px;height:auto;display:block;background:#000;border:1px solid #333;margin:14px auto 4px}
 .player .model{font-family:"Anton",sans-serif;font-size:14px;margin-top:12px;letter-spacing:.08em}
+.colors{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.colors a{border:1px solid #fff;color:#fff;font-size:12px;font-weight:700;padding:10px 14px;letter-spacing:.04em}
+.colors a:hover{background:#fff;color:#000}
+.clabel{font-size:10px;letter-spacing:.22em;color:var(--sub);margin-top:18px}
+.voices{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.voice{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px}
+.voice .q{font-size:16px;font-weight:700;line-height:2}
+.voice .who{color:var(--sub);font-size:11px;margin-top:14px;line-height:1.8}
+@media(max-width:760px){.voices{grid-template-columns:1fr}}
+.clubstrip{border:1px solid #fff;padding:18px 20px;margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.clubstrip b{font-family:"Anton",sans-serif;font-size:20px}
+.clubstrip span{font-size:12px;color:var(--sub);line-height:1.8}
+.clubstrip a{margin-left:auto;font-size:12px;font-weight:700;border-bottom:1px solid #fff;padding-bottom:2px}
+.notice .n3{color:var(--sub);font-size:11px;margin-top:6px;line-height:1.9}
 @media(max-width:760px){.players{grid-template-columns:1fr}}
 .club{background:#fff;color:#000}
 .club .snum{color:#666}
@@ -169,7 +183,7 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
   <div class="wrap hd">
     <a class="logo" href="#top"><img src="img/logo.png" alt="L1TLE BEAST"></a>
     <nav>
-      <a href="#reason">REASON</a><a href="#models">MODELS</a><a href="#tech">TECHNOLOGY</a><a href="#size">SIZE</a><a href="#players">PLAYERS</a><a href="#club">LB CLUB</a>
+      <a href="#reason">REASON</a><a href="#models">MODELS</a><a href="#tech">TECHNOLOGY</a><a href="#size">SIZE</a><a href="#players">PLAYERS</a><a href="#voices">VOICES</a><a href="#club">LB CLUB</a>
     </nav>
   </div>
 </header>
@@ -196,6 +210,7 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
     <div class="wrap">
       <div class="n1">全商品、受注生産でお作りしています。</div>
       <div class="n2">12月31日までのご注文分は、2月末のお届け予定です。</div>
+      <div class="n3">作り置きはしません。ご注文を受けてから、一双ずつお作りします。お時間をいただく分、届くのは「誰かの在庫」ではなく、あなたのため作った一双です。</div>
       <div class="cd"><small>受注締切まで</small><span id="cd">--</span></div>
     </div>
   </div>
@@ -261,8 +276,11 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
         <p class="desc">息子の指を守るために生まれた、L1Bの原点。4号から<span class="nw">取り外し式</span>フィンガーセーバーを搭載し、ジュニアの指を<span class="nw">守ります</span>。</p>
         <div class="spec"><span>ネガティブカット</span><span>フィット：標準</span><span>4〜7号</span><span>FLEX GUARD搭載</span></div>
         <div class="price">¥9,350 <small>税込</small></div>
-        <div style="height:16px"></div>
-        <a class="buy" href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">BUY →</a>
+        <div class="clabel">BUY — 色を選ぶと商品ページへ</div>
+        <div class="colors">
+          <a href="https://l1tlebeast77.official.ec/items/162761203" target="_blank" rel="noopener">CAMO WHITE →</a>
+          <a href="https://l1tlebeast77.official.ec/items/162035647" target="_blank" rel="noopener">BLACK×ターコイズ →</a>
+        </div>
       </div>
     </div>
 
@@ -275,8 +293,15 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
         <p class="desc"><span class="nw">ヴァンフォーレ甲府</span>の河田晃兵選手が監修し、着用する<span class="nw">一双</span>。ハイブリッドカットで、キャッチの確率を上げる<span class="nw">設計</span>。L1Bをプロの試合とDAZNへ運びました。</p>
         <div class="spec"><span>ハイブリッドカット</span><span>フィット：標準ややワイド</span><span>4〜10号</span><span>河田晃兵選手 監修・着用</span><span>梅田陸空選手 着用</span></div>
         <div class="price">¥9,900 <small>税込</small></div>
-        <div style="height:16px"></div>
-        <a class="buy" href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">BUY →</a>
+        <div class="clabel">BUY — 色を選ぶと商品ページへ</div>
+        <div class="colors">
+          <a href="https://l1tlebeast77.official.ec/items/168316254" target="_blank" rel="noopener">ターコイズ →</a>
+          <a href="https://l1tlebeast77.official.ec/items/168316279" target="_blank" rel="noopener">ピンク →</a>
+          <a href="https://l1tlebeast77.official.ec/items/168316297" target="_blank" rel="noopener">青黒 →</a>
+          <a href="https://l1tlebeast77.official.ec/items/162035106" target="_blank" rel="noopener">ライム →</a>
+          <a href="https://l1tlebeast77.official.ec/items/139136223" target="_blank" rel="noopener">ホワイト →</a>
+          <a href="https://l1tlebeast77.official.ec/items/148766195" target="_blank" rel="noopener">ブラックゴールド →</a>
+        </div>
       </div>
     </div>
 
@@ -289,8 +314,13 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
         <p class="desc">ロールフィンガーの包み込むフィット感。手の幅が広いGKに合う、ワイド設計。FC琉球の宮本流維選手が着用しています。</p>
         <div class="spec"><span>ロールフィンガー</span><span>フィット：ワイド</span><span>4〜10号</span><span>宮本流維選手 着用</span></div>
         <div class="price">¥9,900 <small>税込</small></div>
-        <div style="height:16px"></div>
-        <a class="buy" href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">BUY →</a>
+        <div class="clabel">BUY — 色を選ぶと商品ページへ</div>
+        <div class="colors">
+          <a href="https://l1tlebeast77.official.ec/items/164729431" target="_blank" rel="noopener">レ・エレファン →</a>
+          <a href="https://l1tlebeast77.official.ec/items/164729201" target="_blank" rel="noopener">Levante →</a>
+          <a href="https://l1tlebeast77.official.ec/items/162748596" target="_blank" rel="noopener">simple line →</a>
+          <a href="https://l1tlebeast77.official.ec/items/151095234" target="_blank" rel="noopener">WHITE →</a>
+        </div>
       </div>
     </div>
 
@@ -303,8 +333,11 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
         <p class="desc">ロールフィンガーにタイトなフィットを組み合わせた<span class="nw">一双</span>。手とグローブの一体感を求めるGKへ。</p>
         <div class="spec"><span>ロールフィンガー</span><span>フィット：タイト</span><span>5〜10号</span></div>
         <div class="price">¥11,000 <small>税込</small></div>
-        <div style="height:16px"></div>
-        <a class="buy" href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">BUY →</a>
+        <div class="clabel">BUY — 色を選ぶと商品ページへ</div>
+        <div class="colors">
+          <a href="https://l1tlebeast77.official.ec/items/162184610" target="_blank" rel="noopener">Neon →</a>
+          <a href="https://l1tlebeast77.official.ec/items/161889995" target="_blank" rel="noopener">SAXE BLUE →</a>
+        </div>
       </div>
     </div>
 
@@ -317,9 +350,19 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
         <p class="desc">親指だけフラットカットを組み合わせた<br>ネガティブカット。つかむ感覚と、<br>親指の当てやすさを両立。</p>
         <div class="spec"><span>ネガティブカット（親指のみフラット）</span><span>4〜10号</span></div>
         <div class="price">¥11,000 <small>税込</small></div>
-        <div style="height:16px"></div>
-        <a class="buy" href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">BUY →</a>
+        <div class="clabel">BUY — 色を選ぶと商品ページへ</div>
+        <div class="colors">
+          <a href="https://l1tlebeast77.official.ec/items/143503080" target="_blank" rel="noopener">イエロー×ピンク →</a>
+          <a href="https://l1tlebeast77.official.ec/items/143503337" target="_blank" rel="noopener">ホワイト →</a>
+          <a href="https://l1tlebeast77.official.ec/items/143503874" target="_blank" rel="noopener">ネイビー×レッド →</a>
+        </div>
       </div>
+    </div>
+
+    <div class="clubstrip">
+      <b>LB CLUB</b>
+      <span>会員は全商品25%OFF＋送料無料。グローブ1双で、月額500円の元が取れます。</span>
+      <a href="#club">LB CLUBを見る →</a>
     </div>
   </div>
 </section>
@@ -410,10 +453,28 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
   </div>
 </section>
 
+<section id="voices">
+  <div class="wrap">
+    <div class="shead"><div class="snum">07</div><h2>Voices</h2><div class="jp2">お客様の声</div></div>
+    <p class="lead" style="margin-bottom:26px">第1回L1Bエピソードグランプリに寄せられた、実際の応募エピソードからの引用です。</p>
+    <div class="voices">
+      <div class="voice"><p class="q">「キャッチが出来るようになり、自信が付き、セーブの数が増えて、<span class="nw">チームメイト</span>、コーチからもリスペクトされるようになりました」</p><div class="who">小学3年生GKの保護者（エピソードグランプリ応募）</div></div>
+      <div class="voice"><p class="q">「信頼できるグローブに出会えて、自信を持ってプレーにチャレンジできるようになった」</p><div class="who">小学6年生GKの保護者（エピソードグランプリ応募）</div></div>
+      <div class="voice"><p class="q">「『ジュニア用だから』と妥協していない、本物のグローブだと感じました」</p><div class="who">モニター選手の保護者（エピソードグランプリ応募）</div></div>
+      <div class="voice"><p class="q">「L1Bと出会ってから手のケガは<span class="nw">なくなりました</span>」</p><div class="who">GKの娘を持つ保護者（エピソードグランプリ応募）</div></div>
+    </div>
+    <p class="note">※ 応募エピソードで紹介した原文のまま引用しています。個人が特定される情報は掲載していません。お客様の声は、Instagramの<span class="nw">ハイライト</span>『お客様の声』でも公開中です。</p>
+  </div>
+</section>
+
 <section id="news">
   <div class="wrap">
-    <div class="shead"><div class="snum">07</div><h2>News</h2><div class="jp2">お知らせ</div></div>
+    <div class="shead"><div class="snum">08</div><h2>News</h2><div class="jp2">お知らせ</div></div>
     <div class="news">
+      <a href="https://www.instagram.com/l1tlebeast_official/" target="_blank" rel="noopener">
+        <div class="date">12.28</div><div class="cat">EVENT</div>
+        <div><h3>L1Bキーパークリニックを開催しました</h3><p>ミズノスポーツプラザ舞洲にて、宮本流維選手をコーチに開催しました。</p></div>
+      </a>
       <a href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">
         <div class="date">12.31</div><div class="cat">ORDER</div>
         <div><h3>12月31日で、年内の受注を締め切ります</h3><p>締切分は2月末のお届け予定です。全商品、受注生産でお作りしています。</p></div>
@@ -432,7 +493,7 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
 
 <section id="club" class="club">
   <div class="wrap">
-    <div class="shead"><div class="snum">08</div><h2>Lb Club</h2><div class="jp2">会員クラブ</div></div>
+    <div class="shead"><div class="snum">09</div><h2>Lb Club</h2><div class="jp2">会員クラブ</div></div>
     <p class="lead">L1Bを、もっと近くに。<br>月額500円の会員クラブです。</p>
     <ul>
       <li><b>25% OFF</b>全商品が会員価格＋送料無料</li>
