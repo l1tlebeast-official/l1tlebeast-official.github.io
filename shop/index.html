@@ -209,9 +209,9 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
   <div class="notice">
     <div class="wrap">
       <div class="n1">全商品、受注生産でお作りしています。</div>
-      <div class="n2">12月31日までのご注文分は、2月末のお届け予定です。</div>
-      <div class="n3">作り置きはしません。ご注文を受けてから、一双ずつお作りします。お時間をいただく分、届くのは「誰かの在庫」ではなく、あなたのため作った一双です。</div>
-      <div class="cd"><small>受注締切まで</small><span id="cd">--</span></div>
+      <div class="n2">1月31日〆切分のご注文は、3月末のお届け予定です。</div>
+      <div class="n3">作り置きはしません。ご注文を受けてから、一双ずつお作りします。お時間をいただく分、届くのは「誰かの在庫」ではなく、あなたのために作った一双です。</div>
+      
     </div>
   </div>
 </div>
@@ -477,7 +477,7 @@ footer .copy{color:#555;font-size:10px;letter-spacing:.18em;margin-top:26px}
       </a>
       <a href="https://l1tlebeast77.official.ec/" target="_blank" rel="noopener">
         <div class="date">12.31</div><div class="cat">ORDER</div>
-        <div><h3>12月31日で、年内の受注を締め切ります</h3><p>締切分は2月末のお届け予定です。全商品、受注生産でお作りしています。</p></div>
+        <div><h3>2026年の受注を締め切りました</h3><p>12月31日までのご注文分は、2月末のお届け予定です。全商品、受注生産でお作りしています。</p></div>
       </a>
       <a href="https://www.instagram.com/l1tlebeast_official/" target="_blank" rel="noopener">
         <div class="date">12.16</div><div class="cat">MILESTONE</div>
@@ -571,14 +571,7 @@ function updSize(){
 }
 inLen.addEventListener('input',updSize);inWid.addEventListener('input',updSize);updSize();
 
-function tick(){
-  var now=new Date();
-  var end=new Date(now.getFullYear(),11,31,23,59,59);
-  var diff=Math.max(0,end-now);
-  var d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-  document.getElementById('cd').textContent=d+'日 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-tick();setInterval(tick,1000);
+
 </script>
 </body>
 </html>
